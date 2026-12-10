@@ -309,3 +309,74 @@ dialog.page[open] { animation: push .25s cubic-bezier(.2, 0, 0, 1); }
 .st .task summary { min-height: 56px; }
 .st .task .who { color: var(--text); font-size: var(--fs-body); font-weight: var(--fw-semi); }
 .st .task .how { margin: 0 0 12px; color: var(--muted); }
+
+/* ── 12/11 개편(규칙표-밀프렙-1211): 탭 아이콘, 설정 한 화면 목록, 요일 화면(라디오·체크), 장보기 합계 머리, 조리 단계 막대 ── */
+:root { --tabs: 64px; }
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+button.ic.svg { display: grid; place-items: center; color: var(--text); }
+button.ic.svg svg { width: 22px; height: 22px; }
+/* 탭: 선 아이콘(Lucide) + 이름. 지금 탭은 검정 굵게 */
+.tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0; font-size: var(--fs-body); }
+.tabs svg { width: 22px; height: 22px; }
+/* 설정·요일 화면의 섹션 이름: 14 회색(먼저 볼 것보다 낮게) */
+.secl { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 0 4px; font-size: var(--fs-sub); font-weight: var(--fw-semi); color: var(--muted); }
+#form .picks { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; }
+#form .pick .label { font-size: var(--fs-body); font-weight: var(--fw-regular); }
+#form .pick output { font-size: var(--fs-body); font-weight: var(--fw-semi); }
+.row.sub { min-height: 56px; padding: 0; gap: 8px; }
+.row.sub .m { font-weight: var(--fw-regular); }
+.row.sub .v { color: var(--muted); max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picks li + li { border-top: 1px solid var(--line); }
+button.link.quiet { display: block; width: auto; min-height: var(--tap); margin: 8px 0 0; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-size: var(--fs-body); }
+#form .cta .note { margin-top: 8px; }
+/* 식단: 요일·날짜는 한 줄(월 14), 메뉴 이름과 세로 가운데 */
+#menu.week { margin-top: 0; }
+#menu .row.day { min-height: 64px; padding: 10px 0; }
+.dd { width: 52px; display: flex; align-items: baseline; gap: 4px; }
+.dd b { display: inline; font-size: var(--fs-body); font-weight: var(--fw-bold); }
+.dd i { font-size: var(--fs-body); color: var(--muted); }
+#menu .row.day .d { font-size: var(--fs-sub); margin-top: 2px; }
+.summary:empty { display: none; }
+.summary .overline { margin: 0 0 8px; }
+.summary .k { margin: 0 0 8px; font-size: var(--fs-sub); }
+/* 요일 화면: 고르는 줄(라디오 = 하나, 체크 = 여러 개). 오른쪽 끝은 1끼 재료비 */
+.opt { gap: 12px; min-height: 64px; }
+.opt .m b { font-weight: var(--fw-semi); }
+.opt .d { font-size: var(--fs-sub); }
+.opt input[type=radio] { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 0; flex: none; border: 2px solid var(--ctl); border-radius: 50%; background: var(--card); cursor: pointer; transition: border-width .15s ease-out; }
+.opt input[type=radio]:checked { border: 7px solid var(--accent); }
+.opt input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tag.rec { margin-left: 4px; padding: 0 6px; border-radius: 4px; background: var(--accent); color: var(--on-accent); vertical-align: 2px; }
+.page .picks { margin: 0; }
+.page .picks.opts + .picks { margin-top: 8px; }
+dialog.page { padding-bottom: calc(112px + var(--safe-bottom)); }
+dialog .cta, body.tabbed dialog .cta { bottom: 0; padding-bottom: calc(16px + var(--safe-bottom)); }
+.page > .note { margin: 0 0 8px; }
+.page .al { margin: 8px 0 0; }
+/* 장보기: 맨 위 합계(큰 숫자) + 산 개수. 줄은 52로 촘촘히 */
+.top { display: flex; justify-content: space-between; align-items: flex-end; margin: 8px 0 16px; }
+.top .k, #stepsHead .k { margin: 0; color: var(--muted); font-size: var(--fs-sub); }
+.top .big, #stepsHead .big { margin: 0; }
+.prog { color: var(--muted); font-variant-numeric: tabular-nums; }
+#shop .hit { min-height: 52px; padding: 4px 0; }
+#shop li + li:not(.cat) { border-top: 1px solid var(--line); }
+/* 조리 순서: 단계 막대(누르면 그 단계) + 지금 단계 할 일만, 설명은 펼친 채 */
+#stepsHead { margin: 8px 0 8px; }
+.bar { display: flex; gap: 4px; margin: 4px 0 0; }
+.bar .seg { flex: 1; min-height: var(--tap); padding: 0; border: 0; border-radius: 0; background: transparent; position: relative; }
+.bar .seg::before { content: ""; position: absolute; left: 0; right: 0; top: 19px; height: 6px; border-radius: 3px; background: var(--line); transition: background .2s ease-out; }
+.bar .seg.past::before, .bar .seg.on::before { background: var(--text); }
+.steps .stage { display: flex; justify-content: space-between; align-items: baseline; padding: 0 0 8px; }
+.steps .stage b { font-size: var(--fs-h3); letter-spacing: var(--ls-h3); }
+.steps .stage span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.task.hit { align-items: flex-start; padding: 12px 0; border-top: 1px solid var(--line); }
+.task.hit input { margin-top: 2px; }
+.task .who { display: block; color: var(--muted); font-size: var(--fs-sub); font-weight: var(--fw-regular); }
+.task .how { display: block; font-weight: var(--fw-regular); }
+.task.hit:has(input:checked) .how { color: var(--muted); }
+#steps .stage + li .task { border-top: 0; }
+#form .row.sub { display: flex; }
+button.link.quiet { text-align: left; }
+.page .picks:not(.opts) { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 16px; }
+.tag.rec { background: var(--band); color: var(--text); }
+.summary .overline { display: flex; justify-content: space-between; width: 100%; font-size: var(--fs-body); }

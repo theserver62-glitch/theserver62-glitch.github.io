@@ -2,6 +2,8 @@
 (function (root) {
   const STAGES = ["prep", "grain", "oven", "boil", "pan", "mix", "pack"];
   const GOALS = ["diet", "muscle", "budget", "easy"];
+  // 곁들임(12/11 주열 님 "메인 메뉴가 나오고 그다음에 사이드를 고를 수 있게"): 사 오기만 하면 되거나 삶기만 하는 것. 값은 1끼 양
+  const SIDES = { cherrytomato: 100, egg: 1, gim: 1, kimchi: 50, apple: 0.5, banana: 100 };
 
   // 주재료가 아닌 것(밥·양념): 한 주에 여러 번 써도 괜찮음
   const BASE = new Set(["rice", "brownrice", "barley", "mixgrain", "instantrice", "oats", "oil", "sesameoil", "sugar", "salt", "pepper",
@@ -40,8 +42,8 @@
       en: `Rinse ${list("en")} (${n} meals) together until the water runs clear, soak ${mixed ? "1 hour" : "30 min"}, fill water to the rice-cooker line and cook on ${mixed ? "multigrain" : "white rice"} mode (about ${min} min). Rest 10 min, fluff and let cool.`,
       ja: `${list("ja")}（${n}食分）をまとめて水が澄むまで洗い、${mixed ? "1時間" : "30分"}浸水させ、炊飯器の目盛りまで水を入れて${mixed ? "雑穀" : "白米"}モードで炊く（約${min}分）。炊けたら10分蒸らして混ぜ、粗熱を取る。`,
     };
-    const join = l => gm.map(m => m.r.name[l]).join(" · ");
-    return { r: { id: "_grain", name: { ko: join("ko"), en: join("en"), ja: join("ja") } }, text, minutes: min, grain: need };
+    // 할 일 이름은 '이번 주 밥' 하나(12/11: 메뉴 이름 5개를 가운뎃점으로 잇던 것)
+    return { r: { id: "_grain", name: { ko: "이번 주 밥", en: "Rice for the week", ja: "今週のご飯" } }, text, minutes: min, grain: need };
   }
   const byId = prices => Object.fromEntries(prices.items.map(p => [p.id, p]));
   const unitPrice = p => p.price / p.per;
@@ -72,6 +74,11 @@
     for (const m of menu) for (const i of m.r.ing) {
       need[i.id] = (need[i.id] || 0) + i.qty * m.servings;
       (uses[i.id] = uses[i.id] || []).push(m.r);
+    }
+    // 곁들임: 요일마다 고른 것 × 사람 수 × 하루 끼니
+    for (const [d, ids] of Object.entries(opt.sides || {})) if (d < (opt.days || 0)) for (const id of ids) if (SIDES[id] && pm[id]) {
+      need[id] = (need[id] || 0) + SIDES[id] * people * (opt.perDay || 1);
+      uses[id] = uses[id] || [];
     }
     const shop = Object.entries(need).map(([id, n]) => {
       const p = pm[id];
@@ -196,7 +203,7 @@
     const s = shopFor(chosen, meals, pm, opt);
     // 보관일이 짧은 메뉴가 위(먼저 먹기): 빨리 상하는 재료를 쓴 메뉴를 앞쪽 날에
     const menu = s.menu.map(m => ({ ...m, cost: recipeCost(m.r, pm), allergens: allergensOf(m.r, pm), haveHit: m.r.ing.filter(x => have.includes(x.id)).length }))
-      .sort((a, b) => a.r.keepDays - b.r.keepDays);
+      .sort((a, b) => (opt.keepOrder ? 0 : a.r.keepDays - b.r.keepDays)); // 사람이 요일마다 고른 뒤엔 그 순서 그대로(보관일 넘는 날은 냉동 표시가 맡음)
     const shop = s.shop.sort((a, b) => (a.have || a.item.pantry ? 1 : 0) - (b.have || b.item.pantry ? 1 : 0) || b.buyCost - a.buyCost);
     const steps = STAGES.map(stage => ({
       stage,
@@ -209,10 +216,50 @@
     const gm = menu.filter(m => hasGrain(m.r));
     if (gm.length) steps[STAGES.indexOf("grain")].items.unshift(grainItem(gm, pm));
     // 식히기·냉장도 메뉴마다 말하지 않고 맨 끝 한 줄로, 보관일 짧은 것부터 먹는 순서를 붙인다
+    const sides = sideCount(opt);
+    if (sides.egg) steps[STAGES.indexOf("boil")].items.push({ r: { id: "_egg", name: { ko: "곁들임 달걀", en: "Side eggs", ja: "副菜の卵" } }, text: {
+      ko: `달걀 ${sides.egg}개를 끓는 물에 10분 삶아 찬물에 식힌 뒤 껍질째 냉장한다.`,
+      en: `Boil ${sides.egg} eggs for 10 min, cool in cold water and refrigerate in the shell.`,
+      ja: `卵${sides.egg}個を沸騰した湯で10分ゆで、冷水で冷まして殻付きのまま冷蔵する。` } });
+    const packs = Object.keys(sides).filter(id => id !== "egg");
+    if (packs.length) steps[STAGES.indexOf("pack")].items.push({ r: { id: "_side", name: { ko: "곁들임", en: "Sides", ja: "副菜" } }, text: {
+      ko: `${packs.map(id => pm[id].name.ko).join(", ")}은 도시락 옆 칸이나 작은 용기에 따로 담는다. 과일·채소는 씻어 물기를 닦는다.`,
+      en: `Pack ${packs.map(id => pm[id].name.en).join(", ")} in a separate small container. Wash and dry fruit and vegetables.`,
+      ja: `${packs.map(id => pm[id].name.ja).join("、")}は小さな容器に別に詰める。果物・野菜は洗って水気を拭く。` } });
     steps[STAGES.indexOf("pack")].items.push(storeItem(menu));
     const overBy = Math.max(0, s.buy - limit);
     return { meals, menu, week: weekOf(menu, opt), shop, steps: steps.filter(x => x.items.length), totals: { used: s.used, buy: s.buy, perMeal: s.used / meals, limit }, overBudget: overBy > 0, overBy,
       haveUsed: shop.filter(x => x.have).length, goalMixed: !!chosen.relaxed };
+  }
+
+  // 곁들임을 고른 끼니 수(요일 × 사람 × 하루 끼니). 달걀은 개수
+  function sideCount(opt) {
+    const n = {};
+    for (const [d, ids] of Object.entries(opt.sides || {})) if (d < (opt.days || 0)) for (const id of ids) if (SIDES[id])
+      n[id] = (n[id] || 0) + SIDES[id] * (opt.people || 1) * (opt.perDay || 1);
+    return n;
+  }
+
+  // 요일 화면의 다른 메인 메뉴 후보: 목표·예산·뺄 재료·알레르기를 지키고, 이번 주 다른 메뉴와 재료를 같이 쓰며(장볼 돈 덜 늘게) 단백질은 서로 다르게.
+  // ids = 지금 메뉴(순서), i = 바꿀 자리, seen = 이미 보여 준 후보(‘다른 후보’ 누를 때마다 뒤로)
+  function alternatives(opt, recipeData, prices, ids, i, seen = [], n = 3, seed = 0) {
+    const pm = byId(prices), meals = opt.people * opt.days * opt.perDay;
+    const goals = opt.goals?.length ? opt.goals : ["budget"], ban = opt.ban || [], ex = opt.exclude || [];
+    const all = recipeData.recipes, find = id => all.find(r => r.id === id);
+    const rest = ids.filter((_, j) => j !== i).map(find).filter(Boolean);
+    const limit = opt.budget * meals;
+    const scored = all.filter(r => !ids.includes(r.id) && !seen.includes(r.id) && !r.ing.some(x => ban.includes(x.id)) && !allergensOf(r, pm).some(a => ex.includes(a)))
+      .map(r => {
+        const list = ids.map(find); list[i] = r;
+        const buy = shopFor(list.filter(Boolean), meals, pm, opt).buy;
+        const score = (r.goals.some(g => goals.includes(g)) ? 0 : 3) + (recipeCost(r, pm) > opt.budget ? 3 : 0) + 4 * buy / limit
+          + (rest.some(x => x.protein === r.protein) ? 1 : 0) + (rest.some(x => formOf(x) === formOf(r)) ? 1 : 0) + jitter(r.id, seed);
+        return { r, score, cost: recipeCost(r, pm) };
+      }).sort((a, b) => a.score - b.score);
+    const out = [];
+    for (const x of scored) { if (out.length >= n) break; if (!out.some(o => o.r.protein === x.r.protein)) out.push(x); }
+    for (const x of scored) { if (out.length >= n) break; if (!out.includes(x)) out.push(x); }
+    return out;
   }
 
   function selfTest() {
@@ -305,6 +352,14 @@
       const on = i => q.week.filter(d => d.meals.some(x => x.m === i)).map(d => d.day);
       if (q.menu.length >= 2 * perDay) assert(q.menu.every((m, i) => on(i).every((d, j, a) => j === 0 || d - a[j - 1] > 1)), `이틀 내리 같은 메뉴 ${people}/${days}/${perDay}`);
     }
+    // 12/11 곁들임·요일 순서·후보
+    const eggs = p => (p.shop.find(x => x.item.id === "egg") || { need: 0 }).need;
+    const sd = plan({ ...o, pin: ["c"], count: 1, sides: { 0: ["egg"], 1: ["egg"], 5: ["egg"] } }, data, prices);
+    assert(eggs(sd) === 2 && sd.steps.some(st => st.items.some(it => it.r.id === "_egg")), "곁들임 달걀 2개(범위 밖 요일은 뺌) + 삶기 단계");
+    const ko = plan({ ...o, pin: ["a", "c"], count: 2, keepOrder: true }, { recipes: data.recipes.map((r, i) => ({ ...r, keepDays: 4 - i })) }, prices);
+    assert(ko.menu.map(m => m.r.id).join() === "a,c", "사람이 고른 요일 순서 그대로(보관일 순으로 다시 안 섞음)");
+    const alt = alternatives(o, data, prices, ["a", "c"], 0, [], 2);
+    assert(alt.length === 2 && alt.every(x => !["a", "c"].includes(x.r.id)) && alt[0].r.protein !== alt[1].r.protein, "후보는 지금 메뉴 밖, 단백질 다르게");
     return true;
   }
 
@@ -359,6 +414,6 @@
     };
   }
 
-  const api = { STAGES, GOALS, mainIng, formOf, tastesOf, plan, shopFor, cookMinutes, recipeCost, allergensOf, byId, unitPrice, menuCount, matcher, selfTest };
+  const api = { STAGES, GOALS, SIDES, alternatives, sideCount, mainIng, formOf, tastesOf, plan, shopFor, cookMinutes, recipeCost, allergensOf, byId, unitPrice, menuCount, matcher, selfTest };
   if (typeof module !== "undefined") module.exports = api; else root.Mealprep = api;
 })(this);

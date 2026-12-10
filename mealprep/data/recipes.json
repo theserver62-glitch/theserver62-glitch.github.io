@@ -1,10 +1,10 @@
 {
- "made": "2026-10-17 옴니라우트 gemini/gemini-3.1-flash-lite로 생성. 10/17 오후 단계·시간을 무료 AI(ask.py)로 다시 쓰고 사람이 익힘 시간·완숙 등 9곳 고침. 사람 검토 필요 / 10/19 근육·저가 메뉴 16개 추가(무료 AI 초안 → 단위·익힘·시간 사람이 고침) / 10/19 재료 다양화 14개 추가(새 KAMIS 재료 13개, 주식 빠짐·단위·익힘·보관일 사람이 고침) / 11/09 밥 아닌 종류 18개 추가(면·랩·샐러드·주먹밥·오븐·수프·오트밀·일식·중식·동남아·멕시칸, Claude 작성, 새 재료 10개는 마트 온라인가 추정) + 모든 레시피 photo 분류 / 11/11 가공식품·고기 부위 13개 추가(스팸·소시지·햄·베이컨·어묵·게맛살·참치마요·꽁치·훈제오리·양고기·잡채밥, GPT 초안 → 양·익힘·보관일 Claude 점검, 새 재료 12개는 쿠팡·이마트몰 값) / 12/9 다이어트 레시피 30개 추가(codex 초안 → check-new.js·Claude 점검) / 12/9 만드는 법 255개 다시 씀(불 세기·시간·다 된 신호·간 맞추기·담기, tip 추가; codex 초안 → validate.js·Claude 점검) / 12/9 담기 단계 285개에서 식히기·냉장·보관일을 빼고 담는 법만 남김(앱이 보관 한 줄을 맨 끝에 붙임; codex 초안 → check-pack.js)",
+ "made": "2026-10-17 옴니라우트 gemini/gemini-3.1-flash-lite로 생성. 10/17 오후 단계·시간을 무료 AI(ask.py)로 다시 쓰고 사람이 익힘 시간·완숙 등 9곳 고침. 사람 검토 필요 / 10/19 근육·저가 메뉴 16개 추가(무료 AI 초안 → 단위·익힘·시간 사람이 고침) / 10/19 재료 다양화 14개 추가(새 KAMIS 재료 13개, 주식 빠짐·단위·익힘·보관일 사람이 고침) / 11/09 밥 아닌 종류 18개 추가(면·랩·샐러드·주먹밥·오븐·수프·오트밀·일식·중식·동남아·멕시칸, Claude 작성, 새 재료 10개는 마트 온라인가 추정) + 모든 레시피 photo 분류 / 11/11 가공식품·고기 부위 13개 추가(스팸·소시지·햄·베이컨·어묵·게맛살·참치마요·꽁치·훈제오리·양고기·잡채밥, GPT 초안 → 양·익힘·보관일 Claude 점검, 새 재료 12개는 쿠팡·이마트몰 값) / 12/9 다이어트 레시피 30개 추가(codex 초안 → check-new.js·Claude 점검) / 12/9 만드는 법 255개 다시 씀(불 세기·시간·다 된 신호·간 맞추기·담기, tip 추가; codex 초안 → validate.js·Claude 점검) / 12/9 담기 단계 285개에서 식히기·냉장·보관일을 빼고 담는 법만 남김(앱이 보관 한 줄을 맨 끝에 붙임; codex 초안 → check-pack.js) / 12/11 메뉴 이름 285개를 음식 이름으로 다시 지음(웹 ChatGPT 초안, 재료 대조 점검)",
  "recipes": [
   {
    "id": "chicken-breast-brownrice-bowl",
    "name": {
-    "ko": "닭가슴살 현미밥 도시락",
+    "ko": "닭가슴살 정식",
     "en": "Chicken Breast & Brown Rice Bowl",
     "ja": "鶏胸肉と玄米のご飯弁当"
    },
@@ -113,7 +113,7 @@
   {
    "id": "curry-chicken-potato-bowl",
    "name": {
-    "ko": "카레 닭가슴살 감자 도시락",
+    "ko": "닭가슴살 감자 카레",
     "en": "Curry Chicken & Potato Bowl",
     "ja": "カレー風味の鶏胸肉とじゃがいもの弁当"
    },
@@ -206,7 +206,7 @@
   {
    "id": "soy-garlic-chicken-broccoli",
    "name": {
-    "ko": "마늘 간장 닭가슴살 브로콜리 도시락",
+    "ko": "간장 닭가슴살 브로콜리볶음",
     "en": "Garlic Soy Chicken Breast & Broccoli",
     "ja": "ガーリック醤油の鶏むね肉とブロッコリー弁当"
    },
@@ -308,7 +308,7 @@
   {
    "id": "spicy-pork-shoulder-bowl",
    "name": {
-    "ko": "매콤 제육볶음 보리밥 도시락",
+    "ko": "매콤 제육볶음",
     "en": "Spicy Pork Stir-fry with Barley Rice",
     "ja": "ピリ辛豚肉炒めと麦ご飯弁当"
    },
@@ -425,7 +425,7 @@
   {
    "id": "soy-pork-cabbage-bowl",
    "name": {
-    "ko": "간장 돼지불고기 양배추 도시락",
+    "ko": "간장 돼지불고기",
     "en": "Soy Pork & Cabbage Bowl",
     "ja": "豚肉とキャベツの醤油炒め弁当"
    },
@@ -530,7 +530,7 @@
   {
    "id": "pork-neck-veggie-roast",
    "name": {
-    "ko": "돼지 목살 채소구이 도시락",
+    "ko": "목살 채소구이",
     "en": "Grilled Pork Neck & Veggies",
     "ja": "豚トロと焼き野菜の弁当"
    },
@@ -623,7 +623,7 @@
   {
    "id": "beef-bulgogi-brownrice",
    "name": {
-    "ko": "소불고기 버섯 현미 도시락",
+    "ko": "버섯 소불고기",
     "en": "Beef Bulgogi & Mushroom Brown Rice",
     "ja": "牛プルコギとキノコの玄米弁当"
    },
@@ -732,7 +732,7 @@
   {
    "id": "beef-oyster-mushroom-stirfry",
    "name": {
-    "ko": "소고기 느타리 굴소스 볶음밥",
+    "ko": "소고기 느타리 굴소스볶음밥",
     "en": "Beef & Oyster Mushroom Stir-fry Rice",
     "ja": "牛肉とヒラタケのオイスターソース炒めご飯"
    },
@@ -825,7 +825,7 @@
   {
    "id": "beef-brisket-doenjang-bowl",
    "name": {
-    "ko": "소고기 애호박 된장볶음 덮밥",
+    "ko": "소고기 된장볶음 덮밥",
     "en": "Beef & Zucchini Doenjang Stir-fry Bowl",
     "ja": "牛肉とズッキーニのテンジャン炒め丼"
    },
@@ -929,7 +929,7 @@
   {
    "id": "soy-egg-rice-bowl",
    "name": {
-    "ko": "달걀장 덮밥 도시락",
+    "ko": "달걀장 덮밥",
     "en": "Soy-Marinated Egg Rice Bowl",
     "ja": "味付け卵丼弁当"
    },
@@ -1022,7 +1022,7 @@
   {
    "id": "rolled-omelet-barley-bowl",
    "name": {
-    "ko": "채소 달걀말이 보리밥 도시락",
+    "ko": "채소 달걀말이",
     "en": "Vegetable Omelet & Barley Rice Bowl",
     "ja": "野菜入り卵焼きと大麦ご飯の弁当"
    },
@@ -1123,7 +1123,7 @@
   {
    "id": "tomato-egg-stirfry-bowl",
    "name": {
-    "ko": "토마토 달걀볶음 현미 도시락",
+    "ko": "토마토 달걀볶음",
     "en": "Tomato Scrambled Egg & Brown Rice Bowl",
     "ja": "トマトと卵の炒め物玄米弁当"
    },
@@ -1217,7 +1217,7 @@
   {
    "id": "spicy-dubu-jorim-bowl",
    "name": {
-    "ko": "매콤 두부조림 현미 도시락",
+    "ko": "매콤 두부조림",
     "en": "Spicy Braised Tofu & Brown Rice Bowl",
     "ja": "ピリ辛豆腐煮込み玄米弁当"
    },
@@ -1326,7 +1326,7 @@
   {
    "id": "crispy-tofu-mushroom-bowl",
    "name": {
-    "ko": "구운 두부 새송이 덮밥",
+    "ko": "두부 새송이구이 덮밥",
     "en": "Crispy Tofu & Mushroom Bowl",
     "ja": "焼き豆腐とエリンギのどんぶり"
    },
@@ -1524,7 +1524,7 @@
   {
    "id": "baked-mackerel-sweetpotato",
    "name": {
-    "ko": "구운 고등어 고구마 도시락",
+    "ko": "고등어구이와 고구마",
     "en": "Grilled Mackerel & Sweet Potato Bowl",
     "ja": "焼き鯖とさつまいもの弁当"
    },
@@ -1621,7 +1621,7 @@
   {
    "id": "braised-pollock-radish-bowl",
    "name": {
-    "ko": "동태 무조림 덮밥 도시락",
+    "ko": "동태 무조림 덮밥",
     "en": "Braised Pollock & Radish Bowl",
     "ja": "スケトウダラの煮付け丼弁当"
    },
@@ -1714,7 +1714,7 @@
   {
    "id": "tuna-kimchi-fried-rice",
    "name": {
-    "ko": "참치 김치 볶음밥",
+    "ko": "참치 김치볶음밥",
     "en": "Tuna Kimchi Fried Rice",
     "ja": "ツナキムチチャーハン"
    },
@@ -1807,7 +1807,7 @@
   {
    "id": "spicy-squid-stirfry-bowl",
    "name": {
-    "ko": "매콤 오징어 볶음밥 도시락",
+    "ko": "매콤 오징어볶음밥",
     "en": "Spicy Squid Stir-fry Bowl",
     "ja": "ピリ辛イカ炒め弁当"
    },
@@ -1912,7 +1912,7 @@
   {
    "id": "garlic-shrimp-fried-rice",
    "name": {
-    "ko": "마늘 새우 볶음밥",
+    "ko": "마늘 새우볶음밥",
     "en": "Garlic Shrimp Fried Rice",
     "ja": "ガーリックシュリンプチャーハン"
    },
@@ -2009,7 +2009,7 @@
   {
    "id": "squid-broccoli-oyster-bowl",
    "name": {
-    "ko": "오징어 브로콜리 굴소스 도시락",
+    "ko": "오징어 브로콜리 굴소스볶음",
     "en": "Squid & Broccoli Oyster Stir-fry Bowl",
     "ja": "イカとブロッコリーのオイスター炒め弁当"
    },
@@ -2110,7 +2110,7 @@
   {
    "id": "eggplant-mushroom-deopbap",
    "name": {
-    "ko": "가지 새송이 굴소스 덮밥",
+    "ko": "가지 새송이 덮밥",
     "en": "Eggplant & Mushroom Rice Bowl",
     "ja": "ナスとエリンギのオイスターソース丼"
    },
@@ -2207,7 +2207,7 @@
   {
    "id": "potato-carrot-barley-bowl",
    "name": {
-    "ko": "감자 당근 조림 보리밥 도시락",
+    "ko": "감자 당근조림",
     "en": "Braised Potato & Carrot Bowl",
     "ja": "じゃがいもと人参の煮物と大麦ご飯"
    },
@@ -2304,7 +2304,7 @@
   {
    "id": "mushroom-bibimbap-bowl",
    "name": {
-    "ko": "버섯 콩나물 비빔밥 도시락",
+    "ko": "버섯 콩나물 비빔밥",
     "en": "Mushroom & Bean Sprout Bibimbap",
     "ja": "きもう少し豆もやしのビビンバ弁当"
    },
@@ -2406,7 +2406,7 @@
   {
    "id": "chicken-breast-oats-bowl",
    "name": {
-    "ko": "닭가슴살 오트밀 채소볼",
+    "ko": "닭가슴살 오트밀볼",
     "en": "Chicken Breast & Oatmeal Veggie Bowl",
     "ja": "鶏むね肉とオートミールの野菜ボウル"
    },
@@ -2503,7 +2503,7 @@
   {
    "id": "pork-shoulder-chili-stirfry",
    "name": {
-    "ko": "돼지 앞다리살 풋고추 볶음밥",
+    "ko": "돼지고기 풋고추 볶음밥",
     "en": "Pork Shoulder & Chili Pepper Fried Rice",
     "ja": "豚前足肉と青唐辛子のチャーハン"
    },
@@ -2681,7 +2681,7 @@
   {
    "id": "mackerel-potato-grill",
    "name": {
-    "ko": "고등어 구이 감자 도시락",
+    "ko": "고등어구이와 감자",
     "en": "Grilled Mackerel & Potato Lunchbox",
     "ja": "焼きサバとジャガイモのお弁当"
    },
@@ -2766,7 +2766,7 @@
   {
    "id": "chicken-leg-curry",
    "name": {
-    "ko": "닭고기 채소 카레 덮밥",
+    "ko": "닭고기 채소 카레",
     "en": "Chicken & Vegetable Curry Rice",
     "ja": "鶏肉と野菜のカレー丼"
    },
@@ -2862,7 +2862,7 @@
   {
    "id": "pork-shoulder-spinach-mix",
    "name": {
-    "ko": "돼지 앞다리살 시금치 덮밥",
+    "ko": "돼지고기 시금치 덮밥",
     "en": "Pork Shoulder & Spinach Rice Bowl",
     "ja": "豚前足肉とほうれん草の丼"
    },
@@ -2954,7 +2954,7 @@
   {
    "id": "tuna-egg-omelet-rice",
    "name": {
-    "ko": "참치 달걀 볶음밥",
+    "ko": "참치 달걀볶음밥",
     "en": "Tuna & Egg Fried Rice",
     "ja": "ツナと卵のチャーハン"
    },
@@ -3124,7 +3124,7 @@
   {
    "id": "white-bean-chicken-stew",
    "name": {
-    "ko": "흰콩 닭고기 조림 덮밥",
+    "ko": "닭고기 흰콩조림 덮밥",
     "en": "Braised Chicken & White Bean Rice Bowl",
     "ja": "白インゲン豆と鶏肉の煮込み丼"
    },
@@ -3228,7 +3228,7 @@
   {
    "id": "pork-shoulder-cabbage-stirfry",
    "name": {
-    "ko": "돼지 앞다리살 양배추 굴소스 볶음",
+    "ko": "돼지고기 양배추 굴소스볶음",
     "en": "Pork Shoulder & Cabbage Oyster Sauce Stir-fry",
     "ja": "豚前足肉とキャベツのオイスターソース炒め"
    },
@@ -3312,7 +3312,7 @@
   {
    "id": "oatmeal-veggie-mix",
    "name": {
-    "ko": "오트밀 채소 볶음밥",
+    "ko": "오트밀 채소볶음밥",
     "en": "Oatmeal Vegetable Fried Rice",
     "ja": "オートミールの野菜チャーハン"
    },
@@ -3401,7 +3401,7 @@
   {
    "id": "potato-egg-salad-box",
    "name": {
-    "ko": "감자 달걀 샐러드 도시락",
+    "ko": "감자 달걀 샐러드",
     "en": "Potato & Egg Salad Lunchbox",
     "ja": "ジャガイモと卵のサラダ弁当"
    },
@@ -3486,7 +3486,7 @@
   {
    "id": "tofu-steak-veggie",
    "name": {
-    "ko": "두부 스테이크 채소 구이",
+    "ko": "두부 스테이크와 채소구이",
     "en": "Tofu Steak & Grilled Vegetables",
     "ja": "豆腐ステーキと焼き野菜"
    },
@@ -3570,7 +3570,7 @@
   {
    "id": "sweetpotato-egg-box",
    "name": {
-    "ko": "고구마 달걀 도시락",
+    "ko": "고구마 달걀 세트",
     "en": "Sweet Potato & Egg Lunchbox",
     "ja": "さつまいもと卵のお弁当"
    },
@@ -3822,7 +3822,7 @@
   {
    "id": "import-belly-perilla-rice",
    "name": {
-    "ko": "삼겹살 깻잎 간장구이 잡곡밥",
+    "ko": "삼겹살 깻잎 간장구이",
     "en": "Pork Belly & Perilla Leaf Soy-Glazed Multigrain Rice",
     "ja": "豚バラ肉とエゴマの葉の醤油焼き雑穀米"
    },
@@ -3907,7 +3907,7 @@
   {
    "id": "spanish-minari-steam",
    "name": {
-    "ko": "삼치 미나리 찜 도시락",
+    "ko": "삼치 미나리찜",
     "en": "Spanish Mackerel & Water Dropwort Steamed Lunch Box",
     "ja": "サワラとセリの蒸し物弁当"
    },
@@ -3992,7 +3992,7 @@
   {
    "id": "clam-eolgari-rice",
    "name": {
-    "ko": "바지락 얼갈이 된장 덮밥",
+    "ko": "바지락 얼갈이 된장덮밥",
     "en": "Manila Clam & Summer Cabbage Soybean Paste Rice Bowl",
     "ja": "あさりとオルガリ（若い白菜）の味噌丼"
    },
@@ -4085,7 +4085,7 @@
   {
    "id": "octopus-kkwari-stirfry",
    "name": {
-    "ko": "낙지 꽈리고추 볶음 도시락",
+    "ko": "낙지 꽈리고추볶음",
     "en": "Octopus & Shishito Pepper Stir-fry Lunch Box",
     "ja": "タコとシシトウの炒め物弁当"
    },
@@ -4181,7 +4181,7 @@
   {
    "id": "scallop-chives-salad",
    "name": {
-    "ko": "가리비 부추무침 도시락",
+    "ko": "가리비 부추무침",
     "en": "Scallop & Chive Salad Lunch Box",
     "ja": "ホタテとニラの和え物弁当"
    },
@@ -4277,7 +4277,7 @@
   {
    "id": "japanese-mackfillet-glaze",
    "name": {
-    "ko": "고등어 필렛 생강 간장구이",
+    "ko": "고등어 생강 간장구이",
     "en": "Mackerel Fillet Ginger Soy Glaze",
     "ja": "鯖フィレの生姜醤油焼き"
    },
@@ -4373,7 +4373,7 @@
   {
    "id": "babyoyster-eggplant-gratin",
    "name": {
-    "ko": "애느타리 가지 달걀 오믈렛 도시락",
+    "ko": "가지 버섯 오믈렛",
     "en": "Oyster Mushroom, Eggplant & Egg Omelet Lunch Box",
     "ja": "ヒラタケとナスの卵オムレツ弁当"
    },
@@ -4465,7 +4465,7 @@
   {
    "id": "cockle-lettuce-rice-bowl",
    "name": {
-    "ko": "꼬막 상추 비빔밥 도시락",
+    "ko": "꼬막 상추 비빔밥",
     "en": "Cockle & Lettuce Bibimbap Lunch Box",
     "ja": "ハイガイとレタスのビビンバ弁当"
    },
@@ -4550,7 +4550,7 @@
   {
    "id": "mussel-bellpepper-stirfry",
    "name": {
-    "ko": "홍합 피망 굴소스 볶음",
+    "ko": "홍합 피망 굴소스볶음",
     "en": "Mussel & Bell Pepper Oyster Sauce Stir-fry",
     "ja": "ムール貝とピーマンのオイスターソース炒め"
    },
@@ -4646,7 +4646,7 @@
   {
    "id": "import-belly-paprika-roll",
    "name": {
-    "ko": "삼겹살 파프리카 굴소스 롤",
+    "ko": "삼겹살 파프리카말이",
     "en": "Pork Belly & Paprika Oyster Sauce Roll",
     "ja": "豚バラ肉とパプリカのオイスターソースロール"
    },
@@ -4738,7 +4738,7 @@
   {
    "id": "pollock-cherrytomato-sour",
    "name": {
-    "ko": "동태 방울토마토 달걀볶음 도시락",
+    "ko": "동태 토마토 달걀볶음",
     "en": "Pollack, Cherry Tomato & Egg Stir-fry Lunch Box",
     "ja": "スケトウダラとミニトマトの卵炒め弁当"
    },
@@ -4842,7 +4842,7 @@
   {
    "id": "apple-importbelly-salad",
    "name": {
-    "ko": "사과 삼겹살 샐러드와 고구마",
+    "ko": "사과 삼겹살 샐러드",
     "en": "Apple, Pork Belly Salad & Sweet Potato",
     "ja": "リンゴと豚バラ肉のサラダとさつまいも"
    },
@@ -4934,7 +4934,7 @@
   {
    "id": "tofu-sprouts-peanut-noodle",
    "name": {
-    "ko": "두부 콩나물 땅콩볶음 덮밥",
+    "ko": "두부 콩나물 볶음덮밥",
     "en": "Tofu, Bean Sprout & Peanut Stir-fry Rice Bowl",
     "ja": "豆腐と豆もやしとピーナッツの炒め丼"
    },
@@ -5027,7 +5027,7 @@
   {
    "id": "shrimp-cheongyang-rice",
    "name": {
-    "ko": "새우 청양고추 볶음밥",
+    "ko": "청양고추 새우볶음밥",
     "en": "Shrimp & Cheongyang Chili Fried Rice",
     "ja": "エビと青唐辛子のチャーハン"
    },
@@ -5220,7 +5220,7 @@
   {
    "id": "tuna-kimchi-udon",
    "name": {
-    "ko": "참치 김치 볶음우동",
+    "ko": "참치 김치볶음우동",
     "en": "Tuna Kimchi Stir-fried Udon",
     "ja": "ツナキムチ焼きうどん"
    },
@@ -5321,7 +5321,7 @@
   {
    "id": "tuna-egg-wrap",
    "name": {
-    "ko": "참치 달걀 또띠아 랩",
+    "ko": "참치 달걀 또띠아랩",
     "en": "Tuna & Egg Tortilla Wrap",
     "ja": "ツナと卵のトルティーヤラップ"
    },
@@ -5507,7 +5507,7 @@
   {
    "id": "chicken-barley-salad",
    "name": {
-    "ko": "닭가슴살 보리 샐러드",
+    "ko": "닭가슴살 샐러드",
     "en": "Chicken & Barley Salad Bowl",
     "ja": "鶏むね肉と大麦のサラダボウル"
    },
@@ -5895,7 +5895,7 @@
   {
    "id": "airfryer-chicken-potato",
    "name": {
-    "ko": "닭고기 감자 에어프라이어 구이",
+    "ko": "닭고기 감자구이",
     "en": "Air-fried Chicken & Potatoes",
     "ja": "鶏肉とじゃがいものエアフライヤー焼き"
    },
@@ -5988,7 +5988,7 @@
   {
    "id": "lemon-garlic-chicken",
    "name": {
-    "ko": "레몬 마늘 닭가슴살 구이",
+    "ko": "닭가슴살 레몬 마늘구이",
     "en": "Lemon Garlic Chicken with Potatoes",
     "ja": "レモンガーリックチキンとじゃがいも"
    },
@@ -6178,7 +6178,7 @@
   {
    "id": "kimchi-soontofu-stew",
    "name": {
-    "ko": "김치 순두부찌개와 밥",
+    "ko": "김치 순두부찌개",
     "en": "Kimchi Soft Tofu Stew with Rice",
     "ja": "キムチスンドゥブチゲとご飯"
    },
@@ -6373,7 +6373,7 @@
   {
    "id": "oyakodon",
    "name": {
-    "ko": "닭고기 달걀 덮밥(오야코동)",
+    "ko": "닭고기 달걀 덮밥",
     "en": "Oyakodon (Chicken & Egg Rice Bowl)",
     "ja": "親子丼"
    },
@@ -6821,7 +6821,7 @@
   {
    "id": "tofu-veggie-wrap",
    "name": {
-    "ko": "두부 채소 또띠아 랩",
+    "ko": "두부 채소 또띠아랩",
     "en": "Tofu & Veggie Tortilla Wrap",
     "ja": "豆腐と野菜のトルティーヤラップ"
    },
@@ -7100,7 +7100,7 @@
   {
    "id": "vienna-sausage-vegetable-lunchbox",
    "name": {
-    "ko": "비엔나 소시지 채소볶음 도시락",
+    "ko": "비엔나소시지 채소볶음",
     "en": "Mini Sausage and Vegetable Lunch Box",
     "ja": "ウインナーと野菜のケチャップ炒め弁当"
    },
@@ -7193,7 +7193,7 @@
   {
    "id": "ham-egg-fried-rice",
    "name": {
-    "ko": "햄 달걀 볶음밥",
+    "ko": "햄 달걀볶음밥",
     "en": "Ham and Egg Fried Rice",
     "ja": "ハムと卵のチャーハン"
    },
@@ -7290,7 +7290,7 @@
   {
    "id": "bacon-cabbage-rice-bowl",
    "name": {
-    "ko": "베이컨 양배추 볶음 덮밥",
+    "ko": "베이컨 양배추 덮밥",
     "en": "Bacon and Cabbage Rice Bowl",
     "ja": "ベーコンとキャベツの炒め丼"
    },
@@ -7379,7 +7379,7 @@
   {
    "id": "fishcake-stir-fry-lunchbox",
    "name": {
-    "ko": "어묵볶음 도시락",
+    "ko": "어묵볶음 정식",
     "en": "Stir-Fried Fish Cake Lunch Box",
     "ja": "韓国おでんの甘辛炒め弁当"
    },
@@ -7480,7 +7480,7 @@
   {
    "id": "spicy-gochujang-fishcake-rice-bowl",
    "name": {
-    "ko": "매콤 어묵 고추장볶음 덮밥",
+    "ko": "고추장 어묵 덮밥",
     "en": "Spicy Gochujang Fish Cake Rice Bowl",
     "ja": "韓国おでんのピリ辛コチュジャン炒め丼"
    },
@@ -7581,7 +7581,7 @@
   {
    "id": "crabstick-rolled-omelet-lunchbox",
    "name": {
-    "ko": "게맛살 달걀말이 도시락",
+    "ko": "맛살 달걀말이",
     "en": "Crab Stick Rolled Omelet Lunch Box",
     "ja": "カニカマ入り卵焼き弁当"
    },
@@ -7961,7 +7961,7 @@
   {
    "id": "lamb-green-onion-rice-bowl",
    "name": {
-    "ko": "양고기 대파 볶음 덮밥",
+    "ko": "양고기 대파볶음 덮밥",
     "en": "Lamb and Green Onion Rice Bowl",
     "ja": "ラムと長ねぎの炒め丼"
    },
@@ -8061,7 +8061,7 @@
   {
    "id": "japchae-rice-bowl",
    "name": {
-    "ko": "잡채밥",
+    "ko": "잡채 덮밥",
     "en": "Japchae Rice Bowl",
     "ja": "チャプチェ丼"
    },
@@ -8190,7 +8190,7 @@
   {
    "id": "beef-radish-soup",
    "name": {
-    "ko": "소고기 뭇국과 밥",
+    "ko": "소고기 뭇국",
     "en": "Beef and Radish Soup with Rice",
     "ja": "牛肉と大根のスープとご飯"
    },
@@ -8294,7 +8294,7 @@
   {
    "id": "beef-seaweed-soup",
    "name": {
-    "ko": "소고기 미역국과 밥",
+    "ko": "소고기 미역국",
     "en": "Beef and Seaweed Soup with Rice",
     "ja": "牛肉とわかめのスープとご飯"
    },
@@ -8394,7 +8394,7 @@
   {
    "id": "beef-napa-shiitake-soup",
    "name": {
-    "ko": "소고기 배추 표고버섯국과 밥",
+    "ko": "소고기 배추버섯국",
     "en": "Beef, Napa Cabbage and Shiitake Soup with Rice",
     "ja": "牛肉と白菜としいたけのスープとご飯"
    },
@@ -8486,7 +8486,7 @@
   {
    "id": "clam-soft-tofu-stew",
    "name": {
-    "ko": "바지락 순두부찌개와 밥",
+    "ko": "바지락 순두부찌개",
     "en": "Clam and Soft Tofu Stew with Rice",
     "ja": "あさりのスンドゥブチゲとご飯"
    },
@@ -8594,7 +8594,7 @@
   {
    "id": "egg-soft-tofu-soup",
    "name": {
-    "ko": "달걀 순두부 맑은국과 밥",
+    "ko": "달걀 순두부국",
     "en": "Clear Egg and Soft Tofu Soup with Rice",
     "ja": "卵とおぼろ豆腐の澄ましスープとご飯"
    },
@@ -8699,7 +8699,7 @@
   {
    "id": "pollock-radish-stew",
    "name": {
-    "ko": "동태 무 매운탕과 밥",
+    "ko": "동태 매운탕",
     "en": "Spicy Pollock and Radish Soup with Rice",
     "ja": "スケトウダラと大根の辛いスープとご飯"
    },
@@ -8815,7 +8815,7 @@
   {
    "id": "pollock-sprout-clear-soup",
    "name": {
-    "ko": "동태 콩나물 맑은탕과 밥",
+    "ko": "동태 콩나물 맑은탕",
     "en": "Clear Pollock and Soybean Sprout Soup with Rice",
     "ja": "スケトウダラと豆もやしの澄ましスープとご飯"
    },
@@ -8928,7 +8928,7 @@
   {
    "id": "mussel-seaweed-soup",
    "name": {
-    "ko": "홍합 미역국과 밥",
+    "ko": "홍합 미역국",
     "en": "Mussel and Seaweed Soup with Rice",
     "ja": "ムール貝とわかめのスープとご飯"
    },
@@ -9028,7 +9028,7 @@
   {
    "id": "mussel-napa-soup",
    "name": {
-    "ko": "홍합 배추국과 밥",
+    "ko": "홍합 배추국",
     "en": "Mussel and Napa Cabbage Soup with Rice",
     "ja": "ムール貝と白菜のスープとご飯"
    },
@@ -9124,7 +9124,7 @@
   {
    "id": "cockle-doenjang-soup",
    "name": {
-    "ko": "꼬막 아욱 대신 시금치 된장국과 밥",
+    "ko": "꼬막 시금치 된장국",
     "en": "Cockle and Spinach Doenjang Soup with Rice",
     "ja": "ハイガイとほうれん草のテンジャンスープとご飯"
    },
@@ -9224,7 +9224,7 @@
   {
    "id": "cockle-radish-soup",
    "name": {
-    "ko": "꼬막 무 맑은국과 밥",
+    "ko": "꼬막 맑은 뭇국",
     "en": "Clear Cockle and Radish Soup with Rice",
     "ja": "ハイガイと大根の澄ましスープとご飯"
    },
@@ -9324,7 +9324,7 @@
   {
    "id": "budae-tteok-stew",
    "name": {
-    "ko": "떡 부대찌개와 밥",
+    "ko": "떡 부대찌개",
     "en": "Army Stew with Rice Cakes and Rice",
     "ja": "餅入りプデチゲとご飯"
    },
@@ -9554,7 +9554,7 @@
   {
    "id": "tofu-kimchi-stew",
    "name": {
-    "ko": "두부 버섯 김치찌개와 밥",
+    "ko": "두부 버섯 김치찌개",
     "en": "Tofu, Mushroom and Kimchi Stew with Rice",
     "ja": "豆腐ときのこのキムチチゲとご飯"
    },
@@ -9663,7 +9663,7 @@
   {
    "id": "tofu-zucchini-doenjang-stew",
    "name": {
-    "ko": "두부 애호박 된장찌개와 밥",
+    "ko": "두부 애호박 된장찌개",
     "en": "Tofu and Zucchini Doenjang Stew with Rice",
     "ja": "豆腐とズッキーニのテンジャンチゲとご飯"
    },
@@ -9760,7 +9760,7 @@
   {
    "id": "pork-kimchi-stew",
    "name": {
-    "ko": "돼지고기 김치찌개와 밥",
+    "ko": "돼지고기 김치찌개",
     "en": "Pork and Kimchi Stew with Rice",
     "ja": "豚キムチチゲとご飯"
    },
@@ -9869,7 +9869,7 @@
   {
    "id": "chicken-potato-clear-soup",
    "name": {
-    "ko": "닭고기 감자 맑은탕과 밥",
+    "ko": "닭고기 감자 맑은국",
     "en": "Clear Chicken and Potato Soup with Rice",
     "ja": "鶏肉とじゃがいもの澄ましスープとご飯"
    },
@@ -9978,7 +9978,7 @@
   {
    "id": "egg-mung-sprout-soup",
    "name": {
-    "ko": "숙주 달걀국과 밥",
+    "ko": "숙주 달걀국",
     "en": "Mung Bean Sprout and Egg Soup with Rice",
     "ja": "もやしと卵のスープとご飯"
    },
@@ -10087,7 +10087,7 @@
   {
    "id": "beef-mung-sprout-spicy-soup",
    "name": {
-    "ko": "소고기 숙주 얼큰국과 밥",
+    "ko": "얼큰 소고기 숙주국",
     "en": "Spicy Beef and Mung Bean Sprout Soup with Rice",
     "ja": "牛肉ともやしの辛いスープとご飯"
    },
@@ -10195,7 +10195,7 @@
   {
    "id": "anchovy-eolgari-doenjang-soup",
    "name": {
-    "ko": "멸치 얼갈이 두부 된장국과 밥",
+    "ko": "멸치 얼갈이 된장국",
     "en": "Young Cabbage and Tofu Soup in Anchovy Broth with Rice",
     "ja": "煮干しだしの若白菜と豆腐のテンジャンスープとご飯"
    },
@@ -10296,7 +10296,7 @@
   {
    "id": "clam-potato-zucchini-soup",
    "name": {
-    "ko": "바지락 감자 애호박국과 밥",
+    "ko": "바지락 감자 애호박국",
     "en": "Clam, Potato and Zucchini Soup with Rice",
     "ja": "あさりとじゃがいもとズッキーニのスープとご飯"
    },
@@ -10400,7 +10400,7 @@
   {
    "id": "squid-radish-spicy-soup",
    "name": {
-    "ko": "오징어 뭇국과 밥",
+    "ko": "오징어 뭇국",
     "en": "Spicy Squid and Radish Soup with Rice",
     "ja": "イカと大根の辛いスープとご飯"
    },
@@ -10500,7 +10500,7 @@
   {
    "id": "pork-napa-sprout-soup",
    "name": {
-    "ko": "돼지고기 배추 콩나물국과 밥",
+    "ko": "돼지고기 배추 콩나물국",
     "en": "Pork, Napa Cabbage and Soybean Sprout Soup with Rice",
     "ja": "豚肉と白菜と豆もやしのスープとご飯"
    },
@@ -10609,7 +10609,7 @@
   {
    "id": "fishcake-kimchi-soup",
    "name": {
-    "ko": "어묵 김치국과 밥",
+    "ko": "어묵 김치국",
     "en": "Fish Cake and Kimchi Soup with Rice",
     "ja": "練り物とキムチのスープとご飯"
    },
@@ -10714,7 +10714,7 @@
   {
    "id": "beef-shiitake-rice-bowl",
    "name": {
-    "ko": "소고기 표고 생강조림 덮밥",
+    "ko": "소고기 표고조림 덮밥",
     "en": "Ginger Beef and Shiitake Rice Bowl",
     "ja": "牛肉としいたけの生姜煮丼"
    },
@@ -10937,7 +10937,7 @@
   {
    "id": "beef-bokchoy-shiitake-stirfry",
    "name": {
-    "ko": "소고기 청경채 표고볶음 도시락",
+    "ko": "소고기 청경채 표고볶음",
     "en": "Beef, Bok Choy and Shiitake Stir-Fry",
     "ja": "牛肉とチンゲンサイのしいたけ炒め弁当"
    },
@@ -11046,7 +11046,7 @@
   {
    "id": "beef-eggplant-kkwari-stirfry",
    "name": {
-    "ko": "소고기 가지 꽈리고추 볶음 도시락",
+    "ko": "소고기 가지 꽈리고추볶음",
     "en": "Beef, Eggplant and Shishito Pepper Stir-Fry",
     "ja": "牛肉となすのししとう炒め弁当"
    },
@@ -11158,7 +11158,7 @@
   {
    "id": "beef-button-greenchili-stirfry",
    "name": {
-    "ko": "소고기 양송이 풋고추 볶음 도시락",
+    "ko": "소고기 양송이 풋고추볶음",
     "en": "Beef, Mushroom and Green Chili Stir-Fry",
     "ja": "牛肉とマッシュルームの青唐辛子炒め弁当"
    },
@@ -11263,7 +11263,7 @@
   {
    "id": "porkbelly-squid-perilla-stirfry",
    "name": {
-    "ko": "삼겹살 오징어 깻잎볶음 도시락",
+    "ko": "삼겹살 오징어볶음",
     "en": "Spicy Pork Belly and Squid Stir-Fry with Perilla",
     "ja": "豚バラといかのえごま炒め弁当"
    },
@@ -11375,7 +11375,7 @@
   {
    "id": "porkneck-octopus-ginger-stirfry",
    "name": {
-    "ko": "목살 낙지 생강볶음 도시락",
+    "ko": "목살 낙지 생강볶음",
     "en": "Pork Shoulder and Octopus Ginger Stir-Fry",
     "ja": "豚肩ロースとテナガダコの生姜炒め弁当"
    },
@@ -11491,7 +11491,7 @@
   {
    "id": "chicken-chives-enoki-stirfry",
    "name": {
-    "ko": "닭가슴살 부추 팽이볶음 도시락",
+    "ko": "닭가슴살 부추 팽이버섯볶음",
     "en": "Chicken, Garlic Chive and Enoki Stir-Fry",
     "ja": "鶏むね肉とにら・えのきの炒め弁当"
    },
@@ -11597,7 +11597,7 @@
   {
    "id": "chicken-eggplant-doenjang-stirfry",
    "name": {
-    "ko": "닭가슴살 가지 표고 된장볶음 도시락",
+    "ko": "닭가슴살 가지 된장볶음",
     "en": "Chicken and Eggplant Stir-Fry with Doenjang",
     "ja": "鶏むね肉となす・しいたけの韓国味噌炒め弁当"
    },
@@ -11710,7 +11710,7 @@
   {
    "id": "tofu-shrimp-bokchoy-stirfry",
    "name": {
-    "ko": "두부 새우 청경채 볶음 도시락",
+    "ko": "두부 새우 청경채볶음",
     "en": "Tofu, Shrimp and Bok Choy Stir-Fry",
     "ja": "豆腐とえび・チンゲンサイの炒め弁当"
    },
@@ -11831,7 +11831,7 @@
   {
    "id": "duck-kkwari-stirfry",
    "name": {
-    "ko": "오리고기 꽈리고추 볶음 도시락",
+    "ko": "오리고기 꽈리고추볶음",
     "en": "Duck and Shishito Pepper Stir-Fry",
     "ja": "鴨肉とししとうの炒め弁当"
    },
@@ -11931,7 +11931,7 @@
   {
    "id": "lamb-button-cumin-free-stirfry",
    "name": {
-    "ko": "양고기 양송이 마늘볶음 도시락",
+    "ko": "양고기 양송이 마늘볶음",
     "en": "Lamb and Mushroom Garlic Stir-Fry",
     "ja": "ラム肉とマッシュルームのにんにく炒め弁当"
    },
@@ -12031,7 +12031,7 @@
   {
    "id": "smokedduck-chives-mungsprouts-stirfry",
    "name": {
-    "ko": "훈제오리 부추 숙주볶음 도시락",
+    "ko": "훈제오리 부추 숙주볶음",
     "en": "Smoked Duck, Chive and Bean Sprout Stir-Fry",
     "ja": "合鴨スモークとにら・もやしの炒め弁当"
    },
@@ -12136,7 +12136,7 @@
   {
    "id": "sausage-bacon-potato-curry-stirfry",
    "name": {
-    "ko": "소시지 베이컨 감자 카레볶음 도시락",
+    "ko": "소시지 베이컨 카레볶음",
     "en": "Curried Sausage, Bacon and Potato Stir-Fry",
     "ja": "ソーセージとベーコン・じゃがいものカレー炒め弁当"
    },
@@ -12245,7 +12245,7 @@
   {
    "id": "sausage-bacon-corn-ketchup-stirfry",
    "name": {
-    "ko": "소시지 베이컨 옥수수 케첩볶음 도시락",
+    "ko": "소시지 베이컨 케첩볶음",
     "en": "Sausage, Bacon and Corn Ketchup Stir-Fry",
     "ja": "ソーセージとベーコン・コーンのケチャップ炒め弁当"
    },
@@ -12354,7 +12354,7 @@
   {
    "id": "salmon-enoki-butter-stirfry",
    "name": {
-    "ko": "연어 팽이버섯 버터간장 볶음 도시락",
+    "ko": "연어 팽이 버터간장볶음",
     "en": "Salmon and Enoki Butter-Soy Stir-Fry",
     "ja": "鮭とえのきのバター醤油炒め弁当"
    },
@@ -12459,7 +12459,7 @@
   {
    "id": "spanish-babyoyster-gochujang-stirfry",
    "name": {
-    "ko": "삼치 애느타리 고추장볶음 도시락",
+    "ko": "삼치 버섯 고추장볶음",
     "en": "Spanish Mackerel and Oyster Mushroom Gochujang Stir-Fry",
     "ja": "サワラとひらたけのコチュジャン炒め弁当"
    },
@@ -12567,7 +12567,7 @@
   {
    "id": "porkbelly-kkwari-doenjang-roast",
    "name": {
-    "ko": "삼겹살 꽈리고추 된장구이 도시락",
+    "ko": "삼겹살 꽈리고추 된장구이",
     "en": "Doenjang-Roasted Pork Belly and Shishito Peppers",
     "ja": "豚バラとししとうの韓国味噌焼き弁当"
    },
@@ -12663,7 +12663,7 @@
   {
    "id": "porkneck-shiitake-gochujang-roast",
    "name": {
-    "ko": "목살 표고 고추장구이 도시락",
+    "ko": "목살 표고 고추장구이",
     "en": "Gochujang-Roasted Pork Shoulder and Shiitake",
     "ja": "豚肩ロースとしいたけのコチュジャン焼き弁当"
    },
@@ -12764,7 +12764,7 @@
   {
    "id": "squid-shrimp-lemon-roast",
    "name": {
-    "ko": "오징어 새우 레몬구이 도시락",
+    "ko": "오징어 새우 레몬구이",
     "en": "Lemon-Roasted Squid and Shrimp",
     "ja": "いかとえびのレモン焼き弁当"
    },
@@ -12877,7 +12877,7 @@
   {
    "id": "octopus-scallop-garlic-roast",
    "name": {
-    "ko": "낙지 가리비 마늘구이 도시락",
+    "ko": "낙지 가리비 마늘구이",
     "en": "Garlic-Roasted Octopus and Scallops",
     "ja": "テナガダコと帆立のにんにく焼き弁当"
    },
@@ -12989,7 +12989,7 @@
   {
    "id": "duck-eggplant-ginger-roast",
    "name": {
-    "ko": "오리고기 가지 생강구이 도시락",
+    "ko": "오리고기 가지 생강구이",
     "en": "Ginger-Roasted Duck and Eggplant",
     "ja": "鴨肉となすの生姜焼き弁当"
    },
@@ -13089,7 +13089,7 @@
   {
    "id": "lamb-greenchili-garlic-roast",
    "name": {
-    "ko": "양고기 풋고추 마늘구이 도시락",
+    "ko": "양고기 풋고추 마늘구이",
     "en": "Roasted Lamb with Green Chilies and Garlic",
     "ja": "ラム肉と青唐辛子のにんにく焼き弁当"
    },
@@ -13185,7 +13185,7 @@
   {
    "id": "smokedduck-babyoyster-sweetpotato-roast",
    "name": {
-    "ko": "훈제오리 애느타리 고구마구이",
+    "ko": "훈제오리 고구마구이",
     "en": "Roasted Smoked Duck, Oyster Mushrooms and Sweet Potato",
     "ja": "合鴨スモークとひらたけ・さつまいものロースト"
    },
@@ -13282,7 +13282,7 @@
   {
    "id": "salmon-ginger-doenjang-roast",
    "name": {
-    "ko": "연어 생강 된장구이 도시락",
+    "ko": "연어 생강 된장구이",
     "en": "Ginger and Doenjang-Roasted Salmon",
     "ja": "鮭の生姜韓国味噌焼き弁当"
    },
@@ -13379,7 +13379,7 @@
   {
    "id": "spanish-perilla-gochujang-grill",
    "name": {
-    "ko": "삼치 깻잎 고추장구이 도시락",
+    "ko": "삼치 깻잎 고추장구이",
     "en": "Gochujang-Grilled Spanish Mackerel with Perilla",
     "ja": "サワラのえごまコチュジャン焼き弁当"
    },
@@ -13487,7 +13487,7 @@
   {
    "id": "saury-potato-cheese-bake",
    "name": {
-    "ko": "꽁치 감자 치즈구이 도시락",
+    "ko": "꽁치 감자 치즈구이",
     "en": "Saury and Potato Cheese Bake with Rice",
     "ja": "さんまとじゃがいものチーズ焼き弁当"
    },
@@ -13592,7 +13592,7 @@
   {
    "id": "beef-lotusroot-sesame-patties",
    "name": {
-    "ko": "소고기 연근 참깨구이 도시락",
+    "ko": "소고기 연근 참깨구이",
     "en": "Beef and Lotus Root Sesame Patties",
     "ja": "牛肉とれんこんのごま焼き弁当"
    },
@@ -13704,7 +13704,7 @@
   {
    "id": "tofu-corn-cheese-bake",
    "name": {
-    "ko": "두부 옥수수 치즈구이 도시락",
+    "ko": "두부 콘치즈구이",
     "en": "Tofu and Corn Cheese Bake with Rice",
     "ja": "豆腐とコーンのチーズ焼き弁当"
    },
@@ -13805,7 +13805,7 @@
   {
    "id": "beef-lotus-burdock-braise",
    "name": {
-    "ko": "소고기 연근 우엉조림 잡곡밥",
+    "ko": "소고기 연근 우엉조림",
     "en": "Soy-Braised Beef and Root Vegetables with Mixed-Grain Rice",
     "ja": "牛肉とれんこん、ごぼうの煮物と雑穀ご飯"
    },
@@ -13909,7 +13909,7 @@
   {
    "id": "beef-shiitake-napa-braise",
    "name": {
-    "ko": "소고기 표고 배추찜 덮밥",
+    "ko": "소고기 배추찜 덮밥",
     "en": "Braised Beef, Shiitake and Napa Rice Bowl",
     "ja": "牛肉としいたけ、白菜の蒸し煮丼"
    },
@@ -14022,7 +14022,7 @@
   {
    "id": "beef-kabocha-potato-braise",
    "name": {
-    "ko": "소고기 단호박 감자조림 도시락",
+    "ko": "소고기 단호박 감자조림",
     "en": "Braised Beef, Kabocha and Potato Lunch Box",
     "ja": "牛肉とかぼちゃ、じゃがいもの煮物弁当"
    },
@@ -14130,7 +14130,7 @@
   {
    "id": "quail-egg-lotus-soy-braise",
    "name": {
-    "ko": "메추리알 연근 장조림 잡곡밥",
+    "ko": "메추리알 연근장조림",
     "en": "Soy-Braised Quail Eggs and Lotus Root with Mixed-Grain Rice",
     "ja": "うずら卵とれんこんの醤油煮と雑穀ご飯"
    },
@@ -14238,7 +14238,7 @@
   {
    "id": "quail-egg-burdock-shiitake-braise",
    "name": {
-    "ko": "메추리알 우엉 표고조림 도시락",
+    "ko": "메추리알 우엉조림",
     "en": "Braised Quail Eggs, Burdock and Shiitake Lunch Box",
     "ja": "うずら卵とごぼう、しいたけの煮物弁当"
    },
@@ -14346,7 +14346,7 @@
   {
    "id": "mackerel-potato-doenjang-braise",
    "name": {
-    "ko": "고등어 감자 된장조림 도시락",
+    "ko": "고등어 감자 된장조림",
     "en": "Doenjang-Braised Mackerel and Potato Lunch Box",
     "ja": "さばとじゃがいもの韓国味噌煮弁当"
    },
@@ -14459,7 +14459,7 @@
   {
    "id": "mackerel-napa-spicy-braise",
    "name": {
-    "ko": "고등어 알배추 고추장찜 잡곡밥",
+    "ko": "매콤 고등어 알배추찜",
     "en": "Gochujang-Braised Mackerel and Napa with Mixed-Grain Rice",
     "ja": "さばと白菜のコチュジャン蒸し煮と雑穀ご飯"
    },
@@ -14572,7 +14572,7 @@
   {
    "id": "pollock-kabocha-soy-braise",
    "name": {
-    "ko": "동태 단호박 간장조림 도시락",
+    "ko": "동태 단호박 간장조림",
     "en": "Soy-Braised Pollock and Kabocha Lunch Box",
     "ja": "スケトウダラとかぼちゃの醤油煮弁当"
    },
@@ -14681,7 +14681,7 @@
   {
    "id": "pollock-zucchini-doenjang-braise",
    "name": {
-    "ko": "동태 애호박 된장찜 도시락",
+    "ko": "동태 애호박 된장찜",
     "en": "Doenjang-Braised Pollock and Zucchini Lunch Box",
     "ja": "スケトウダラと韓国かぼちゃの味噌蒸し煮弁当"
    },
@@ -14802,7 +14802,7 @@
   {
    "id": "saury-radish-ginger-braise",
    "name": {
-    "ko": "꽁치 무 생강조림 도시락",
+    "ko": "꽁치 무 생강조림",
     "en": "Ginger-Braised Saury and Radish Lunch Box",
     "ja": "さんまと大根の生姜煮弁当"
    },
@@ -14903,7 +14903,7 @@
   {
    "id": "saury-eggplant-tomato-braise",
    "name": {
-    "ko": "꽁치 가지 토마토조림 도시락",
+    "ko": "꽁치 가지 토마토조림",
     "en": "Tomato-Braised Saury and Eggplant Lunch Box",
     "ja": "さんまとなすのトマト煮弁当"
    },
@@ -15004,7 +15004,7 @@
   {
    "id": "tofu-eggplant-shiitake-braise",
    "name": {
-    "ko": "두부 가지 표고 간장찜 잡곡밥",
+    "ko": "두부 가지 간장찜",
     "en": "Soy-Braised Tofu, Eggplant and Shiitake with Mixed-Grain Rice",
     "ja": "豆腐となす、しいたけの醤油蒸し煮と雑穀ご飯"
    },
@@ -15117,7 +15117,7 @@
   {
    "id": "chicken-radish-ginger-braise",
    "name": {
-    "ko": "닭고기 무 생강 간장조림 도시락",
+    "ko": "닭고기 무 간장조림",
     "en": "Soy-Ginger Braised Chicken and Radish Lunch Box",
     "ja": "鶏肉と大根の生姜醤油煮弁当"
    },
@@ -15226,7 +15226,7 @@
   {
    "id": "pork-napa-doenjang-braise",
    "name": {
-    "ko": "돼지고기 알배추 된장찜 도시락",
+    "ko": "돼지고기 알배추 된장찜",
     "en": "Doenjang-Braised Pork and Napa Lunch Box",
     "ja": "豚肉と白菜の韓国味噌蒸し煮弁当"
    },
@@ -15339,7 +15339,7 @@
   {
    "id": "sausage-potato-tomato-braise",
    "name": {
-    "ko": "소시지 감자 토마토조림 도시락",
+    "ko": "소시지 감자 토마토조림",
     "en": "Tomato-Braised Sausage and Potato Lunch Box",
     "ja": "ソーセージとじゃがいものトマト煮弁当"
    },
@@ -15452,7 +15452,7 @@
   {
    "id": "egg-zucchini-gochujang-braise",
    "name": {
-    "ko": "달걀 애호박 고추장조림 도시락",
+    "ko": "달걀 애호박 고추장조림",
     "en": "Gochujang-Braised Eggs and Zucchini Lunch Box",
     "ja": "卵と韓国かぼちゃのコチュジャン煮弁当"
    },
@@ -15556,7 +15556,7 @@
   {
    "id": "duck-burdock-soy-braise",
    "name": {
-    "ko": "오리고기 우엉 간장조림 도시락",
+    "ko": "오리고기 우엉 간장조림",
     "en": "Soy-Braised Duck and Burdock Lunch Box",
     "ja": "鴨肉とごぼうの醤油煮弁当"
    },
@@ -15664,7 +15664,7 @@
   {
    "id": "tofu-lentil-curry-braise",
    "name": {
-    "ko": "두부 렌틸콩 카레조림 도시락",
+    "ko": "두부 렌틸콩 카레조림",
     "en": "Curry-Braised Tofu and Lentil Lunch Box",
     "ja": "豆腐とレンズ豆のカレー煮弁当"
    },
@@ -15773,7 +15773,7 @@
   {
    "id": "pork-lotus-peanut-braise",
    "name": {
-    "ko": "돼지고기 연근 땅콩조림 도시락",
+    "ko": "돼지고기 연근 땅콩조림",
     "en": "Braised Pork, Lotus Root and Peanuts Lunch Box",
     "ja": "豚肉とれんこん、落花生の煮物弁当"
    },
@@ -15886,7 +15886,7 @@
   {
    "id": "chicken-cabbage-roll-braise",
    "name": {
-    "ko": "닭고기 양배추롤 토마토찜 도시락",
+    "ko": "닭고기 양배추말이찜",
     "en": "Tomato-Braised Chicken Cabbage Rolls Lunch Box",
     "ja": "鶏肉入りロールキャベツのトマト煮弁当"
    },
@@ -16011,7 +16011,7 @@
   {
    "id": "chicken-kabocha-curry-grill",
    "name": {
-    "ko": "카레 닭가슴살 단호박구이 잡곡밥",
+    "ko": "닭가슴살 단호박 카레구이",
     "en": "Curry-Roasted Chicken and Kabocha with Mixed-Grain Rice",
     "ja": "鶏むね肉とかぼちゃのカレー焼きと雑穀ご飯"
    },
@@ -16120,7 +16120,7 @@
   {
    "id": "tofu-eggplant-cheese-grill",
    "name": {
-    "ko": "두부 가지 토마토 치즈구이 도시락",
+    "ko": "두부 가지 치즈구이",
     "en": "Baked Tofu and Eggplant with Tomato and Cheese Lunch Box",
     "ja": "豆腐となすのトマトチーズ焼き弁当"
    },
@@ -16229,7 +16229,7 @@
   {
    "id": "salmon-doenjang-zucchini-grill",
    "name": {
-    "ko": "연어 애호박 된장구이 도시락",
+    "ko": "연어 애호박 된장구이",
     "en": "Doenjang-Glazed Salmon and Zucchini Lunch Box",
     "ja": "鮭と韓国かぼちゃの韓国味噌焼き弁当"
    },
@@ -16329,7 +16329,7 @@
   {
    "id": "pork-lotus-gochujang-grill",
    "name": {
-    "ko": "돼지고기 연근 고추장구이 도시락",
+    "ko": "돼지고기 연근 고추장구이",
     "en": "Gochujang-Roasted Pork and Lotus Root Lunch Box",
     "ja": "豚肉とれんこんのコチュジャン焼き弁当"
    },
@@ -16442,7 +16442,7 @@
   {
    "id": "duck-apple-shiitake-grill",
    "name": {
-    "ko": "오리고기 사과 표고구이 잡곡밥",
+    "ko": "오리고기 사과 표고구이",
     "en": "Roasted Duck, Apple and Shiitake with Mixed-Grain Rice",
     "ja": "鴨肉とりんご、しいたけのオーブン焼きと雑穀ご飯"
    },
@@ -16554,7 +16554,7 @@
   {
    "id": "beef-bokchoy-stirfried-somen",
    "name": {
-    "ko": "소고기 청경채 볶음소면",
+    "ko": "소고기 청경채 볶음국수",
     "en": "Beef and Bok Choy Stir-Fried Somen",
     "ja": "牛肉とチンゲン菜の焼きそうめん"
    },
@@ -16650,7 +16650,7 @@
   {
    "id": "chicken-peanut-somen",
    "name": {
-    "ko": "닭가슴살 땅콩 비빔소면",
+    "ko": "닭가슴살 땅콩 비빔국수",
     "en": "Chicken Somen with Peanut Dressing",
     "ja": "鶏むね肉とピーナッツだれのそうめん"
    },
@@ -16856,7 +16856,7 @@
   {
    "id": "bacon-cabbage-curry-udon",
    "name": {
-    "ko": "베이컨 양배추 카레볶음우동",
+    "ko": "베이컨 카레볶음우동",
     "en": "Bacon and Cabbage Curry Udon",
     "ja": "ベーコンとキャベツのカレー焼きうどん"
    },
@@ -16953,7 +16953,7 @@
   {
    "id": "salmon-mushroom-milk-pasta",
    "name": {
-    "ko": "연어 양송이 밀크 파스타",
+    "ko": "연어 버섯 우유 파스타",
     "en": "Salmon and Mushroom Milk Sauce Pasta",
     "ja": "鮭とマッシュルームのミルクパスタ"
    },
@@ -17266,7 +17266,7 @@
   {
    "id": "ham-cheddar-corn-pasta",
    "name": {
-    "ko": "햄 체다 콘 파스타",
+    "ko": "햄 콘치즈 파스타",
     "en": "Ham, Cheddar and Corn Pasta",
     "ja": "ハムとチェダーのコーンパスタ"
    },
@@ -17471,7 +17471,7 @@
   {
    "id": "bacon-button-tomato-pasta",
    "name": {
-    "ko": "베이컨 양송이 토마토 파스타",
+    "ko": "베이컨 버섯 토마토 파스타",
     "en": "Bacon and Mushroom Tomato Pasta",
     "ja": "ベーコンとマッシュルームのトマトパスタ"
    },
@@ -17580,7 +17580,7 @@
   {
    "id": "duck-chive-glass-noodles",
    "name": {
-    "ko": "오리고기 부추 볶음당면",
+    "ko": "오리고기 부추 당면볶음",
     "en": "Duck and Chive Stir-Fried Glass Noodles",
     "ja": "鴨肉とにらの春雨炒め"
    },
@@ -17680,7 +17680,7 @@
   {
    "id": "shrimp-sprout-glass-noodles",
    "name": {
-    "ko": "새우 숙주 굴소스 당면볶음",
+    "ko": "새우 숙주 당면볶음",
     "en": "Shrimp and Bean Sprout Glass Noodles",
     "ja": "えびともやしのオイスター春雨炒め"
    },
@@ -17877,7 +17877,7 @@
   {
    "id": "tofu-shiitake-glass-noodles",
    "name": {
-    "ko": "두부 표고 고추장 당면볶음",
+    "ko": "두부 고추장 당면볶음",
     "en": "Tofu and Shiitake Gochujang Glass Noodles",
     "ja": "豆腐としいたけのコチュジャン春雨炒め"
    },
@@ -18085,7 +18085,7 @@
   {
    "id": "salmon-butter-spinach-udon",
    "name": {
-    "ko": "연어 시금치 버터간장 우동",
+    "ko": "연어 시금치 버터우동",
     "en": "Salmon and Spinach Butter Soy Udon",
     "ja": "鮭とほうれん草のバター醤油うどん"
    },
@@ -18186,7 +18186,7 @@
   {
    "id": "egg-sesame-somen",
    "name": {
-    "ko": "달걀 참깨 비빔소면",
+    "ko": "달걀 참깨 비빔국수",
     "en": "Egg Somen with Sesame Dressing",
     "ja": "卵とごまだれのそうめん"
    },
@@ -18294,7 +18294,7 @@
   {
    "id": "ham-pepper-stirfried-somen",
    "name": {
-    "ko": "햄 피망 케첩 볶음소면",
+    "ko": "햄 피망 볶음국수",
     "en": "Ham and Pepper Ketchup Somen",
     "ja": "ハムとピーマンのナポリタン風そうめん"
    },
@@ -18391,7 +18391,7 @@
   {
    "id": "chicken-mozzarella-tomato-pasta",
    "name": {
-    "ko": "닭가슴살 모차렐라 토마토 파스타",
+    "ko": "닭가슴살 토마토 치즈파스타",
     "en": "Chicken and Mozzarella Tomato Pasta",
     "ja": "鶏むね肉とモッツァレラのトマトパスタ"
    },
@@ -18600,7 +18600,7 @@
   {
    "id": "squid-cabbage-spicy-udon",
    "name": {
-    "ko": "오징어 양배추 고추장 볶음우동",
+    "ko": "오징어 고추장 볶음우동",
     "en": "Spicy Squid and Cabbage Udon",
     "ja": "いかとキャベツの旨辛焼きうどん"
    },
@@ -18705,7 +18705,7 @@
   {
    "id": "beef-onion-gyudon",
    "name": {
-    "ko": "소고기 양파 규동",
+    "ko": "소고기 양파 덮밥",
     "en": "Beef and Onion Gyudon",
     "ja": "牛肉と玉ねぎの牛丼"
    },
@@ -18802,7 +18802,7 @@
   {
    "id": "beef-mushroom-tomato-stew-rice",
    "name": {
-    "ko": "소고기 양송이 토마토 스튜밥",
+    "ko": "소고기 토마토 스튜덮밥",
     "en": "Beef and Mushroom Tomato Stew with Rice",
     "ja": "牛肉とマッシュルームのトマト煮込みライス"
    },
@@ -18902,7 +18902,7 @@
   {
    "id": "chicken-mushroom-milk-risotto",
    "name": {
-    "ko": "닭고기 양송이 밀크 리소토",
+    "ko": "닭고기 버섯 리소토",
     "en": "Chicken and Mushroom Milk Risotto",
     "ja": "鶏肉とマッシュルームのミルクリゾット"
    },
@@ -19002,7 +19002,7 @@
   {
    "id": "salmon-corn-rice-gratin",
    "name": {
-    "ko": "연어 옥수수 치즈 도리아",
+    "ko": "연어 콘치즈 도리아",
     "en": "Salmon and Corn Rice Gratin",
     "ja": "鮭とコーンのチーズドリア"
    },
@@ -19111,7 +19111,7 @@
   {
    "id": "pork-bean-tortilla-bake",
    "name": {
-    "ko": "돼지고기 흰콩 또띠아 오븐구이",
+    "ko": "돼지고기 흰콩 또띠아구이",
     "en": "Pork and White Bean Tortilla Bake",
     "ja": "豚肉と白いんげん豆のトルティーヤ焼き"
    },
@@ -19232,7 +19232,7 @@
   {
    "id": "ham-mushroom-tortilla-pizza",
    "name": {
-    "ko": "햄 양송이 또띠아 피자",
+    "ko": "햄 버섯 또띠아피자",
     "en": "Ham and Mushroom Tortilla Pizza",
     "ja": "ハムとマッシュルームのトルティーヤピザ"
    },
@@ -19329,7 +19329,7 @@
   {
    "id": "beef-bokchoy-rice-cake-stirfry",
    "name": {
-    "ko": "소고기 청경채 중화 떡볶음",
+    "ko": "소고기 청경채 중화떡볶이",
     "en": "Chinese-Style Beef and Bok Choy Rice Cakes",
     "ja": "牛肉とチンゲン菜の中華風餅炒め"
    },
@@ -19433,7 +19433,7 @@
   {
    "id": "fishcake-milk-cheese-rice-cakes",
    "name": {
-    "ko": "어묵 밀크치즈 떡 그라탱",
+    "ko": "어묵 치즈 떡 그라탱",
     "en": "Fish Cake and Rice Cake Milk Gratin",
     "ja": "練り物と餅のミルクチーズグラタン"
    },
@@ -19534,7 +19534,7 @@
   {
    "id": "shrimp-egg-tomato-rice",
    "name": {
-    "ko": "새우 달걀 중화 토마토 덮밥",
+    "ko": "새우 토마토 달걀덮밥",
     "en": "Chinese-Style Shrimp, Egg and Tomato Rice",
     "ja": "えびと卵の中華風トマト丼"
    },
@@ -19750,7 +19750,7 @@
   {
    "id": "tofu-lentil-tomato-loaf-rice",
    "name": {
-    "ko": "두부 렌틸콩 토마토 미트로프와 밥",
+    "ko": "두부 렌틸콩 미트로프",
     "en": "Tofu and Lentil Tomato Loaf with Rice",
     "ja": "豆腐とレンズ豆のトマトローフとご飯"
    },
@@ -19875,7 +19875,7 @@
   {
    "id": "spanish-potato-spinach-omelet-bread",
    "name": {
-    "ko": "감자 시금치 스페인식 오믈렛과 빵",
+    "ko": "감자 시금치 오믈렛",
     "en": "Spanish-Style Potato and Spinach Omelet with Bread",
     "ja": "じゃがいもとほうれん草のスペイン風オムレツとパン"
    },
@@ -19979,7 +19979,7 @@
   {
    "id": "lemon-chicken-barley-salad",
    "name": {
-    "ko": "레몬 닭가슴살 상추 보리 샐러드",
+    "ko": "레몬 닭가슴살 샐러드",
     "en": "Lemon Chicken and Barley Salad",
     "ja": "レモンチキンと大麦のサラダ"
    },
@@ -20076,7 +20076,7 @@
   {
    "id": "apple-perilla-chicken-rice-salad",
    "name": {
-    "ko": "사과 깻잎 닭가슴살 현미 샐러드",
+    "ko": "사과 닭가슴살 샐러드",
     "en": "Apple, Perilla, and Chicken Brown Rice Salad",
     "ja": "りんごとエゴマの葉のチキン玄米サラダ"
    },
@@ -20173,7 +20173,7 @@
   {
    "id": "crab-corn-cucumber-pasta-salad",
    "name": {
-    "ko": "게맛살 콘 오이 파스타 샐러드",
+    "ko": "맛살 옥수수 파스타 샐러드",
     "en": "Crab Stick, Corn, and Cucumber Pasta Salad",
     "ja": "カニカマとコーンときゅうりのパスタサラダ"
    },
@@ -20258,7 +20258,7 @@
   {
    "id": "crab-napa-mung-sprout-rice-salad",
    "name": {
-    "ko": "게맛살 알배추 숙주 밥 샐러드",
+    "ko": "맛살 숙주 라이스 샐러드",
     "en": "Crab Stick, Napa Cabbage, and Mung Bean Sprout Rice Salad",
     "ja": "カニカマと白菜と緑豆もやしのライスサラダ"
    },
@@ -20355,7 +20355,7 @@
   {
    "id": "tuna-tomato-lettuce-pasta-salad",
    "name": {
-    "ko": "참치 토마토 상추 파스타 샐러드",
+    "ko": "참치 토마토 파스타 샐러드",
     "en": "Tuna, Tomato, and Lettuce Pasta Salad",
     "ja": "ツナとトマトとレタスのパスタサラダ"
    },
@@ -20448,7 +20448,7 @@
   {
    "id": "tuna-corn-perilla-rice-salad",
    "name": {
-    "ko": "참치 콘 깻잎 김 밥 샐러드",
+    "ko": "참치 콘 라이스 샐러드",
     "en": "Tuna, Corn, Perilla, and Seaweed Rice Salad",
     "ja": "ツナとコーンとエゴマの葉の海苔ライスサラダ"
    },
@@ -20537,7 +20537,7 @@
   {
    "id": "lentil-tomato-mozzarella-barley-salad",
    "name": {
-    "ko": "렌틸콩 토마토 모차렐라 보리 샐러드",
+    "ko": "렌틸콩 토마토 치즈샐러드",
     "en": "Lentil, Tomato, and Mozzarella Barley Salad",
     "ja": "レンズ豆とトマトとモッツァレラの大麦サラダ"
    },
@@ -20638,7 +20638,7 @@
   {
    "id": "lentil-broccoli-cherry-pasta-salad",
    "name": {
-    "ko": "렌틸콩 브로콜리 방울토마토 파스타 샐러드",
+    "ko": "렌틸콩 파스타 샐러드",
     "en": "Lentil, Broccoli, and Cherry Tomato Pasta Salad",
     "ja": "レンズ豆とブロッコリーとミニトマトのパスタサラダ"
    },
@@ -20743,7 +20743,7 @@
   {
    "id": "cockle-minari-sprout-rice-salad",
    "name": {
-    "ko": "꼬막 미나리 콩나물 밥 샐러드",
+    "ko": "꼬막 미나리 라이스 샐러드",
     "en": "Cockle, Water Dropwort, and Soybean Sprout Rice Salad",
     "ja": "ハイガイとセリと大豆もやしのライスサラダ"
    },
@@ -20848,7 +20848,7 @@
   {
    "id": "cockle-eolgari-mung-barley-salad",
    "name": {
-    "ko": "꼬막 얼갈이 숙주 보리 샐러드",
+    "ko": "꼬막 숙주 샐러드",
     "en": "Cockle, Young Napa, and Mung Bean Sprout Barley Salad",
     "ja": "ハイガイと若白菜と緑豆もやしの大麦サラダ"
    },
@@ -20952,7 +20952,7 @@
   {
    "id": "tofu-napa-sprout-rice-salad",
    "name": {
-    "ko": "두부 알배추 콩나물 밥 샐러드",
+    "ko": "두부 콩나물 라이스 샐러드",
     "en": "Tofu, Napa Cabbage, and Soybean Sprout Rice Salad",
     "ja": "豆腐と白菜と大豆もやしのライスサラダ"
    },
@@ -21049,7 +21049,7 @@
   {
    "id": "tofu-eolgari-minari-brown-rice-salad",
    "name": {
-    "ko": "두부 얼갈이 미나리 현미 샐러드",
+    "ko": "두부 미나리 샐러드",
     "en": "Tofu, Young Napa, and Water Dropwort Brown Rice Salad",
     "ja": "豆腐と若白菜とセリの玄米サラダ"
    },
@@ -21154,7 +21154,7 @@
   {
    "id": "egg-apple-kabocha-bread-salad",
    "name": {
-    "ko": "달걀 사과 단호박 샐러드와 빵",
+    "ko": "달걀 사과 단호박 샐러드",
     "en": "Egg, Apple, and Kabocha Salad with Bread",
     "ja": "卵とりんごとかぼちゃのサラダとパン"
    },
@@ -21255,7 +21255,7 @@
   {
    "id": "mozzarella-kabocha-cherry-pasta-salad",
    "name": {
-    "ko": "모차렐라 단호박 방울토마토 파스타 샐러드",
+    "ko": "단호박 치즈 파스타 샐러드",
     "en": "Mozzarella, Kabocha, and Cherry Tomato Pasta Salad",
     "ja": "モッツァレラとかぼちゃとミニトマトのパスタサラダ"
    },
@@ -21351,7 +21351,7 @@
   {
    "id": "beef-broccoli-barley-salad",
    "name": {
-    "ko": "소고기 브로콜리 보리 샐러드",
+    "ko": "소고기 브로콜리 샐러드",
     "en": "Beef and Broccoli Barley Salad",
     "ja": "牛肉とブロッコリーの大麦サラダ"
    },
@@ -21459,7 +21459,7 @@
   {
    "id": "pork-cabbage-rice-salad",
    "name": {
-    "ko": "돼지고기 양배추 깨소스 밥 샐러드",
+    "ko": "돼지고기 양배추 샐러드",
     "en": "Pork and Cabbage Rice Salad with Sesame Dressing",
     "ja": "豚肉とキャベツのごまだれライスサラダ"
    },
@@ -21665,7 +21665,7 @@
   {
    "id": "duck-carrot-mixgrain-salad",
    "name": {
-    "ko": "오리고기 당근 잡곡 샐러드",
+    "ko": "오리고기 당근 샐러드",
     "en": "Duck and Carrot Mixed-Grain Salad",
     "ja": "鴨肉とにんじんの雑穀サラダ"
    },
@@ -21874,7 +21874,7 @@
   {
    "id": "banana-peanut-baked-oats",
    "name": {
-    "ko": "바나나 땅콩 구운 오트밀",
+    "ko": "바나나 땅콩 오트밀구이",
     "en": "Banana and Peanut Baked Oats",
     "ja": "バナナとピーナッツのベイクドオートミール"
    },
@@ -21963,7 +21963,7 @@
   {
    "id": "spinach-cheese-egg-toast-cups",
    "name": {
-    "ko": "시금치 치즈 달걀 식빵컵",
+    "ko": "시금치 치즈 에그토스트컵",
     "en": "Spinach and Cheese Egg Toast Cups",
     "ja": "ほうれん草とチーズのエッグトーストカップ"
    },
@@ -22056,7 +22056,7 @@
   {
    "id": "ham-mushroom-bread-bake",
    "name": {
-    "ko": "햄 양송이 브레드 베이크",
+    "ko": "햄 버섯 빵구이",
     "en": "Ham and Mushroom Bread Bake",
     "ja": "ハムとマッシュルームのパンキッシュ"
    },
@@ -22153,7 +22153,7 @@
   {
    "id": "chicken-carrot-rice-porridge",
    "name": {
-    "ko": "닭가슴살 당근 참깨죽",
+    "ko": "닭가슴살 당근죽",
     "en": "Chicken, Carrot, and Sesame Rice Porridge",
     "ja": "鶏むね肉とにんじんのごま粥"
    },
@@ -22335,7 +22335,7 @@
   {
    "id": "salmon-potato-breakfast-hash",
    "name": {
-    "ko": "연어 감자 아침 해시",
+    "ko": "연어 감자 해시",
     "en": "Salmon and Potato Breakfast Hash",
     "ja": "サーモンとじゃがいもの朝食ハッシュ"
    },
@@ -22428,7 +22428,7 @@
   {
    "id": "pork-bokchoy-rice-cakes",
    "name": {
-    "ko": "돼지고기 청경채 간장 떡볶음",
+    "ko": "돼지고기 청경채 간장떡볶이",
     "en": "Soy-Glazed Rice Cakes with Pork and Bok Choy",
     "ja": "豚肉と青梗菜の醤油炒め餅"
    },
@@ -22529,7 +22529,7 @@
   {
    "id": "beef-shiitake-rice-porridge",
    "name": {
-    "ko": "소고기 표고버섯 아침죽",
+    "ko": "소고기 표고버섯죽",
     "en": "Beef and Shiitake Breakfast Porridge",
     "ja": "牛肉としいたけの朝粥"
    },
@@ -22617,7 +22617,7 @@
   {
    "id": "driedsquid-lotusroot-rice",
    "name": {
-    "ko": "오징어채 연근조림 도시락",
+    "ko": "오징어채 연근조림",
     "en": "Seasoned Dried Squid and Braised Lotus Root Rice Box",
     "ja": "さきいかとれんこん煮の弁当"
    },
@@ -22714,7 +22714,7 @@
   {
    "id": "driedsquid-burdock-mixedgrain",
    "name": {
-    "ko": "간장 오징어채 우엉볶음 잡곡 도시락",
+    "ko": "오징어채 우엉 간장볶음",
     "en": "Soy-Glazed Dried Squid and Burdock Grain Box",
     "ja": "さきいかとごぼうの醤油炒め雑穀弁当"
    },
@@ -22815,7 +22815,7 @@
   {
    "id": "anchovy-quail-egg-rice",
    "name": {
-    "ko": "멸치볶음 메추리알조림 도시락",
+    "ko": "멸치볶음 메추리알조림",
     "en": "Anchovy Stir-Fry and Braised Quail Egg Rice Box",
     "ja": "いりこ炒めとうずら卵煮の弁当"
    },
@@ -22920,7 +22920,7 @@
   {
    "id": "anchovy-tofu-zucchini-rice",
    "name": {
-    "ko": "멸치 두부 애호박볶음 도시락",
+    "ko": "멸치 두부 애호박볶음",
     "en": "Anchovy, Tofu and Zucchini Rice Box",
     "ja": "いりこと豆腐と韓国かぼちゃ炒めの弁当"
    },
@@ -23029,7 +23029,7 @@
   {
    "id": "quail-egg-shiitake-rice",
    "name": {
-    "ko": "메추리알 표고버섯 장조림 도시락",
+    "ko": "메추리알 표고장조림",
     "en": "Soy-Braised Quail Eggs and Shiitake Rice Box",
     "ja": "うずら卵としいたけの醤油煮弁当"
    },
@@ -23126,7 +23126,7 @@
   {
    "id": "fishcake-lotusroot-curry-rice",
    "name": {
-    "ko": "어묵 연근 카레볶음 도시락",
+    "ko": "어묵 연근 카레볶음",
     "en": "Curry Fish Cake and Lotus Root Rice Box",
     "ja": "さつま揚げとれんこんのカレー炒め弁当"
    },
@@ -23219,7 +23219,7 @@
   {
    "id": "fishcake-bokchoy-enoki-rice",
    "name": {
-    "ko": "어묵 청경채 팽이버섯볶음 도시락",
+    "ko": "어묵 청경채 버섯볶음",
     "en": "Fish Cake, Bok Choy and Enoki Rice Box",
     "ja": "さつま揚げとチンゲン菜とえのき炒めの弁当"
    },
@@ -23316,7 +23316,7 @@
   {
    "id": "crabstick-zucchini-patties-rice",
    "name": {
-    "ko": "게맛살 애호박전 도시락",
+    "ko": "맛살 애호박전",
     "en": "Crab Stick and Zucchini Fritter Rice Box",
     "ja": "かにかまと韓国かぼちゃのチヂミ弁当"
    },
@@ -23417,7 +23417,7 @@
   {
    "id": "crabstick-corn-tofu-rice",
    "name": {
-    "ko": "게맛살 옥수수 두부구이 도시락",
+    "ko": "맛살 옥수수 두부구이",
     "en": "Crab Stick and Corn Tofu Bake Rice Box",
     "ja": "かにかまとコーンの豆腐焼き弁当"
    },
@@ -23514,7 +23514,7 @@
   {
    "id": "spam-lotusroot-soy-rice",
    "name": {
-    "ko": "스팸 연근 간장조림 도시락",
+    "ko": "스팸 연근 간장조림",
     "en": "Soy-Braised Spam and Lotus Root Rice Box",
     "ja": "スパムとれんこんの醤油煮弁当"
    },
@@ -23611,7 +23611,7 @@
   {
    "id": "spam-broccoli-cheese-rice",
    "name": {
-    "ko": "스팸 브로콜리 치즈구이 도시락",
+    "ko": "스팸 브로콜리 치즈구이",
     "en": "Spam and Broccoli Cheese Bake Rice Box",
     "ja": "スパムとブロッコリーのチーズ焼き弁当"
    },
@@ -23708,7 +23708,7 @@
   {
    "id": "ham-burdock-mixedgrain",
    "name": {
-    "ko": "햄 우엉채볶음 잡곡 도시락",
+    "ko": "햄 우엉채볶음",
     "en": "Ham and Burdock Mixed-Grain Rice Box",
     "ja": "ハムとごぼう炒めの雑穀弁当"
    },
@@ -23809,7 +23809,7 @@
   {
    "id": "ham-enoki-egg-cups-rice",
    "name": {
-    "ko": "햄 팽이버섯 달걀컵 도시락",
+    "ko": "햄 팽이버섯 에그컵",
     "en": "Ham and Enoki Egg Cup Rice Box",
     "ja": "ハムとえのきの卵カップ弁当"
    },
@@ -23906,7 +23906,7 @@
   {
    "id": "sausage-kabocha-roast-rice",
    "name": {
-    "ko": "소시지 단호박 로스트 도시락",
+    "ko": "소시지 단호박구이",
     "en": "Roasted Sausage and Kabocha Rice Box",
     "ja": "ソーセージとかぼちゃのロースト弁当"
    },
@@ -23999,7 +23999,7 @@
   {
    "id": "sausage-lentil-tomato-rice",
    "name": {
-    "ko": "소시지 렌틸콩 토마토조림 도시락",
+    "ko": "소시지 렌틸콩 토마토조림",
     "en": "Sausage and Lentil Tomato Braise Rice Box",
     "ja": "ソーセージとレンズ豆のトマト煮弁当"
    },
@@ -24108,7 +24108,7 @@
   {
    "id": "yubu-pork-parcels-rice",
    "name": {
-    "ko": "돼지고기 유부주머니 조림 도시락",
+    "ko": "돼지고기 유부주머니조림",
     "en": "Braised Pork-Stuffed Tofu Pouch Rice Box",
     "ja": "豚肉入り油揚げ巾着煮の弁当"
    },
@@ -24212,7 +24212,7 @@
   {
    "id": "yubu-tofu-seaweed-rice",
    "name": {
-    "ko": "유부 두부조림과 미역볶음 도시락",
+    "ko": "유부 두부조림과 미역볶음",
     "en": "Braised Tofu Pouches and Sautéed Seaweed Rice Box",
     "ja": "油揚げと豆腐の煮物とわかめ炒め弁当"
    },
@@ -24317,7 +24317,7 @@
   {
    "id": "beef-seaweed-radish-rice",
    "name": {
-    "ko": "소고기 미역 무조림 도시락",
+    "ko": "소고기 미역 무조림",
     "en": "Beef, Seaweed and Radish Braise Rice Box",
     "ja": "牛肉とわかめと大根の煮物弁当"
    },
@@ -24413,7 +24413,7 @@
   {
    "id": "pork-lotusroot-patties-rice",
    "name": {
-    "ko": "돼지고기 연근완자 도시락",
+    "ko": "돼지고기 연근완자",
     "en": "Pork and Lotus Root Patty Rice Box",
     "ja": "豚肉とれんこんのつくね弁当"
    },
@@ -24522,7 +24522,7 @@
   {
    "id": "salmon-miso-cabbage-rice",
    "name": {
-    "ko": "연어 된장구이 양배추 도시락",
+    "ko": "연어 된장구이와 양배추",
     "en": "Doenjang-Glazed Salmon and Cabbage Rice Box",
     "ja": "サーモンの韓国味噌焼きとキャベツの弁当"
    },
@@ -24618,7 +24618,7 @@
   {
    "id": "spinach-cheese-egg-toast",
    "name": {
-    "ko": "시금치 치즈 달걀 토스트",
+    "ko": "시금치 치즈 달걀토스트",
     "en": "Spinach, Cheese and Egg Toast Bake",
     "ja": "ほうれん草とチーズの卵トースト"
    },
@@ -24711,7 +24711,7 @@
   {
    "id": "tuna-corn-toast-cups",
    "name": {
-    "ko": "참치 옥수수 토스트컵",
+    "ko": "참치 콘 토스트컵",
     "en": "Tuna and Corn Toast Cups",
     "ja": "ツナとコーンのトーストカップ"
    },
@@ -24808,7 +24808,7 @@
   {
    "id": "beef-bean-breakfast-wrap",
    "name": {
-    "ko": "소고기 렌틸콩 아침 랩",
+    "ko": "소고기 렌틸콩 랩",
     "en": "Beef and Lentil Breakfast Wrap",
     "ja": "牛肉とレンズ豆の朝食ラップ"
    },
@@ -25315,7 +25315,7 @@
   {
    "id": "broccoli-potato-egg-muffins",
    "name": {
-    "ko": "브로콜리 감자 달걀 머핀",
+    "ko": "브로콜리 감자 달걀머핀",
     "en": "Broccoli and Potato Egg Muffins",
     "ja": "ブロッコリーとじゃがいもの卵マフィン"
    },
@@ -25412,7 +25412,7 @@
   {
    "id": "sweetpotato-tofu-egg-muffins",
    "name": {
-    "ko": "고구마 두부 달걀 머핀",
+    "ko": "고구마 두부 달걀머핀",
     "en": "Sweet Potato and Tofu Egg Muffins",
     "ja": "さつまいもと豆腐の卵マフィン"
    },
@@ -25613,7 +25613,7 @@
   {
    "id": "driedsquid-gochujang-riceball-box",
    "name": {
-    "ko": "진미채 고추장볶음 주먹밥 도시락",
+    "ko": "고추장 진미채 주먹밥",
     "en": "Gochujang Dried Squid and Rice Ball Lunch Box",
     "ja": "さきいかのコチュジャン炒めとおにぎり弁当"
    },
@@ -25831,7 +25831,7 @@
   {
    "id": "chicken-carrot-patties-barley",
    "name": {
-    "ko": "닭가슴살 당근 완자 보리밥",
+    "ko": "닭가슴살 당근완자",
     "en": "Chicken and carrot patties with barley rice",
     "ja": "鶏むね肉とにんじんのつくね麦ご飯"
    },
@@ -25940,7 +25940,7 @@
   {
    "id": "egg-spinach-oat-porridge",
    "name": {
-    "ko": "달걀 시금치 오트밀죽",
+    "ko": "시금치 달걀 오트밀죽",
     "en": "Egg and spinach oat porridge",
     "ja": "卵とほうれん草のオートミールがゆ"
    },
@@ -26033,7 +26033,7 @@
   {
    "id": "tofu-enoki-steam-rice",
    "name": {
-    "ko": "두부 팽이버섯 찜 쌀밥",
+    "ko": "두부 팽이버섯찜",
     "en": "Steamed tofu and enoki with rice",
     "ja": "豆腐とえのきの蒸し物とご飯"
    },
@@ -26231,7 +26231,7 @@
   {
    "id": "pork-carrot-vinegar-stirfry-rice",
    "name": {
-    "ko": "돼지 앞다리살 당근 초볶음 쌀밥",
+    "ko": "돼지고기 당근 초볶음",
     "en": "Tangy pork shoulder and carrot stir-fry with rice",
     "ja": "豚肩肉とにんじんの酢炒めご飯"
    },
@@ -26437,7 +26437,7 @@
   {
    "id": "egg-enoki-pancakes-sweetpotato",
    "name": {
-    "ko": "달걀 팽이버섯 전 고구마",
+    "ko": "팽이버섯 달걀전",
     "en": "Egg and enoki pancakes with sweet potato",
     "ja": "卵とえのきの焼き物とサツマイモ"
    },
@@ -26538,7 +26538,7 @@
   {
    "id": "tofu-carrot-barley-salad",
    "name": {
-    "ko": "두부 당근 보리 샐러드",
+    "ko": "두부 당근 샐러드",
     "en": "Tofu and carrot barley salad",
     "ja": "豆腐とにんじんの大麦サラダ"
    },
@@ -26639,7 +26639,7 @@
   {
    "id": "lentil-sesame-potato-soup",
    "name": {
-    "ko": "렌틸콩 참깨 감자수프",
+    "ko": "렌틸콩 감자수프",
     "en": "Lentil and sesame potato soup",
     "ja": "レンズ豆とごまのポテトスープ"
    },
@@ -26752,7 +26752,7 @@
   {
    "id": "chicken-eolgari-steam-rice",
    "name": {
-    "ko": "닭가슴살 얼갈이 찜 쌀밥",
+    "ko": "닭가슴살 얼갈이찜",
     "en": "Steamed chicken and young cabbage with rice",
     "ja": "鶏むね肉と小白菜の蒸し物とご飯"
    },
@@ -26857,7 +26857,7 @@
   {
    "id": "egg-tomato-poach-potato",
    "name": {
-    "ko": "달걀 토마토 수란 감자",
+    "ko": "토마토 수란과 감자",
     "en": "Eggs poached in tomato with potato",
     "ja": "トマトの落とし卵とじゃがいも"
    },
@@ -26962,7 +26962,7 @@
   {
    "id": "duck-carrot-poach-barley",
    "name": {
-    "ko": "오리 당근 수육 보리밥",
+    "ko": "오리수육과 당근",
     "en": "Poached duck and carrot with barley rice",
     "ja": "ゆで鴨とにんじんの麦ご飯"
    },
@@ -27164,7 +27164,7 @@
   {
    "id": "pollock-enoki-foil-rice",
    "name": {
-    "ko": "동태 팽이버섯 호일구이 쌀밥",
+    "ko": "동태 팽이버섯 호일구이",
     "en": "Foil-baked pollock and enoki with rice",
     "ja": "スケトウダラとえのきのホイル焼きご飯"
    },
@@ -27273,7 +27273,7 @@
   {
    "id": "egg-carrot-potato-braise",
    "name": {
-    "ko": "달걀 당근 감자조림",
+    "ko": "달걀 감자 당근조림",
     "en": "Egg, carrot and potato braise",
     "ja": "卵とにんじんのじゃがいも煮"
    },
@@ -27378,7 +27378,7 @@
   {
    "id": "mackerel-sesame-grill-barley",
    "name": {
-    "ko": "고등어 참깨구이 보리밥",
+    "ko": "고등어 참깨구이",
     "en": "Sesame-crusted mackerel with barley rice",
     "ja": "さばのごま焼き麦ご飯"
    },
@@ -27598,7 +27598,7 @@
   {
    "id": "spanish-shiitake-steam-barley",
    "name": {
-    "ko": "삼치 표고버섯 찜 보리밥",
+    "ko": "삼치 표고버섯찜",
     "en": "Steamed Spanish mackerel and shiitake with barley rice",
     "ja": "サワラとしいたけの蒸し物と麦ご飯"
    },
@@ -27706,7 +27706,7 @@
   {
    "id": "squid-chive-vinegar-sweetpotato",
    "name": {
-    "ko": "오징어 부추 초무침 고구마",
+    "ko": "오징어 부추초무침",
     "en": "Tangy squid and chives with sweet potato",
     "ja": "いかとにらの酢あえとサツマイモ"
    },
@@ -27814,7 +27814,7 @@
   {
    "id": "shrimp-sprout-stirfry-rice",
    "name": {
-    "ko": "새우 숙주 소금볶음 쌀밥",
+    "ko": "새우 숙주 소금볶음",
     "en": "Salt-seasoned shrimp and mung bean sprouts with rice",
     "ja": "えびともやしの塩炒めご飯"
    },
@@ -27918,7 +27918,7 @@
   {
    "id": "octopus-perilla-salad-sweetpotato",
    "name": {
-    "ko": "낙지 깻잎 샐러드 고구마",
+    "ko": "낙지 깻잎 샐러드",
     "en": "Octopus and perilla salad with sweet potato",
     "ja": "たことえごまの葉のサラダとサツマイモ"
    },
@@ -28018,7 +28018,7 @@
   {
    "id": "porkneck-mushroom-skewers-rice",
    "name": {
-    "ko": "돼지 목살 새송이 꼬치구이 쌀밥",
+    "ko": "목살 새송이 꼬치구이",
     "en": "Pork neck and king oyster skewers with rice",
     "ja": "豚肩ロースとエリンギの串焼きご飯"
    },
@@ -28122,7 +28122,7 @@
   {
    "id": "pork-bokchoy-ginger-brownrice",
    "name": {
-    "ko": "돼지 앞다리살 청경채 생강볶음 현미밥",
+    "ko": "돼지고기 청경채 생강볶음",
     "en": "Ginger pork and bok choy with brown rice",
     "ja": "豚肩肉とチンゲン菜のしょうが炒め玄米ご飯"
    },
@@ -28234,7 +28234,7 @@
   {
    "id": "duck-spinach-sesame-steam-brownrice",
    "name": {
-    "ko": "오리 시금치 깨찜 현미밥",
+    "ko": "오리 시금치 참깨찜",
     "en": "Sesame-steamed duck and spinach with brown rice",
     "ja": "鴨肉とほうれん草のごま蒸し玄米ご飯"
    },
@@ -28338,7 +28338,7 @@
   {
    "id": "tofu-spinach-sesame-sweetpotato",
    "name": {
-    "ko": "두부 시금치 깨무침 고구마",
+    "ko": "두부 시금치 깨무침",
     "en": "Sesame tofu and spinach with sweet potato",
     "ja": "豆腐とほうれん草のごまあえとサツマイモ"
    },
@@ -28442,7 +28442,7 @@
   {
    "id": "chicken-minari-salad-sweetpotato",
    "name": {
-    "ko": "닭가슴살 미나리 냉채 고구마",
+    "ko": "닭가슴살 미나리 냉채",
     "en": "Chicken and water dropwort salad with sweet potato",
     "ja": "鶏むね肉とせりの冷菜とサツマイモ"
    },
@@ -28642,7 +28642,7 @@
   {
    "id": "porkneck-tomato-potato-stew",
    "name": {
-    "ko": "돼지 목살 토마토 감자스튜",
+    "ko": "목살 토마토 감자스튜",
     "en": "Pork neck, tomato and potato stew",
     "ja": "豚肩ロースとトマトのポテトシチュー"
    },
@@ -28738,7 +28738,7 @@
   {
    "id": "mackerel-pepper-stirfry-rice",
    "name": {
-    "ko": "고등어 피망 고춧가루볶음 쌀밥",
+    "ko": "매콤 고등어 피망볶음",
     "en": "Chili mackerel and green pepper with rice",
     "ja": "さばとピーマンの唐辛子炒めご飯"
    },
@@ -28846,7 +28846,7 @@
   {
    "id": "squid-vegetable-egg-bake-barley",
    "name": {
-    "ko": "오징어 채소 달걀구이 보리밥",
+    "ko": "오징어 채소 달걀구이",
     "en": "Squid and vegetable egg bake with barley rice",
     "ja": "いかと野菜の卵焼き麦ご飯"
    },
