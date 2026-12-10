@@ -133,7 +133,7 @@
  "recipe": "Recipe",
  "recipeIng": "Ingredients (1 serving · {n} this week)",
  "recipeIng1": "Ingredients (1 serving)",
- "overShort": "{won} over budget per meal",
+ "overShort": "{won} over the {limit} budget",
  "recipeSteps": "Method (about {n} min)",
  "recipeTip": "Tip",
  "storeLine": "Cool 20–30 min with the lid open, then cover, refrigerate and eat within {n} days.",
@@ -280,5 +280,7 @@
  "cookWhen": "All at once on Sunday",
  "cookMin": "About {min} min",
  "stageN": "Step {n}",
- "emptyEdit": "Plan settings"
+ "emptyEdit": "Plan settings",
+ "boughtOf": "Bought {done} / {total}",
+ "doneOf": "Done {done} / {total}"
 }

@@ -133,7 +133,7 @@
  "recipe": "レシピ",
  "recipeIng": "材料 (1人分 · 今週 {n}人分)",
  "recipeIng1": "材料 (1人分)",
- "overShort": "1食あたり予算を{won}超過",
+ "overShort": "予算 {limit} より {won} 超過",
  "recipeSteps": "作り方（約{n}分）",
  "recipeTip": "コツ",
  "storeLine": "蓋を開けたまま20〜30分冷ましてから蓋をして冷蔵し、{n}日以内に食べる。",
@@ -280,5 +280,7 @@
  "cookWhen": "日曜にまとめて",
  "cookMin": "約{min}分",
  "stageN": "{n}段階",
- "emptyEdit": "献立設定"
+ "emptyEdit": "献立設定",
+ "boughtOf": "購入 {done} / {total}",
+ "doneOf": "完了 {done} / {total}"
 }

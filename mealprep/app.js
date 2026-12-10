@@ -216,7 +216,7 @@ function updateProgress() {
   const done = rows.filter(c => c.checked).length;
   // 막대 대신 숫자 글자(GPT 시안 2026-11-10): '장볼 재료 7개 · 0개 샀어요'
   // 양념·쌀 안내는 목록 바로 아래 접힌 줄 제목 한 곳에만(머리에 같은 말을 또 쓰지 않음, 기준서 R7)
-  $("#progressText").textContent = tr("ofN", { done, total: rows.length });
+  $("#progressText").textContent = tr("boughtOf", { done, total: rows.length });
   $("#allDone").hidden = !rows.length || done < rows.length;
 }
 
@@ -307,7 +307,7 @@ function render() {
   const bought = p.shop.filter(x => !x.have && !(opt.skipPantry && x.item.pantry));
   const leftover = bought.reduce((s, x) => s + x.buyCost - x.usedCost, 0);
   // 맨 위는 제목 하나(12/11 '점심 5끼, 메뉴 5가지 · 날짜 · 1명' 삭제). 알림은 예산 초과·목표 섞임일 때만 한 줄
-  $("#summary").innerHTML = (p.overBudget ? `<button type="button" class="overline" id="overEdit"><span>${tr("overShort", { won: per(p.overBy) })}</span> ${tr("settings")} ›</button>` : "")
+  $("#summary").innerHTML = (p.overBudget ? `<button type="button" class="overline" id="overEdit"><span>${tr("overShort", { limit: won(t.limit), won: won(p.overBy) })}</span> ${tr("settings")} ›</button>` : "")
     + (p.goalMixed ? `<p class="k">${tr("goalMixed", { goal: opt.goals.map(g => tr("goals." + g)).join(", ") })}</p>` : "");
   if (p.overBudget) $("#overEdit").onclick = () => go("cond");
   $("#sumLine").innerHTML = `<span>${tr("sumBuy")}</span><b>${won(t.buy)}</b>`;
@@ -342,7 +342,7 @@ function renderSteps() {
 }
 function cookSub(i) {
   const items = last.steps[i].items;
-  return tr("ofN", { done: items.filter((_, j) => cook.done[i + "-" + j]).length, total: items.length });
+  return tr("doneOf", { done: items.filter((_, j) => cook.done[i + "-" + j]).length, total: items.length });
 }
 // 메뉴 시트: 이름·분량·알레르기 → 레시피(접힘) → 바꾸기·빼기
 // 요일 화면: 메인 메뉴(지금 메뉴 + 후보 3개, 하나 고르기) → 레시피 줄 → 곁들임(여러 개) → 저장. 후보가 마음에 안 들면 '다른 후보'
@@ -370,7 +370,8 @@ function openDay(d, k, fresh = true) {
     <p class="secl"><span>${tr("sideSec")}</span></p>
     <ul class="picks opts">${Object.keys(Mealprep.SIDES).filter(sideOk).map(id => `<li><label class="opt hit"><input type="checkbox" name="side" value="${id}" ${dayAlt.sides.includes(id) ? "checked" : ""}>
       <span class="m">${esc(tr("sides." + id))}</span><span class="right">+${won(item(id).price / item(id).per * Mealprep.SIDES[id])}</span></label></li>`).join("")}</ul>
-    <div class="cta"><button type="button" class="primary" id="daySave">${tr("save")}</button></div>`;
+    <div class="cta"><p class="sumline" id="dayBuy"></p><button type="button" class="primary" id="daySave">${tr("save")}</button></div>`;
+  dayBuy();
   if (fresh) openSheet($("#dayPage"));
 }
 // 요일 저장: 그 자리 메뉴만 바꾸고 나머지·요일 순서는 그대로(keepOrder), 곁들임은 장보기·조리 순서에 들어감. 되돌리기 스낵바
@@ -379,13 +380,22 @@ function saveDay() {
   const ids = last.menu.map(m => m.r.id), changed = sel !== ids[dayAlt.i];
   if (!changed && sides.join() === (adj.sides?.[dayAlt.d] || []).join()) return closeSheet();
   const undo = { adj, cook };
-  const pin = ids.slice(); pin[dayAlt.i] = sel;
-  adj = { ...adj, pin, skip: [], count: pin.length, keepOrder: true, sides: { ...(adj.sides || {}), [dayAlt.d]: sides },
-    mine: changed ? [...new Set([...(adj.mine || []), sel])] : adj.mine || [] };
+  adj = dayAdj(sel, sides);
   if (changed) cook = { at: 0, done: {} };
   closeSheet();
   render();
   toast(tr("saved"), tr("undo"), () => { ({ adj, cook } = undo); render(); });
+}
+// 요일 화면에서 고른 메인·곁들임을 넣은 조건(저장과 미리 보기가 같이 씀)
+function dayAdj(sel, sides) {
+  const ids = last.menu.map(m => m.r.id), pin = ids.slice(); pin[dayAlt.i] = sel;
+  return { ...adj, pin, skip: [], count: pin.length, keepOrder: true, sides: { ...(adj.sides || {}), [dayAlt.d]: sides },
+    mine: sel !== ids[dayAlt.i] ? [...new Set([...(adj.mine || []), sel])] : adj.mine || [] };
+}
+function dayBuy() {
+  const p = Mealprep.plan({ ...readForm(), ...dayAdj(dayAlt.sel, dayAlt.sides), recent: history.flat() }, recipes, prices, seed);
+  $("#dayBuy").innerHTML = `<span>${tr("sumBuy")}</span><b>${won(p.totals.buy)}</b>`
+    + (p.overBudget ? `<span class="over">${tr("overShort", { limit: won(p.totals.limit), won: won(p.overBy) })}</span>` : "");
 }
 // 레시피: 시트 위에 오른쪽에서 밀려 들어오는 한 화면(재료 → 만드는 법 → 팁). '뒤로'는 시트로
 // 레시피: 요일 화면 위에 오른쪽에서 밀려 들어오는 한 화면(재료 → 조리법 → 팁). ‹ 는 요일 화면으로
@@ -405,6 +415,9 @@ function toast(msg, btn, fn) {
   t.querySelector("span").textContent = msg;
   b.hidden = !btn; b.textContent = btn || "";
   b.onclick = () => { t.hidden = true; fn(); };
+  // 지금 화면(시트 밖)의 아래 버튼 묶음 위에. 고정 위치라 offsetParent 는 늘 null 이므로 getClientRects 로 보이는지 봄
+  const c = [...document.querySelectorAll(".cta")].filter(e => !e.closest("dialog") && e.getClientRects().length).pop();
+  t.style.bottom = c ? innerHeight - c.getBoundingClientRect().top + 8 + "px" : "";
   t.hidden = false;
   clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, btn ? 5000 : 2000);
 }
@@ -518,6 +531,7 @@ async function start() {
   $("#dayPage").addEventListener("change", e => {
     if (e.target.name === "main") { dayAlt.sel = e.target.value; $("#dayRecipeName").textContent = tr("recipeOf", { name: L(recipes.recipes.find(r => r.id === dayAlt.sel).name) }); }
     if (e.target.name === "side") dayAlt.sides = [...$("#dayPage").querySelectorAll("[name=side]:checked")].map(c => c.value);
+    dayBuy();
   });
   $("#dayPage").addEventListener("click", e => {
     if (e.target.closest("#moreAlt")) { dayAlt.seen.push(...dayAlt.list.slice(1).map(r => r.id).filter(id => id !== dayAlt.sel)); openDay(dayAlt.d, dayAlt.k, false); }

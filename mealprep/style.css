@@ -380,3 +380,8 @@ button.link.quiet { text-align: left; }
 .page .picks:not(.opts) { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 16px; }
 .tag.rec { background: var(--band); color: var(--text); }
 .summary .overline { display: flex; justify-content: space-between; width: 100%; font-size: var(--fs-body); }
+/* 12/11 GPT 점검: 요일 화면 아래 예상 장보기(저장 전), 초과는 빨간 한 줄. '다른 후보'와 레시피 줄 사이 24px */
+.sumline .over { flex-basis: 100%; color: var(--warn); font-size: var(--fs-body); }
+.sumline { flex-wrap: wrap; }
+.page #moreAlt + .picks { margin-top: 8px; }
+#dayPage { padding-bottom: calc(176px + var(--safe-bottom)); }

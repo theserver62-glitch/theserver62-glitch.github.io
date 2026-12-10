@@ -133,7 +133,7 @@
  "recipe": "레시피",
  "recipeIng": "재료 (1인분, 이번 주 {n}인분)",
  "recipeIng1": "재료 (1인분)",
- "overShort": "1끼 예산 {won} 초과",
+ "overShort": "예산 {limit} 대비 {won} 초과",
  "recipeSteps": "조리법 (약 {n}분)",
  "recipeTip": "팁",
  "storeLine": "뚜껑을 연 채 20~30분 식힌 뒤 덮어 냉장하고, {n}일 안에 먹는다.",
@@ -280,5 +280,7 @@
  "cookWhen": "일요일 한 번에",
  "cookMin": "약 {min}분",
  "stageN": "{n}단계",
- "emptyEdit": "식단 설정"
+ "emptyEdit": "식단 설정",
+ "boughtOf": "구매 {done} / {total}",
+ "doneOf": "완료 {done} / {total}"
 }
