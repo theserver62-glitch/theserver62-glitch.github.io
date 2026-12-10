@@ -166,7 +166,7 @@ const snapCond = () => ({ opt: readForm(), pick: { have: pick.have.slice(), ban:
 let pendingToast = null; // 화면을 바꾼 뒤에 띄울 안내(뒤로 가기가 끝나기 전에 띄우면 바로 사라짐)
 function showView(v) {
   $("#toast").hidden = true;
-  if (pendingToast) { toast(pendingToast); pendingToast = null; }
+  if (pendingToast) { toast(...[].concat(pendingToast)); pendingToast = null; }
   if (view === "cond" && v !== "cond") leaveCond();
   if (v !== "shop") setHaveEdit(false);
   view = v;
@@ -487,13 +487,22 @@ async function start() {
   async function makePlan() {
     // 바꾼 것이 없으면 다시 짜지 않고 그대로 돌아간다(저장만 눌러도 메뉴가 바뀌지 않게)
     if (condSnap && JSON.stringify(readForm()) === JSON.stringify(condSnap.opt)) { condSnap = null; return back(window.history.state?.prev || "menu"); }
+    const snap = condSnap, undo = { adj, checks, cook, history, tab };
     condSnap = null;
-    checks = {}; cook = { at: 0, done: {} }; tab = "menu"; adj = { pin: [], skip: [], count: 0, sides: adj.sides || {} };
+    // 요일 화면에서 직접 고른 메뉴는 그 요일에 남기고(새 조건에 안 맞으면 그 자리만 새로), 나머지 자리만 새 조건으로 다시 고른다(12/11 공모전 방: 인원만 바꿔도 고른 메뉴가 사라짐)
+    const keep = last && !last.empty ? last.menu.map(m => ((adj.mine || []).includes(m.r.id) ? m.r.id : null)) : [];
+    checks = {}; cook = { at: 0, done: {} }; tab = "menu";
+    adj = keep.some(Boolean) ? { pin: keep, skip: [], count: 0, keepOrder: true, mine: adj.mine, sides: adj.sides || {} } : { pin: [], skip: [], count: 0, sides: adj.sides || {} };
     if (last && !last.empty) history = [...history, last.menu.map(m => m.r.id)].slice(-3); // 지난 계획 3번까지 기억해서 다음엔 다른 메뉴
     // 토스판만: 조건을 다 정하고 '짜기'를 누른 뒤 결과 직전에 전면 광고(하루 1번). 버튼 아래 #adNote로 미리 알림. 실패해도 결과로
     const ad = window.MP_FULL?.();
     if (ad) await ad;
     render();
+    if (snap) pendingToast = [tr("saved"), tr("undo"), () => {
+      pick = snap.pick; buildForm(snap.opt); updateForm();
+      ({ adj, checks, cook, history, tab } = undo);
+      render();
+    }];
     // 조건 화면은 기록에서 지운다(뒤로 가면 조건 화면이 다시 나오지 않게): 결과에서 왔으면 되돌아가고, 첫 화면에서 왔으면 그 자리를 결과로
     if (view === "cond" && window.history.state?.prev === "menu") window.history.back(); else go("menu", view === "cond");
   }
