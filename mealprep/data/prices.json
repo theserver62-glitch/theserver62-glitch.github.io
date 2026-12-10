@@ -3,7 +3,10 @@
  "sources": {
   "kamis_year": "KAMIS 소매가격 부류별 2026년 연평균 (상품, 2026-10-17 조회) https://www.kamis.or.kr/customer/price/agricultureRetail/catalogue.do",
   "kamis_live": "KAMIS 축산물 소매가격(축산물품질평가원) 2026-10-16 전국 평균 https://www.kamis.or.kr/customer/price/livestockRetail/period.do",
-  "est": "추정값 — 공식 가격 아직 연결 안 함 (한국소비자원 참가격 API 연결 예정)"
+  "est": "추정값 — 공식 가격 아직 연결 안 함 (한국소비자원 참가격 API 연결 예정)",
+  "mart": "쿠팡·이마트몰 판매가(퍼플렉시티 검색 노출가, 대표 상품 1개·묶음은 1개 값, 2026-11-11 조회)",
+  "kca": "한국소비자원 참가격 대형마트 판매가 2026-11-06 조사분(2026-11-13 조회). 대표 상품 1개의 판매점별 가격 중앙값, 할인 반영 실제 판매가 https://www.price.go.kr/tprice/portal/dailynecessitypriceinfo/priceiteminfo/getPriceItemInfoList.do",
+  "kamis_day": "KAMIS 소매가격 과일류 일간 2026-11-12 전국 평균 (상품) https://www.kamis.or.kr/customer/price/agricultureRetail/catalogue.do"
  },
  "items": [
   {
@@ -20,7 +23,16 @@
    "src": "kamis_year",
    "note": "쌀 10kg",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "brownrice",
@@ -35,7 +47,16 @@
    "buy": 1000,
    "src": "kamis_year",
    "note": "현미 찰현미 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 90,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "barley",
@@ -50,7 +71,16 @@
    "buy": 1000,
    "src": "kamis_year",
    "note": "보리쌀 찰보리 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "sweetpotato",
@@ -65,7 +95,16 @@
    "buy": 1000,
    "src": "kamis_year",
    "note": "고구마 밤 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 14,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "potato",
@@ -80,7 +119,16 @@
    "buy": 1000,
    "src": "kamis_year",
    "note": "감자 수미(노지) 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 30,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "cabbage",
@@ -95,7 +143,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "양배추 1포기",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 14,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "napa",
@@ -110,7 +167,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "알배기배추 1포기",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 7,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "spinach",
@@ -125,7 +191,16 @@
    "buy": 200,
    "src": "kamis_year",
    "note": "시금치 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "lettuce",
@@ -140,7 +215,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "상추 적 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "cucumber",
@@ -155,7 +239,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "오이 다다기 10개 8,861원 ÷ 10",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "zucchini",
@@ -170,7 +263,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "애호박 1개",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "tomato",
@@ -187,7 +289,16 @@
    "note": "토마토 1kg",
    "allergens": [
     "tomato"
-   ]
+   ],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "cherrytomato",
@@ -204,7 +315,16 @@
    "note": "방울토마토 1kg",
    "allergens": [
     "tomato"
-   ]
+   ],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "radish",
@@ -219,7 +339,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "무 가을 1개",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 14,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "carrot",
@@ -234,7 +363,16 @@
    "buy": 500,
    "src": "kamis_year",
    "note": "당근 무세척 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 14,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "onion",
@@ -249,7 +387,16 @@
    "buy": 1000,
    "src": "kamis_year",
    "note": "양파 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 30,
+    "freezer": 90,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "greenonion",
@@ -264,7 +411,16 @@
    "buy": 500,
    "src": "kamis_year",
    "note": "대파 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 7,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "garlic",
@@ -279,7 +435,16 @@
    "buy": 200,
    "src": "kamis_year",
    "note": "깐마늘(국산) 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 7,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "ginger",
@@ -294,7 +459,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "생강 국산 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 14,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "greenchili",
@@ -309,7 +483,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "풋고추 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 7,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "cheongyang",
@@ -324,7 +507,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "청양고추 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 7,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "bellpepper",
@@ -339,7 +531,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "피망 청 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 7,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "paprika",
@@ -354,7 +555,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "파프리카 1개",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 7,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "eggplant",
@@ -369,7 +579,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "가지 3개 2,378원 ÷ 3",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "perilla",
@@ -384,7 +603,16 @@
    "buy": 50,
    "src": "kamis_year",
    "note": "깻잎 50g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "chives",
@@ -399,7 +627,16 @@
    "buy": 200,
    "src": "kamis_year",
    "note": "부추 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "broccoli",
@@ -414,7 +651,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "브로콜리(국산) 1개",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "oystermush",
@@ -429,7 +675,16 @@
    "buy": 200,
    "src": "kamis_year",
    "note": "느타리버섯 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "enoki",
@@ -444,7 +699,16 @@
    "buy": 150,
    "src": "kamis_year",
    "note": "팽이버섯 150g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "kingoyster",
@@ -459,7 +723,16 @@
    "buy": 200,
    "src": "kamis_year",
    "note": "새송이버섯 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "beans",
@@ -476,7 +749,16 @@
    "note": "콩 흰 콩(국산) 500g",
    "allergens": [
     "soy"
-   ]
+   ],
+   "cat": "eggtofu",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "gochugaru",
@@ -492,7 +774,16 @@
    "src": "kamis_year",
    "note": "고춧가루 국산 1kg",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "sauce",
+   "store": {
+    "fridge": 180,
+    "freezer": 180,
+    "opened": 90,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "sesame",
@@ -508,7 +799,16 @@
    "src": "kamis_year",
    "note": "참깨 백색(국산) 500g",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "sauce",
+   "store": {
+    "fridge": 90,
+    "freezer": 180,
+    "opened": 90,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "peanut",
@@ -525,7 +825,16 @@
    "note": "땅콩 수입 100g",
    "allergens": [
     "peanut"
-   ]
+   ],
+   "cat": "veg",
+   "store": {
+    "fridge": 90,
+    "freezer": 180,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "walnut",
@@ -542,7 +851,16 @@
    "note": "호두 수입 100g",
    "allergens": [
     "walnut"
-   ]
+   ],
+   "cat": "veg",
+   "store": {
+    "fridge": 90,
+    "freezer": 180,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "banana",
@@ -557,7 +875,16 @@
    "buy": 1000,
    "src": "kamis_year",
    "note": "바나나 수입 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 60,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "apple",
@@ -572,7 +899,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "사과 후지 10개 27,331원 ÷ 10",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 21,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "mackerel",
@@ -589,7 +925,16 @@
    "note": "고등어 국산(냉동) 1마리 大",
    "allergens": [
     "mackerel"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "squid",
@@ -606,7 +951,16 @@
    "note": "물오징어 연근해(냉동) 1마리 中",
    "allergens": [
     "squid"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "pollock",
@@ -621,7 +975,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "명태 냉동 1마리 中",
-   "allergens": []
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "shrimp",
@@ -638,7 +1001,16 @@
    "note": "새우 흰다리(수입) 10마리 5,267원 ÷ 10",
    "allergens": [
     "shrimp"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "clam",
@@ -655,7 +1027,16 @@
    "note": "바지락 냉장 1kg",
    "allergens": [
     "shellfish"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "anchovy",
@@ -670,7 +1051,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "마른멸치 중멸 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 30,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "seaweed",
@@ -685,7 +1075,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "마른미역 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "gim",
@@ -700,7 +1099,16 @@
    "buy": 10,
    "src": "kamis_year",
    "note": "구운김 10장 2,100원 ÷ 10",
-   "allergens": []
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 90,
+    "freezer": 90,
+    "opened": 7,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "kelp",
@@ -716,7 +1124,16 @@
    "src": "kamis_year",
    "note": "건다시마 완도산 100g",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "salt",
@@ -732,7 +1149,16 @@
    "src": "kamis_year",
    "note": "천일염 5kg",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "sauce",
+   "store": {
+    "fridge": 1825,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "tofu",
@@ -749,7 +1175,16 @@
    "note": "두부 국산콩 300g×2",
    "allergens": [
     "soy"
-   ]
+   ],
+   "cat": "eggtofu",
+   "store": {
+    "fridge": 23,
+    "freezer": 0,
+    "opened": 3,
+    "room": 0,
+    "packaged": 1,
+    "src": "mfds"
+   }
   },
   {
    "id": "sprouts",
@@ -766,7 +1201,16 @@
    "note": "콩나물 국산콩 340g",
    "allergens": [
     "soy"
-   ]
+   ],
+   "cat": "veg",
+   "store": {
+    "fridge": 2,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "kimchi",
@@ -784,7 +1228,16 @@
    "pantry": true,
    "allergens": [
     "shrimp"
-   ]
+   ],
+   "cat": "veg",
+   "store": {
+    "fridge": 90,
+    "freezer": 0,
+    "opened": 30,
+    "room": 0,
+    "packaged": 1,
+    "src": "rda"
+   }
   },
   {
    "id": "gochujang",
@@ -803,7 +1256,16 @@
    "allergens": [
     "soy",
     "wheat"
-   ]
+   ],
+   "cat": "sauce",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 90,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "doenjang",
@@ -821,7 +1283,16 @@
    "pantry": true,
    "allergens": [
     "soy"
-   ]
+   ],
+   "cat": "sauce",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 90,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "soysauce",
@@ -840,7 +1311,16 @@
    "allergens": [
     "soy",
     "wheat"
-   ]
+   ],
+   "cat": "sauce",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 180,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "instantrice",
@@ -855,7 +1335,16 @@
    "buy": 8,
    "src": "kamis_year",
    "note": "즉석밥 210g×8개 10,482원 ÷ 8",
-   "allergens": []
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 180,
+    "freezer": 30,
+    "opened": 1,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "porkshoulder",
@@ -872,7 +1361,16 @@
    "note": "돼지 앞다리 100g",
    "allergens": [
     "pork"
-   ]
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "porkbelly",
@@ -889,7 +1387,16 @@
    "note": "돼지 삼겹살 100g",
    "allergens": [
     "pork"
-   ]
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "porkneck",
@@ -906,7 +1413,16 @@
    "note": "돼지 목심 100g",
    "allergens": [
     "pork"
-   ]
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "beefbrisket",
@@ -923,7 +1439,16 @@
    "note": "소 양지 1등급 100g",
    "allergens": [
     "beef"
-   ]
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 180,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "beefround",
@@ -940,7 +1465,16 @@
    "note": "소 설도 1등급 100g",
    "allergens": [
     "beef"
-   ]
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 180,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "chicken",
@@ -957,7 +1491,16 @@
    "note": "닭 육계 1kg",
    "allergens": [
     "chicken"
-   ]
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 270,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "egg",
@@ -974,7 +1517,16 @@
    "note": "계란 특란 10구 4,216원 ÷ 10",
    "allergens": [
     "egg"
-   ]
+   ],
+   "cat": "eggtofu",
+   "store": {
+    "fridge": 21,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "milk",
@@ -991,7 +1543,16 @@
    "note": "흰우유 1L (1ml≈1g로 계산)",
    "allergens": [
     "milk"
-   ]
+   ],
+   "cat": "dairy",
+   "store": {
+    "fridge": 7,
+    "freezer": 0,
+    "opened": 3,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "chickenbreast",
@@ -1008,7 +1569,16 @@
    "note": "냉동 닭가슴살 1kg (추정)",
    "allergens": [
     "chicken"
-   ]
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 270,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "tuna",
@@ -1018,14 +1588,23 @@
     "ja": "ツナ缶"
    },
    "unit": "개",
-   "price": 2800,
+   "price": 3180,
    "per": 1,
    "buy": 1,
-   "src": "est",
-   "note": "참치캔 150g 1개 (추정)",
+   "src": "kca",
+   "note": "사조참치 살코기 안심따개 150g 1개 3,180원 (참가격 대형마트 12곳 중앙값)",
    "allergens": [
     "soy"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 2,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "oil",
@@ -1035,13 +1614,22 @@
     "ja": "サラダ油"
    },
    "unit": "g",
-   "price": 7500,
-   "per": 1800,
-   "buy": 1800,
-   "src": "est",
-   "note": "식용유 1.8L (추정)",
+   "price": 5080,
+   "per": 900,
+   "buy": 900,
+   "src": "kca",
+   "note": "해표 맑고 신선한 식용유 900ml 5,080원 (참가격 대형마트 130곳 중앙값) (1ml≈1g로 계산)",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "sauce",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 180,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "sesameoil",
@@ -1051,13 +1639,22 @@
     "ja": "ごま油"
    },
    "unit": "g",
-   "price": 9000,
-   "per": 300,
-   "buy": 300,
-   "src": "est",
-   "note": "참기름 300ml (추정)",
+   "price": 12980,
+   "per": 320,
+   "buy": 320,
+   "src": "kca",
+   "note": "오뚜기 참기름 320ml 12,980원 (참가격 대형마트 127곳 중앙값) (1ml≈1g로 계산)",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "sauce",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 90,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "sugar",
@@ -1067,13 +1664,22 @@
     "ja": "砂糖"
    },
    "unit": "g",
-   "price": 2800,
+   "price": 2280,
    "per": 1000,
    "buy": 1000,
-   "src": "est",
-   "note": "설탕 1kg (추정)",
+   "src": "kca",
+   "note": "백설 하얀설탕 1kg 2,280원 (참가격 대형마트 126곳 중앙값)",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "sauce",
+   "store": {
+    "fridge": 730,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "oystersauce",
@@ -1093,7 +1699,16 @@
     "shellfish",
     "soy",
     "wheat"
-   ]
+   ],
+   "cat": "sauce",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 30,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "pepper",
@@ -1109,7 +1724,16 @@
    "src": "est",
    "note": "후추 50g (추정)",
    "pantry": true,
-   "allergens": []
+   "allergens": [],
+   "cat": "sauce",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 180,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "curry",
@@ -1119,15 +1743,24 @@
     "ja": "カレー粉"
    },
    "unit": "g",
-   "price": 2500,
+   "price": 2980,
    "per": 100,
    "buy": 100,
-   "src": "est",
-   "note": "카레가루 100g (추정)",
+   "src": "kca",
+   "note": "오뚜기카레 순한맛 100g 2,980원 (참가격 대형마트 95곳 중앙값)",
    "allergens": [
     "wheat",
     "milk"
-   ]
+   ],
+   "cat": "sauce",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 90,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "oats",
@@ -1142,7 +1775,16 @@
    "buy": 1000,
    "src": "est",
    "note": "오트밀 1kg (추정)",
-   "allergens": []
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 90,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   },
   {
    "id": "kkwari",
@@ -1157,7 +1799,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "꽈리고추 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 7,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "minari",
@@ -1172,7 +1823,16 @@
    "buy": 100,
    "src": "kamis_year",
    "note": "미나리 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "eolgari",
@@ -1187,7 +1847,16 @@
    "buy": 500,
    "src": "kamis_year",
    "note": "얼갈이배추 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "babyoyster",
@@ -1202,7 +1871,16 @@
    "buy": 200,
    "src": "kamis_year",
    "note": "애느타리버섯 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "zucchini2",
@@ -1217,7 +1895,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "호박 쥬키니 1개",
-   "allergens": []
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "spanish",
@@ -1232,7 +1919,16 @@
    "buy": 1,
    "src": "kamis_year",
    "note": "삼치 냉동 1마리 中",
-   "allergens": []
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "mussel",
@@ -1249,7 +1945,16 @@
    "note": "홍합 깐홍합(냉장) 100g",
    "allergens": [
     "shellfish"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "cockle",
@@ -1266,7 +1971,16 @@
    "note": "꼬막 국산(새꼬막) 1kg",
    "allergens": [
     "shellfish"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "scallop",
@@ -1283,7 +1997,16 @@
    "note": "가리비 해만가리비 1kg",
    "allergens": [
     "shellfish"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "octopus",
@@ -1298,7 +2021,16 @@
    "buy": 300,
    "src": "kamis_year",
    "note": "낙지 수입(냉동) 100g",
-   "allergens": []
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "mackfillet",
@@ -1315,7 +2047,16 @@
    "note": "고등어필렛 수입 1kg",
    "allergens": [
     "mackerel"
-   ]
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
   },
   {
    "id": "mixgrain",
@@ -1330,7 +2071,16 @@
    "buy": 1000,
    "src": "kamis_year",
    "note": "혼식곡 국산 1kg",
-   "allergens": []
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 90,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
   },
   {
    "id": "importbelly",
@@ -1347,7 +2097,989 @@
    "note": "수입 돼지고기 삼겹살 100g (2026-10-16)",
    "allergens": [
     "pork"
-   ]
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
+  },
+  {
+   "id": "pasta",
+   "name": {
+    "ko": "스파게티면",
+    "en": "Spaghetti",
+    "ja": "スパゲッティ"
+   },
+   "unit": "g",
+   "price": 2760,
+   "per": 500,
+   "buy": 500,
+   "src": "kca",
+   "note": "청정원 스파게티 500g 2,760원 (참가격 대형마트 128곳 중앙값)",
+   "allergens": [
+    "wheat"
+   ],
+   "cat": "grain",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 180,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "udon",
+   "name": {
+    "ko": "우동사리(냉장)",
+    "en": "Udon noodles (chilled)",
+    "ja": "うどん(冷蔵)"
+   },
+   "unit": "개",
+   "price": 3990,
+   "per": 4,
+   "buy": 4,
+   "src": "est",
+   "note": "냉장 우동사리 200g×4입 3,990원 롯데마트 기준 대형마트 온라인 일반가 추정(2026-11-09 웹 검색, 할인 전). 제품에 따라 대두가 들어갈 수 있음",
+   "allergens": [
+    "wheat"
+   ],
+   "cat": "grain",
+   "store": {
+    "fridge": 14,
+    "freezer": 30,
+    "opened": 2,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "tortilla",
+   "name": {
+    "ko": "또띠아(8인치)",
+    "en": "Tortilla (8-inch)",
+    "ja": "トルティーヤ(8インチ)"
+   },
+   "unit": "개",
+   "price": 5500,
+   "per": 10,
+   "buy": 10,
+   "src": "est",
+   "note": "8인치 10장 — 마트 가격을 확인하지 못해 보수적으로 높게 잡은 추정. 제품에 따라 대두·우유가 들어갈 수 있음",
+   "allergens": [
+    "wheat"
+   ],
+   "cat": "grain",
+   "store": {
+    "fridge": 14,
+    "freezer": 60,
+    "opened": 5,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "cheese",
+   "name": {
+    "ko": "체다 슬라이스 치즈",
+    "en": "Cheddar cheese slices",
+    "ja": "チェダースライスチーズ"
+   },
+   "unit": "개",
+   "price": 8980,
+   "per": 20,
+   "buy": 20,
+   "src": "kca",
+   "note": "서울우유 체다슬라이스치즈 360g(20매) 8,980원 (참가격 대형마트 126곳 중앙값)",
+   "allergens": [
+    "milk"
+   ],
+   "cat": "dairy",
+   "store": {
+    "fridge": 30,
+    "freezer": 60,
+    "opened": 7,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "lentil",
+   "name": {
+    "ko": "렌틸콩",
+    "en": "Lentils",
+    "ja": "レンズ豆"
+   },
+   "unit": "g",
+   "price": 5480,
+   "per": 500,
+   "buy": 500,
+   "src": "est",
+   "note": "렌틸콩 500g 5,480원 이마트(SSG) 기준 대형마트 온라인 일반가 추정(2026-11-09 웹 검색, 할인 전)",
+   "allergens": [],
+   "cat": "eggtofu",
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "yubu",
+   "name": {
+    "ko": "유부초밥 재료(4인분)",
+    "en": "Inari tofu pouch kit (4 servings)",
+    "ja": "いなり寿司の素(4人分)"
+   },
+   "unit": "개",
+   "price": 6480,
+   "per": 1,
+   "buy": 1,
+   "src": "kca",
+   "note": "풀무원 새콤달콤 유부초밥 330g(4인분) 6,480원 (참가격 대형마트 117곳 중앙값). 후레이크에 달걀·우유가 있는지 포장 확인",
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "cat": "eggtofu",
+   "store": {
+    "fridge": 14,
+    "freezer": 30,
+    "opened": 2,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "soontofu",
+   "name": {
+    "ko": "순두부",
+    "en": "Soft tofu",
+    "ja": "スンドゥブ(おぼろ豆腐)"
+   },
+   "unit": "g",
+   "price": 1980,
+   "per": 350,
+   "buy": 350,
+   "src": "est",
+   "note": "국산콩 순두부 350g 1,980원 이마트몰 기준 대형마트 온라인 일반가 추정(2026-11-09 웹 검색, 할인 전)",
+   "allergens": [
+    "soy"
+   ],
+   "cat": "eggtofu",
+   "store": {
+    "fridge": 23,
+    "freezer": 0,
+    "opened": 2,
+    "room": 0,
+    "packaged": 1,
+    "src": "mfds"
+   }
+  },
+  {
+   "id": "corn",
+   "name": {
+    "ko": "스위트콘 캔",
+    "en": "Canned sweet corn",
+    "ja": "スイートコーン缶"
+   },
+   "unit": "g",
+   "price": 1280,
+   "per": 340,
+   "buy": 340,
+   "src": "est",
+   "note": "스위트콘 캔 340g 1,280원 이마트몰 기준 대형마트 온라인 일반가 추정(2026-11-09 웹 검색, 할인 전)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 3,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "vinegar",
+   "name": {
+    "ko": "식초",
+    "en": "Vinegar",
+    "ja": "酢"
+   },
+   "unit": "g",
+   "price": 3780,
+   "per": 900,
+   "buy": 900,
+   "src": "kca",
+   "note": "오뚜기 사과식초 900ml 3,780원 (참가격 대형마트 130곳 중앙값) (1ml≈1g로 계산)",
+   "pantry": true,
+   "allergens": [],
+   "cat": "sauce",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 365,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "lemon",
+   "name": {
+    "ko": "레몬",
+    "en": "Lemon",
+    "ja": "レモン"
+   },
+   "unit": "개",
+   "price": 910,
+   "per": 1,
+   "buy": 1,
+   "src": "kamis_day",
+   "note": "레몬 수입 10개 9,104원 ÷ 10 (KAMIS 2026-11-12 상품)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 21,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "spam",
+   "name": {
+    "ko": "스팸",
+    "en": "Luncheon meat (Spam)",
+    "ja": "ランチョンミート"
+   },
+   "unit": "개",
+   "price": 2860,
+   "per": 1,
+   "buy": 1,
+   "src": "mart",
+   "note": "스팸 클래식 200g 1캔(쿠팡 6캔 묶음 1캔 값)",
+   "allergens": [
+    "pork"
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 3,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "sausage",
+   "name": {
+    "ko": "비엔나 소시지",
+    "en": "Vienna sausages",
+    "ja": "ウインナー"
+   },
+   "unit": "g",
+   "price": 5390,
+   "per": 450,
+   "buy": 450,
+   "src": "mart",
+   "note": "목우촌 비엔나 소시지 450g(쿠팡 2개 묶음 1개 값)",
+   "allergens": [
+    "pork",
+    "soy",
+    "wheat"
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 56,
+    "freezer": 30,
+    "opened": 3,
+    "room": 0,
+    "packaged": 1,
+    "src": "mfds"
+   }
+  },
+  {
+   "id": "ham",
+   "name": {
+    "ko": "김밥햄",
+    "en": "Gimbap ham",
+    "ja": "キンパ用ハム"
+   },
+   "unit": "g",
+   "price": 1680,
+   "per": 150,
+   "buy": 150,
+   "src": "mart",
+   "note": "노브랜드 김밥용햄 150g(이마트몰)",
+   "allergens": [
+    "pork",
+    "soy",
+    "wheat"
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 57,
+    "freezer": 30,
+    "opened": 5,
+    "room": 0,
+    "packaged": 1,
+    "src": "mfds"
+   }
+  },
+  {
+   "id": "bacon",
+   "name": {
+    "ko": "베이컨",
+    "en": "Bacon",
+    "ja": "ベーコン"
+   },
+   "unit": "g",
+   "price": 4990,
+   "per": 90,
+   "buy": 90,
+   "src": "mart",
+   "note": "CJ 베이컨 90g(이마트몰 2개 묶음 1개 값)",
+   "allergens": [
+    "pork"
+   ],
+   "cat": "meat",
+   "store": {
+    "fridge": 14,
+    "freezer": 30,
+    "opened": 5,
+    "room": 0,
+    "packaged": 1,
+    "src": "fs"
+   }
+  },
+  {
+   "id": "fishcake",
+   "name": {
+    "ko": "사각어묵",
+    "en": "Eomuk (fish cakes)",
+    "ja": "オムク"
+   },
+   "unit": "g",
+   "price": 5080,
+   "per": 585,
+   "buy": 585,
+   "src": "mart",
+   "note": "삼호 부산 사각어묵 585g(이마트몰)",
+   "allergens": [
+    "wheat",
+    "soy"
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 42,
+    "freezer": 30,
+    "opened": 3,
+    "room": 0,
+    "packaged": 1,
+    "src": "mfds"
+   }
+  },
+  {
+   "id": "crabstick",
+   "name": {
+    "ko": "게맛살",
+    "en": "Crab sticks",
+    "ja": "カニカマ"
+   },
+   "unit": "g",
+   "price": 3080,
+   "per": 300,
+   "buy": 300,
+   "src": "kca",
+   "note": "대림 게맛살 큰잔치 300g 3,080원 (참가격 대형마트 107곳 중앙값)",
+   "allergens": [
+    "crab",
+    "wheat",
+    "egg"
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 14,
+    "freezer": 30,
+    "opened": 2,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "saury",
+   "name": {
+    "ko": "꽁치 통조림",
+    "en": "Canned saury",
+    "ja": "さんま缶"
+   },
+   "unit": "개",
+   "price": 4980,
+   "per": 1,
+   "buy": 1,
+   "src": "mart",
+   "note": "꽁치 통조림 400g(이마트몰)",
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 2,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "smokedduck",
+   "name": {
+    "ko": "훈제오리",
+    "en": "Smoked duck",
+    "ja": "合鴨スモーク"
+   },
+   "unit": "g",
+   "price": 13570,
+   "per": 250,
+   "buy": 250,
+   "src": "mart",
+   "note": "국내산 훈제오리 슬라이스 250g(이마트몰)",
+   "allergens": [],
+   "cat": "meat",
+   "store": {
+    "fridge": 14,
+    "freezer": 60,
+    "opened": 3,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "lamb",
+   "name": {
+    "ko": "양고기",
+    "en": "Lamb",
+    "ja": "ラム肉"
+   },
+   "unit": "g",
+   "price": 10900,
+   "per": 500,
+   "buy": 500,
+   "src": "est",
+   "note": "수입 냉동 양고기 슬라이스 500g (추정)",
+   "allergens": [],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
+  },
+  {
+   "id": "glassnoodle",
+   "name": {
+    "ko": "당면",
+    "en": "Sweet potato glass noodles",
+    "ja": "韓国春雨"
+   },
+   "unit": "g",
+   "price": 2980,
+   "per": 500,
+   "buy": 500,
+   "src": "mart",
+   "note": "노브랜드 당면 500g(이마트몰)",
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 180,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "ketchup",
+   "name": {
+    "ko": "토마토 케첩",
+    "en": "Tomato ketchup",
+    "ja": "トマトケチャップ"
+   },
+   "unit": "g",
+   "price": 3470,
+   "per": 500,
+   "buy": 500,
+   "src": "mart",
+   "note": "오뚜기 토마토케찹 500g(이마트몰)",
+   "allergens": [
+    "tomato"
+   ],
+   "cat": "sauce",
+   "pantry": true,
+   "store": {
+    "fridge": 180,
+    "freezer": 0,
+    "opened": 90,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "mayo",
+   "name": {
+    "ko": "마요네즈",
+    "en": "Mayonnaise",
+    "ja": "マヨネーズ"
+   },
+   "unit": "g",
+   "price": 6580,
+   "per": 500,
+   "buy": 500,
+   "src": "mart",
+   "note": "오뚜기 골드 마요네즈 500g(이마트몰)",
+   "allergens": [
+    "egg",
+    "soy"
+   ],
+   "cat": "sauce",
+   "pantry": true,
+   "store": {
+    "fridge": 90,
+    "freezer": 0,
+    "opened": 30,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "mungsprouts",
+   "name": {
+    "ko": "숙주",
+    "en": "Mung bean sprouts",
+    "ja": "緑豆もやし"
+   },
+   "unit": "g",
+   "price": 1480,
+   "per": 200,
+   "buy": 200,
+   "src": "mart",
+   "note": "숙주 200g(이마트몰)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 2,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "kabocha",
+   "name": {
+    "ko": "단호박",
+    "en": "Kabocha squash",
+    "ja": "かぼちゃ"
+   },
+   "unit": "개",
+   "price": 3500,
+   "per": 1,
+   "buy": 1,
+   "src": "est",
+   "note": "단호박 1통 (추정)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 30,
+    "freezer": 90,
+    "opened": 0,
+    "room": 1,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "burdock",
+   "name": {
+    "ko": "우엉",
+    "en": "Burdock root",
+    "ja": "ごぼう"
+   },
+   "unit": "g",
+   "price": 3980,
+   "per": 300,
+   "buy": 300,
+   "src": "est",
+   "note": "우엉 절단 1봉 3,980원, 300g으로 봄 (추정)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "lotusroot",
+   "name": {
+    "ko": "연근",
+    "en": "Lotus root",
+    "ja": "れんこん"
+   },
+   "unit": "g",
+   "price": 7510,
+   "per": 500,
+   "buy": 500,
+   "src": "mart",
+   "note": "연근 500g(이마트몰)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "bokchoy",
+   "name": {
+    "ko": "청경채",
+    "en": "Bok choy",
+    "ja": "チンゲン菜"
+   },
+   "unit": "g",
+   "price": 2480,
+   "per": 300,
+   "buy": 300,
+   "src": "mart",
+   "note": "청경채 300g(이마트몰)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 0,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "shiitake",
+   "name": {
+    "ko": "표고버섯",
+    "en": "Shiitake mushrooms",
+    "ja": "しいたけ"
+   },
+   "unit": "g",
+   "price": 3980,
+   "per": 200,
+   "buy": 200,
+   "src": "mart",
+   "note": "표고버섯 200g(이마트몰)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 5,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "button",
+   "name": {
+    "ko": "양송이버섯",
+    "en": "Button mushrooms",
+    "ja": "マッシュルーム"
+   },
+   "unit": "g",
+   "price": 2980,
+   "per": 200,
+   "buy": 200,
+   "src": "mart",
+   "note": "양송이버섯 200g(이마트몰)",
+   "allergens": [],
+   "cat": "veg",
+   "store": {
+    "fridge": 3,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "general"
+   }
+  },
+  {
+   "id": "duck",
+   "name": {
+    "ko": "오리고기",
+    "en": "Duck meat",
+    "ja": "鴨肉"
+   },
+   "unit": "g",
+   "price": 13900,
+   "per": 1000,
+   "buy": 1000,
+   "src": "est",
+   "note": "생오리 주물럭용 1kg (추정)",
+   "allergens": [],
+   "cat": "meat",
+   "store": {
+    "fridge": 2,
+    "freezer": 90,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
+  },
+  {
+   "id": "quailegg",
+   "name": {
+    "ko": "메추리알",
+    "en": "Quail eggs",
+    "ja": "うずらの卵"
+   },
+   "unit": "g",
+   "price": 4980,
+   "per": 500,
+   "buy": 500,
+   "src": "mart",
+   "note": "깐 메추리알 500g(이마트에브리데이)",
+   "allergens": [
+    "egg"
+   ],
+   "cat": "eggtofu",
+   "store": {
+    "fridge": 14,
+    "freezer": 0,
+    "opened": 3,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "salmon",
+   "name": {
+    "ko": "연어",
+    "en": "Salmon",
+    "ja": "サーモン"
+   },
+   "unit": "g",
+   "price": 15720,
+   "per": 300,
+   "buy": 300,
+   "src": "mart",
+   "note": "생연어 필렛 300g(이마트몰)",
+   "allergens": [],
+   "cat": "seafood",
+   "store": {
+    "fridge": 2,
+    "freezer": 60,
+    "opened": 0,
+    "room": 0,
+    "packaged": 0,
+    "src": "fs"
+   }
+  },
+  {
+   "id": "driedsquid",
+   "name": {
+    "ko": "오징어채",
+    "en": "Dried squid strips",
+    "ja": "さきいか"
+   },
+   "unit": "g",
+   "price": 15640,
+   "per": 300,
+   "buy": 300,
+   "src": "mart",
+   "note": "진미채 300g(쿠팡)",
+   "allergens": [
+    "squid"
+   ],
+   "cat": "seafood",
+   "store": {
+    "fridge": 30,
+    "freezer": 90,
+    "opened": 14,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "tteok",
+   "name": {
+    "ko": "떡",
+    "en": "Tteok (rice cakes)",
+    "ja": "トック"
+   },
+   "unit": "g",
+   "price": 5980,
+   "per": 1000,
+   "buy": 1000,
+   "src": "mart",
+   "note": "떡볶이떡 1kg(이마트몰)",
+   "allergens": [],
+   "cat": "grain",
+   "store": {
+    "fridge": 3,
+    "freezer": 30,
+    "opened": 2,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "mozzarella",
+   "name": {
+    "ko": "모차렐라 치즈",
+    "en": "Mozzarella cheese",
+    "ja": "モッツァレラチーズ"
+   },
+   "unit": "g",
+   "price": 14980,
+   "per": 1000,
+   "buy": 1000,
+   "src": "mart",
+   "note": "모짜렐라 치즈 1kg(이마트몰)",
+   "allergens": [
+    "milk"
+   ],
+   "cat": "dairy",
+   "store": {
+    "fridge": 14,
+    "freezer": 60,
+    "opened": 5,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "butter",
+   "name": {
+    "ko": "버터",
+    "en": "Butter",
+    "ja": "バター"
+   },
+   "unit": "g",
+   "price": 11000,
+   "per": 450,
+   "buy": 450,
+   "src": "mart",
+   "note": "버터 450g(이마트몰)",
+   "allergens": [
+    "milk"
+   ],
+   "cat": "dairy",
+   "store": {
+    "fridge": 30,
+    "freezer": 180,
+    "opened": 30,
+    "room": 0,
+    "packaged": 1,
+    "src": "general"
+   },
+   "pantry": true
+  },
+  {
+   "id": "somen",
+   "name": {
+    "ko": "소면",
+    "en": "Thin wheat noodles",
+    "ja": "そうめん"
+   },
+   "unit": "g",
+   "price": 3480,
+   "per": 900,
+   "buy": 900,
+   "src": "mart",
+   "note": "소면 900g(이마트몰)",
+   "allergens": [
+    "wheat"
+   ],
+   "cat": "grain",
+   "store": {
+    "fridge": 365,
+    "freezer": 0,
+    "opened": 180,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
+  },
+  {
+   "id": "bread",
+   "name": {
+    "ko": "빵",
+    "en": "Bread",
+    "ja": "パン"
+   },
+   "unit": "g",
+   "price": 3980,
+   "per": 420,
+   "buy": 420,
+   "src": "kca",
+   "note": "탕종숙식빵 420g 3,980원 (참가격 대형마트 107곳 중앙값)",
+   "allergens": [
+    "wheat",
+    "milk",
+    "egg"
+   ],
+   "cat": "grain",
+   "store": {
+    "fridge": 3,
+    "freezer": 30,
+    "opened": 3,
+    "room": 1,
+    "packaged": 1,
+    "src": "general"
+   }
   }
- ]
+ ],
+ "storeSources": {
+  "fs": "식품안전나라 「조리보관」(냉장 5℃ 이하: 날고기·생선 1~2일, 달걀 3~5주, 햄·베이컨 개봉 후 5~7일)·「식품 냉동보관 요령」(-18℃ 이하: 닭 9개월, 소고기 6~12개월, 생선·해산물 2~3개월, 햄·소시지 1~2개월)",
+  "mfds": "식약처 「식품유형별 소비기한 참고값」(포장 제품 개봉 전: 두부 23일, 햄 57일, 소시지 56일, 어묵 42일)",
+  "rda": "농촌진흥청 「김장 김치, 효과 올바르게 알고 먹자」(일반 냉장고 약 3개월)",
+  "general": "공식 일수를 찾지 못해 일반 가정 기준의 짧은 쪽 값(화면에 '대략'으로 표시)"
+ }
 }

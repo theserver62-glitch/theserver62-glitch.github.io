@@ -1,0 +1,3006 @@
+{
+ "note": "재료 이름 알아보기(2026-11-11). alias: 값 있는 재료(prices.json)의 다른 이름. foods: 값은 없고 이름만 아는 재료 — '집에 있는 재료'·'빼고 싶은 재료'로만 쓰고 장보기·레시피에는 안 나옴. 레시피에 쓰려면 값을 붙여 prices.json 으로 옮긴다. 기준 분류: 이마트몰·쿠팡 로켓프레시 식품 카테고리, 식약처 식품공전 식품유형(퍼플렉시티 조사 2026-11-11). 시험: qa/foods-test.tsv",
+ "alias": {
+  "egg": [
+   "계란",
+   "달걀",
+   "구운계란",
+   "맥반석계란",
+   "훈제란",
+   "란"
+  ],
+  "greenonion": [
+   "파",
+   "대파",
+   "쪽파",
+   "실파",
+   "송송파",
+   "파채"
+  ],
+  "garlic": [
+   "마늘",
+   "다진마늘",
+   "깐마늘",
+   "통마늘",
+   "간마늘"
+  ],
+  "chicken": [
+   "닭",
+   "닭고기",
+   "생닭",
+   "닭볶음탕용",
+   "닭다리",
+   "닭다리살",
+   "닭봉",
+   "닭날개",
+   "닭윙",
+   "닭정육"
+  ],
+  "chickenbreast": [
+   "닭가슴살",
+   "닭안심",
+   "훈제닭가슴살",
+   "닭가슴살캔",
+   "닭가슴살통조림"
+  ],
+  "porkshoulder": [
+   "돼지",
+   "돼지고기",
+   "앞다리살",
+   "앞다리",
+   "뒷다리살",
+   "뒷다리",
+   "제육용",
+   "돼지다짐육",
+   "돼지고기다짐육",
+   "다짐육",
+   "간돼지고기",
+   "찌개용돼지고기",
+   "돼지안심",
+   "돼지등심",
+   "다진돼지고기",
+   "돼지고기다짐",
+   "돈안심",
+   "돈등심"
+  ],
+  "porkbelly": [
+   "삼겹살",
+   "오겹살",
+   "대패삼겹살",
+   "대패"
+  ],
+  "porkneck": [
+   "목살",
+   "항정살",
+   "갈매기살",
+   "가브리살"
+  ],
+  "importbelly": [
+   "수입삼겹살"
+  ],
+  "beefround": [
+   "소고기",
+   "쇠고기",
+   "불고기용소고기",
+   "불고기거리",
+   "불고기감",
+   "설도",
+   "우둔",
+   "홍두깨",
+   "소고기다짐육",
+   "소다짐육",
+   "간소고기",
+   "등심",
+   "안심",
+   "채끝",
+   "부채살",
+   "스테이크",
+   "장조림용소고기",
+   "소안심",
+   "소등심",
+   "다진소고기",
+   "한우",
+   "호주산소고기",
+   "미국산소고기"
+  ],
+  "beefbrisket": [
+   "양지",
+   "국거리",
+   "소고기국거리",
+   "사태",
+   "차돌",
+   "차돌박이",
+   "우삼겹",
+   "차돌양지"
+  ],
+  "napa": [
+   "배추",
+   "알배추",
+   "알배기배추",
+   "알배기",
+   "봄동"
+  ],
+  "eolgari": [
+   "얼갈이",
+   "얼갈이배추"
+  ],
+  "radish": [
+   "무",
+   "무우"
+  ],
+  "sprouts": [
+   "콩나물"
+  ],
+  "kingoyster": [
+   "새송이",
+   "새송이버섯",
+   "버섯"
+  ],
+  "oystermush": [
+   "느타리",
+   "느타리버섯"
+  ],
+  "babyoyster": [
+   "애느타리",
+   "애느타리버섯"
+  ],
+  "enoki": [
+   "팽이",
+   "팽이버섯"
+  ],
+  "greenchili": [
+   "고추",
+   "풋고추",
+   "오이고추",
+   "아삭이고추"
+  ],
+  "cheongyang": [
+   "청양고추",
+   "청양"
+  ],
+  "kkwari": [
+   "꽈리고추",
+   "꽈리"
+  ],
+  "zucchini": [
+   "애호박",
+   "호박"
+  ],
+  "zucchini2": [
+   "쥬키니",
+   "주키니"
+  ],
+  "corn": [
+   "옥수수",
+   "스위트콘",
+   "옥수수캔",
+   "콘옥수수",
+   "통조림옥수수",
+   "콘"
+  ],
+  "tuna": [
+   "참치",
+   "참치캔",
+   "참치통조림",
+   "동원참치",
+   "살코기참치"
+  ],
+  "anchovy": [
+   "멸치",
+   "마른멸치",
+   "볶음멸치",
+   "잔멸치",
+   "다시멸치",
+   "국물멸치",
+   "앤초비",
+   "엔초비"
+  ],
+  "seaweed": [
+   "미역",
+   "마른미역",
+   "건미역",
+   "자른미역"
+  ],
+  "kelp": [
+   "다시마",
+   "건다시마",
+   "자른다시마"
+  ],
+  "gim": [
+   "김",
+   "조미김",
+   "김밥김",
+   "구운김",
+   "재래김",
+   "파래김"
+  ],
+  "pollock": [
+   "동태",
+   "명태",
+   "생태"
+  ],
+  "squid": [
+   "오징어",
+   "한치",
+   "손질오징어"
+  ],
+  "octopus": [
+   "낙지"
+  ],
+  "shrimp": [
+   "새우",
+   "칵테일새우",
+   "냉동새우",
+   "깐새우",
+   "생새우",
+   "흰다리새우"
+  ],
+  "clam": [
+   "바지락",
+   "조개",
+   "모시조개"
+  ],
+  "mussel": [
+   "홍합",
+   "깐홍합"
+  ],
+  "cockle": [
+   "꼬막",
+   "새꼬막"
+  ],
+  "scallop": [
+   "가리비",
+   "관자",
+   "키조개",
+   "키조개관자"
+  ],
+  "mackerel": [
+   "고등어",
+   "생고등어",
+   "자반고등어"
+  ],
+  "mackfillet": [
+   "고등어필렛",
+   "순살고등어"
+  ],
+  "spanish": [
+   "삼치"
+  ],
+  "tofu": [
+   "두부",
+   "부침두부",
+   "찌개두부",
+   "부침용두부"
+  ],
+  "soontofu": [
+   "순두부"
+  ],
+  "yubu": [
+   "유부",
+   "유부초밥",
+   "유부초밥재료"
+  ],
+  "beans": [
+   "흰콩",
+   "콩",
+   "대두",
+   "메주콩"
+  ],
+  "lentil": [
+   "렌틸콩",
+   "렌틸"
+  ],
+  "rice": [
+   "쌀",
+   "백미",
+   "밥",
+   "흰쌀",
+   "멥쌀"
+  ],
+  "brownrice": [
+   "현미",
+   "찰현미"
+  ],
+  "barley": [
+   "보리",
+   "보리쌀",
+   "찰보리",
+   "납작보리"
+  ],
+  "mixgrain": [
+   "잡곡",
+   "혼합잡곡",
+   "흑미",
+   "찹쌀",
+   "수수",
+   "기장",
+   "오곡",
+   "십곡",
+   "차조",
+   "율무",
+   "기장쌀"
+  ],
+  "oats": [
+   "오트밀",
+   "귀리",
+   "압착귀리"
+  ],
+  "instantrice": [
+   "즉석밥",
+   "햇반",
+   "오뚜기밥",
+   "즉석백미"
+  ],
+  "pasta": [
+   "스파게티",
+   "스파게티면",
+   "파스타",
+   "펜네",
+   "파스타면",
+   "푸실리",
+   "마카로니",
+   "링귀니",
+   "페투치네",
+   "푸질리"
+  ],
+  "udon": [
+   "우동",
+   "우동사리",
+   "우동면"
+  ],
+  "tortilla": [
+   "또띠아",
+   "토르티야",
+   "또르띠야",
+   "또띠야"
+  ],
+  "cheese": [
+   "치즈",
+   "슬라이스치즈",
+   "체다치즈",
+   "체다"
+  ],
+  "milk": [
+   "우유",
+   "저지방우유",
+   "흰우유",
+   "멸균우유",
+   "서울우유",
+   "매일우유",
+   "남양우유"
+  ],
+  "kimchi": [
+   "김치",
+   "배추김치",
+   "포기김치",
+   "묵은지",
+   "신김치",
+   "맛김치",
+   "썰은김치"
+  ],
+  "gochujang": [
+   "고추장"
+  ],
+  "doenjang": [
+   "된장"
+  ],
+  "soysauce": [
+   "간장",
+   "진간장",
+   "국간장",
+   "양조간장",
+   "왜간장",
+   "조선간장"
+  ],
+  "gochugaru": [
+   "고춧가루",
+   "고추가루"
+  ],
+  "sesame": [
+   "깨",
+   "참깨",
+   "통깨",
+   "깨소금"
+  ],
+  "sesameoil": [
+   "참기름"
+  ],
+  "oil": [
+   "식용유",
+   "콩기름",
+   "카놀라유",
+   "포도씨유",
+   "해바라기유",
+   "올리브유",
+   "엑스트라버진올리브유",
+   "현미유"
+  ],
+  "sugar": [
+   "설탕",
+   "백설탕",
+   "흑설탕",
+   "갈색설탕",
+   "황설탕"
+  ],
+  "salt": [
+   "소금",
+   "천일염",
+   "굵은소금",
+   "꽃소금",
+   "맛소금"
+  ],
+  "pepper": [
+   "후추",
+   "후춧가루",
+   "통후추"
+  ],
+  "vinegar": [
+   "식초",
+   "사과식초",
+   "양조식초"
+  ],
+  "oystersauce": [
+   "굴소스"
+  ],
+  "curry": [
+   "카레가루",
+   "카레분말",
+   "카레"
+  ],
+  "cabbage": [
+   "양배추",
+   "적양배추",
+   "적채",
+   "자색양배추"
+  ],
+  "lettuce": [
+   "상추",
+   "양상추",
+   "청상추",
+   "꽃상추"
+  ],
+  "spinach": [
+   "시금치",
+   "포항초",
+   "섬초",
+   "남해초"
+  ],
+  "cucumber": [
+   "오이",
+   "백오이",
+   "취청오이"
+  ],
+  "tomato": [
+   "토마토",
+   "완숙토마토"
+  ],
+  "cherrytomato": [
+   "방울토마토",
+   "대추방울토마토"
+  ],
+  "carrot": [
+   "당근"
+  ],
+  "onion": [
+   "양파",
+   "적양파"
+  ],
+  "ginger": [
+   "생강",
+   "다진생강"
+  ],
+  "bellpepper": [
+   "피망"
+  ],
+  "paprika": [
+   "파프리카"
+  ],
+  "eggplant": [
+   "가지"
+  ],
+  "perilla": [
+   "깻잎"
+  ],
+  "chives": [
+   "부추",
+   "영양부추"
+  ],
+  "broccoli": [
+   "브로콜리",
+   "냉동브로콜리"
+  ],
+  "sweetpotato": [
+   "고구마",
+   "호박고구마",
+   "밤고구마"
+  ],
+  "potato": [
+   "감자",
+   "감자채",
+   "햇감자"
+  ],
+  "peanut": [
+   "땅콩",
+   "볶음땅콩",
+   "땅콩버터",
+   "피넛버터"
+  ],
+  "walnut": [
+   "호두"
+  ],
+  "banana": [
+   "바나나"
+  ],
+  "apple": [
+   "사과"
+  ],
+  "lemon": [
+   "레몬",
+   "라임"
+  ],
+  "minari": [
+   "미나리"
+  ],
+  "spam": [
+   "스팸",
+   "리챔",
+   "런천미트",
+   "통조림햄",
+   "캔햄",
+   "스팸클래식",
+   "스팸라이트"
+  ],
+  "sausage": [
+   "소시지",
+   "소세지",
+   "비엔나",
+   "비엔나소시지",
+   "후랑크",
+   "후랑크소시지",
+   "프랑크소시지",
+   "프랑크",
+   "칵테일소시지",
+   "천하장사",
+   "어육소시지"
+  ],
+  "ham": [
+   "햄",
+   "김밥햄",
+   "슬라이스햄",
+   "샌드위치햄",
+   "로스햄",
+   "햄슬라이스"
+  ],
+  "bacon": [
+   "베이컨",
+   "베이컨슬라이스"
+  ],
+  "fishcake": [
+   "어묵",
+   "오뎅",
+   "사각어묵",
+   "부산어묵",
+   "꼬치어묵",
+   "핫바",
+   "어묵탕용",
+   "둥근어묵"
+  ],
+  "crabstick": [
+   "맛살",
+   "게맛살",
+   "크래미",
+   "크래비",
+   "맛살햄"
+  ],
+  "saury": [
+   "꽁치",
+   "꽁치통조림",
+   "꽁치캔",
+   "통조림꽁치"
+  ],
+  "smokedduck": [
+   "훈제오리",
+   "오리훈제",
+   "훈제오리슬라이스"
+  ],
+  "lamb": [
+   "양고기",
+   "양갈비",
+   "양",
+   "램",
+   "양꼬치",
+   "양고기슬라이스",
+   "램찹"
+  ],
+  "glassnoodle": [
+   "당면",
+   "잡채당면",
+   "납작당면"
+  ],
+  "ketchup": [
+   "케첩",
+   "케찹",
+   "토마토케첩",
+   "토마토케찹"
+  ],
+  "mayo": [
+   "마요네즈",
+   "마요"
+  ],
+  "mungsprouts": [
+   "숙주",
+   "숙주나물"
+  ],
+  "kabocha": [
+   "단호박",
+   "미니단호박"
+  ],
+  "burdock": [
+   "우엉"
+  ],
+  "lotusroot": [
+   "연근"
+  ],
+  "bokchoy": [
+   "청경채"
+  ],
+  "shiitake": [
+   "표고",
+   "표고버섯",
+   "건표고"
+  ],
+  "button": [
+   "양송이",
+   "양송이버섯"
+  ],
+  "duck": [
+   "오리",
+   "오리고기",
+   "생오리",
+   "오리주물럭"
+  ],
+  "quailegg": [
+   "메추리알",
+   "깐메추리알"
+  ],
+  "salmon": [
+   "연어",
+   "연어필렛",
+   "생연어"
+  ],
+  "driedsquid": [
+   "오징어채",
+   "진미채",
+   "홍진미채",
+   "마른오징어"
+  ],
+  "tteok": [
+   "떡",
+   "떡국떡",
+   "떡볶이떡",
+   "가래떡",
+   "조랭이떡",
+   "쌀떡",
+   "밀떡",
+   "떡꼬치떡",
+   "떡꼬치",
+   "떡사리"
+  ],
+  "mozzarella": [
+   "모짜렐라",
+   "모짜렐라치즈",
+   "모차렐라",
+   "피자치즈"
+  ],
+  "butter": [
+   "버터",
+   "가염버터",
+   "무염버터"
+  ],
+  "somen": [
+   "소면",
+   "중면",
+   "국수",
+   "국수면",
+   "잔치국수"
+  ],
+  "bread": [
+   "빵",
+   "식빵",
+   "모닝빵",
+   "베이글",
+   "바게트",
+   "통밀빵",
+   "호밀빵",
+   "치아바타",
+   "브리오슈",
+   "햄버거번",
+   "번",
+   "잉글리시머핀",
+   "피타브레드",
+   "크루아상",
+   "모닝롤"
+  ]
+ },
+ "foods": [
+  {
+   "id": "pear",
+   "name": {
+    "ko": "배",
+    "en": "Asian pear",
+    "ja": "梨"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "배",
+    "신고배"
+   ]
+  },
+  {
+   "id": "mandarin",
+   "name": {
+    "ko": "귤",
+    "en": "Mandarin oranges",
+    "ja": "みかん"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "귤",
+    "감귤",
+    "밀감",
+    "한라봉",
+    "천혜향",
+    "레드향",
+    "황금향"
+   ]
+  },
+  {
+   "id": "watermelon",
+   "name": {
+    "ko": "수박",
+    "en": "Watermelon",
+    "ja": "すいか"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "수박"
+   ]
+  },
+  {
+   "id": "melon",
+   "name": {
+    "ko": "멜론",
+    "en": "Melon",
+    "ja": "メロン"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "멜론",
+    "머스크멜론"
+   ]
+  },
+  {
+   "id": "koreanmelon",
+   "name": {
+    "ko": "참외",
+    "en": "Korean melon",
+    "ja": "チャメ"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "참외"
+   ]
+  },
+  {
+   "id": "strawberry",
+   "name": {
+    "ko": "딸기",
+    "en": "Strawberries",
+    "ja": "いちご"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "딸기",
+    "냉동딸기"
+   ]
+  },
+  {
+   "id": "kiwi",
+   "name": {
+    "ko": "키위",
+    "en": "Kiwi",
+    "ja": "キウイ"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "키위",
+    "참다래",
+    "골드키위"
+   ]
+  },
+  {
+   "id": "blueberry",
+   "name": {
+    "ko": "블루베리",
+    "en": "Blueberries",
+    "ja": "ブルーベリー"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "블루베리",
+    "냉동블루베리"
+   ]
+  },
+  {
+   "id": "grape",
+   "name": {
+    "ko": "포도",
+    "en": "Grapes",
+    "ja": "ぶどう"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "포도",
+    "샤인머스캣",
+    "청포도",
+    "적포도",
+    "거봉"
+   ]
+  },
+  {
+   "id": "plum",
+   "name": {
+    "ko": "자두",
+    "en": "Plums",
+    "ja": "すもも"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "자두"
+   ]
+  },
+  {
+   "id": "peach",
+   "name": {
+    "ko": "복숭아",
+    "en": "Peaches",
+    "ja": "桃"
+   },
+   "cat": "fruit",
+   "allergens": [
+    "peach"
+   ],
+   "alias": [
+    "복숭아",
+    "천도복숭아",
+    "백도",
+    "황도"
+   ]
+  },
+  {
+   "id": "persimmon",
+   "name": {
+    "ko": "감",
+    "en": "Persimmons",
+    "ja": "柿"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "감",
+    "단감",
+    "홍시",
+    "연시"
+   ]
+  },
+  {
+   "id": "driedpersimmon",
+   "name": {
+    "ko": "곶감",
+    "en": "Dried persimmons",
+    "ja": "干し柿"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "곶감"
+   ]
+  },
+  {
+   "id": "pineapple",
+   "name": {
+    "ko": "파인애플",
+    "en": "Pineapple",
+    "ja": "パイナップル"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "파인애플",
+    "파인애플통조림"
+   ]
+  },
+  {
+   "id": "orange",
+   "name": {
+    "ko": "오렌지",
+    "en": "Oranges",
+    "ja": "オレンジ"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "오렌지"
+   ]
+  },
+  {
+   "id": "grapefruit",
+   "name": {
+    "ko": "자몽",
+    "en": "Grapefruit",
+    "ja": "グレープフルーツ"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "자몽"
+   ]
+  },
+  {
+   "id": "mango",
+   "name": {
+    "ko": "망고",
+    "en": "Mango",
+    "ja": "マンゴー"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "망고",
+    "냉동망고"
+   ]
+  },
+  {
+   "id": "cherry",
+   "name": {
+    "ko": "체리",
+    "en": "Cherries",
+    "ja": "チェリー"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "체리"
+   ]
+  },
+  {
+   "id": "pomegranate",
+   "name": {
+    "ko": "석류",
+    "en": "Pomegranate",
+    "ja": "ざくろ"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "석류"
+   ]
+  },
+  {
+   "id": "avocado",
+   "name": {
+    "ko": "아보카도",
+    "en": "Avocado",
+    "ja": "アボカド"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "아보카도"
+   ]
+  },
+  {
+   "id": "raisin",
+   "name": {
+    "ko": "건포도",
+    "en": "Raisins",
+    "ja": "レーズン"
+   },
+   "cat": "fruit",
+   "allergens": [],
+   "alias": [
+    "건포도",
+    "크랜베리",
+    "건크랜베리"
+   ]
+  },
+  {
+   "id": "ssamveg",
+   "name": {
+    "ko": "쌈채소",
+    "en": "Lettuce wrap greens",
+    "ja": "サンチュミックス"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "쌈채소",
+    "모둠쌈",
+    "쌈"
+   ]
+  },
+  {
+   "id": "saladmix",
+   "name": {
+    "ko": "샐러드 채소",
+    "en": "Salad greens",
+    "ja": "サラダミックス"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "샐러드채소",
+    "샐러드",
+    "어린잎채소",
+    "어린잎",
+    "베이비채소",
+    "새싹채소",
+    "새싹",
+    "믹스샐러드",
+    "로메인",
+    "치커리",
+    "케일",
+    "루꼴라"
+   ]
+  },
+  {
+   "id": "redchili",
+   "name": {
+    "ko": "홍고추",
+    "en": "Red chili peppers",
+    "ja": "赤唐辛子"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "홍고추",
+    "빨간고추"
+   ]
+  },
+  {
+   "id": "bracken",
+   "name": {
+    "ko": "고사리",
+    "en": "Bracken fern",
+    "ja": "わらび"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "고사리",
+    "삶은고사리"
+   ]
+  },
+  {
+   "id": "bellflower",
+   "name": {
+    "ko": "도라지",
+    "en": "Bellflower root",
+    "ja": "桔梗の根"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "도라지"
+   ]
+  },
+  {
+   "id": "cauliflower",
+   "name": {
+    "ko": "콜리플라워",
+    "en": "Cauliflower",
+    "ja": "カリフラワー"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "콜리플라워"
+   ]
+  },
+  {
+   "id": "yam",
+   "name": {
+    "ko": "마",
+    "en": "Yam",
+    "ja": "山芋"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "마",
+    "참마"
+   ]
+  },
+  {
+   "id": "yeolmu",
+   "name": {
+    "ko": "열무",
+    "en": "Young radish greens",
+    "ja": "ヨルム"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "열무"
+   ]
+  },
+  {
+   "id": "asparagus",
+   "name": {
+    "ko": "아스파라거스",
+    "en": "Asparagus",
+    "ja": "アスパラガス"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "아스파라거스"
+   ]
+  },
+  {
+   "id": "celery",
+   "name": {
+    "ko": "셀러리",
+    "en": "Celery",
+    "ja": "セロリ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "셀러리",
+    "샐러리"
+   ]
+  },
+  {
+   "id": "herb",
+   "name": {
+    "ko": "허브",
+    "en": "Herbs",
+    "ja": "ハーブ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "바질",
+    "고수",
+    "로즈마리",
+    "파슬리",
+    "허브",
+    "애플민트"
+   ]
+  },
+  {
+   "id": "beet",
+   "name": {
+    "ko": "비트",
+    "en": "Beets",
+    "ja": "ビーツ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "비트"
+   ]
+  },
+  {
+   "id": "crowndaisy",
+   "name": {
+    "ko": "쑥갓",
+    "en": "Crown daisy",
+    "ja": "春菊"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "쑥갓"
+   ]
+  },
+  {
+   "id": "springgreens",
+   "name": {
+    "ko": "봄나물",
+    "en": "Spring wild greens",
+    "ja": "春の山菜"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "냉이",
+    "달래",
+    "쑥",
+    "두릅",
+    "취나물",
+    "봄나물",
+    "곤드레"
+   ]
+  },
+  {
+   "id": "taro",
+   "name": {
+    "ko": "토란",
+    "en": "Taro",
+    "ja": "里芋"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "토란"
+   ]
+  },
+  {
+   "id": "deodeok",
+   "name": {
+    "ko": "더덕",
+    "en": "Deodeok (bonnet bellflower root)",
+    "ja": "トドック"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "더덕"
+   ]
+  },
+  {
+   "id": "garlicstem",
+   "name": {
+    "ko": "마늘종",
+    "en": "Garlic scapes",
+    "ja": "にんにくの芽"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "마늘종",
+    "마늘쫑"
+   ]
+  },
+  {
+   "id": "radishsprout",
+   "name": {
+    "ko": "무순",
+    "en": "Radish sprouts",
+    "ja": "かいわれ大根"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "무순"
+   ]
+  },
+  {
+   "id": "frozenveg",
+   "name": {
+    "ko": "냉동 채소",
+    "en": "Frozen vegetables",
+    "ja": "冷凍野菜"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "냉동야채",
+    "냉동채소",
+    "믹스채소",
+    "믹스야채",
+    "볶음밥용야채"
+   ]
+  },
+  {
+   "id": "woodear",
+   "name": {
+    "ko": "목이버섯",
+    "en": "Wood ear mushrooms",
+    "ja": "きくらげ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "목이",
+    "목이버섯"
+   ]
+  },
+  {
+   "id": "beech",
+   "name": {
+    "ko": "만가닥버섯",
+    "en": "Beech mushrooms",
+    "ja": "ぶなしめじ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "만가닥",
+    "만가닥버섯",
+    "백만송이",
+    "갈색만가닥"
+   ]
+  },
+  {
+   "id": "matsutake",
+   "name": {
+    "ko": "송이버섯",
+    "en": "Matsutake mushrooms",
+    "ja": "まつたけ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "송이",
+    "송이버섯"
+   ]
+  },
+  {
+   "id": "quinoa",
+   "name": {
+    "ko": "퀴노아",
+    "en": "Quinoa",
+    "ja": "キヌア"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "퀴노아"
+   ]
+  },
+  {
+   "id": "chickpea",
+   "name": {
+    "ko": "병아리콩",
+    "en": "Chickpeas",
+    "ja": "ひよこ豆"
+   },
+   "cat": "eggtofu",
+   "allergens": [],
+   "alias": [
+    "병아리콩",
+    "병아리콩통조림",
+    "병아리콩캔"
+   ]
+  },
+  {
+   "id": "blackbean",
+   "name": {
+    "ko": "검은콩",
+    "en": "Black soybeans",
+    "ja": "黒豆"
+   },
+   "cat": "eggtofu",
+   "allergens": [
+    "soy"
+   ],
+   "alias": [
+    "검은콩",
+    "서리태",
+    "흑태",
+    "쥐눈이콩"
+   ]
+  },
+  {
+   "id": "redbean",
+   "name": {
+    "ko": "팥",
+    "en": "Adzuki beans",
+    "ja": "小豆"
+   },
+   "cat": "eggtofu",
+   "allergens": [],
+   "alias": [
+    "팥",
+    "통팥"
+   ]
+  },
+  {
+   "id": "almond",
+   "name": {
+    "ko": "아몬드",
+    "en": "Almonds",
+    "ja": "アーモンド"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "아몬드",
+    "슬라이스아몬드"
+   ]
+  },
+  {
+   "id": "cashew",
+   "name": {
+    "ko": "캐슈넛",
+    "en": "Cashews",
+    "ja": "カシューナッツ"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "캐슈넛",
+    "캐슈너트"
+   ]
+  },
+  {
+   "id": "pinenut",
+   "name": {
+    "ko": "잣",
+    "en": "Pine nuts",
+    "ja": "松の実"
+   },
+   "cat": "grain",
+   "allergens": [
+    "pinenut"
+   ],
+   "alias": [
+    "잣"
+   ]
+  },
+  {
+   "id": "seeds",
+   "name": {
+    "ko": "씨앗류",
+    "en": "Seeds and nuts",
+    "ja": "ナッツ・シード"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "해바라기씨",
+    "호박씨",
+    "치아씨드",
+    "아마씨",
+    "믹스넛",
+    "견과류",
+    "하루견과"
+   ]
+  },
+  {
+   "id": "beefrib",
+   "name": {
+    "ko": "소갈비",
+    "en": "Beef short ribs",
+    "ja": "牛カルビ"
+   },
+   "cat": "meat",
+   "allergens": [
+    "beef"
+   ],
+   "alias": [
+    "소갈비",
+    "LA갈비",
+    "엘에이갈비",
+    "갈비살",
+    "찜갈비",
+    "갈비"
+   ]
+  },
+  {
+   "id": "porkrib",
+   "name": {
+    "ko": "돼지갈비",
+    "en": "Pork ribs",
+    "ja": "豚スペアリブ"
+   },
+   "cat": "meat",
+   "allergens": [
+    "pork"
+   ],
+   "alias": [
+    "돼지갈비",
+    "등갈비",
+    "쪽갈비",
+    "돼지등갈비"
+   ]
+  },
+  {
+   "id": "hairtail",
+   "name": {
+    "ko": "갈치",
+    "en": "Hairtail",
+    "ja": "太刀魚"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "갈치"
+   ]
+  },
+  {
+   "id": "smokedsalmon",
+   "name": {
+    "ko": "훈제연어",
+    "en": "Smoked salmon",
+    "ja": "スモークサーモン"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "훈제연어"
+   ]
+  },
+  {
+   "id": "cod",
+   "name": {
+    "ko": "대구",
+    "en": "Cod",
+    "ja": "たら"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "대구",
+    "대구살",
+    "대구필렛"
+   ]
+  },
+  {
+   "id": "croaker",
+   "name": {
+    "ko": "조기",
+    "en": "Yellow croaker",
+    "ja": "キグチ"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "조기",
+    "굴비",
+    "참조기",
+    "부세"
+   ]
+  },
+  {
+   "id": "flatfish",
+   "name": {
+    "ko": "가자미",
+    "en": "Flatfish",
+    "ja": "かれい"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "가자미",
+    "광어",
+    "도다리",
+    "광어필렛"
+   ]
+  },
+  {
+   "id": "webfoot",
+   "name": {
+    "ko": "주꾸미",
+    "en": "Baby octopus",
+    "ja": "イイダコ"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "주꾸미",
+    "쭈꾸미"
+   ]
+  },
+  {
+   "id": "bigoctopus",
+   "name": {
+    "ko": "문어",
+    "en": "Octopus",
+    "ja": "たこ"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "문어",
+    "자숙문어"
+   ]
+  },
+  {
+   "id": "abalone",
+   "name": {
+    "ko": "전복",
+    "en": "Abalone",
+    "ja": "あわび"
+   },
+   "cat": "seafood",
+   "allergens": [
+    "shellfish"
+   ],
+   "alias": [
+    "전복"
+   ]
+  },
+  {
+   "id": "oyster",
+   "name": {
+    "ko": "굴",
+    "en": "Oysters",
+    "ja": "かき"
+   },
+   "cat": "seafood",
+   "allergens": [
+    "shellfish"
+   ],
+   "alias": [
+    "굴",
+    "생굴",
+    "석화"
+   ]
+  },
+  {
+   "id": "crab",
+   "name": {
+    "ko": "꽃게",
+    "en": "Blue crab",
+    "ja": "ワタリガニ"
+   },
+   "cat": "seafood",
+   "allergens": [
+    "crab"
+   ],
+   "alias": [
+    "꽃게",
+    "게",
+    "대게",
+    "홍게",
+    "게살"
+   ]
+  },
+  {
+   "id": "whelk",
+   "name": {
+    "ko": "골뱅이",
+    "en": "Whelks",
+    "ja": "つぶ貝"
+   },
+   "cat": "seafood",
+   "allergens": [
+    "shellfish"
+   ],
+   "alias": [
+    "골뱅이",
+    "골뱅이통조림",
+    "골뱅이캔"
+   ]
+  },
+  {
+   "id": "cannedmackerel",
+   "name": {
+    "ko": "고등어 통조림",
+    "en": "Canned mackerel",
+    "ja": "さば缶"
+   },
+   "cat": "seafood",
+   "allergens": [
+    "mackerel"
+   ],
+   "alias": [
+    "고등어통조림",
+    "고등어캔"
+   ]
+  },
+  {
+   "id": "cannedsalmon",
+   "name": {
+    "ko": "연어 통조림",
+    "en": "Canned salmon",
+    "ja": "鮭缶"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "연어캔",
+    "연어통조림"
+   ]
+  },
+  {
+   "id": "driedpollock",
+   "name": {
+    "ko": "황태채",
+    "en": "Dried pollock strips",
+    "ja": "干しスケトウダラ"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "황태",
+    "황태채",
+    "북어",
+    "북어채",
+    "코다리",
+    "먹태"
+   ]
+  },
+  {
+   "id": "filefish",
+   "name": {
+    "ko": "쥐포",
+    "en": "Dried filefish",
+    "ja": "カワハギの干物"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "쥐포"
+   ]
+  },
+  {
+   "id": "greenlaver",
+   "name": {
+    "ko": "매생이·톳·파래",
+    "en": "Assorted seaweed",
+    "ja": "海藻ミックス"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "매생이",
+    "톳",
+    "파래",
+    "감태",
+    "꼬시래기"
+   ]
+  },
+  {
+   "id": "myeongran",
+   "name": {
+    "ko": "명란젓",
+    "en": "Myeongran (salted pollock roe)",
+    "ja": "ミョンナン"
+   },
+   "cat": "seafood",
+   "allergens": [
+    "mackerel"
+   ],
+   "alias": [
+    "명란",
+    "명란젓",
+    "백명란"
+   ]
+  },
+  {
+   "id": "jeotgal",
+   "name": {
+    "ko": "젓갈",
+    "en": "Jeotgal (salted seafood)",
+    "ja": "チョッカル"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "젓갈",
+    "오징어젓",
+    "창란젓",
+    "낙지젓",
+    "어리굴젓",
+    "조개젓",
+    "갈치속젓"
+   ]
+  },
+  {
+   "id": "saeujeot",
+   "name": {
+    "ko": "새우젓",
+    "en": "Saeujeot (salted shrimp)",
+    "ja": "セウジョッ"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "shrimp"
+   ],
+   "alias": [
+    "새우젓",
+    "육젓",
+    "추젓"
+   ]
+  },
+  {
+   "id": "fishsauce",
+   "name": {
+    "ko": "액젓",
+    "en": "Fish sauce",
+    "ja": "魚醤"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "액젓",
+    "멸치액젓",
+    "까나리액젓",
+    "피시소스",
+    "참치액",
+    "참치액젓"
+   ]
+  },
+  {
+   "id": "silkentofu",
+   "name": {
+    "ko": "연두부",
+    "en": "Silken tofu",
+    "ja": "絹ごし豆腐"
+   },
+   "cat": "eggtofu",
+   "allergens": [
+    "soy"
+   ],
+   "alias": [
+    "연두부"
+   ]
+  },
+  {
+   "id": "muk",
+   "name": {
+    "ko": "묵",
+    "en": "Muk (starch jelly)",
+    "ja": "ムク"
+   },
+   "cat": "eggtofu",
+   "allergens": [],
+   "alias": [
+    "묵",
+    "도토리묵",
+    "청포묵",
+    "메밀묵"
+   ]
+  },
+  {
+   "id": "soymilk",
+   "name": {
+    "ko": "두유",
+    "en": "Soy milk",
+    "ja": "豆乳"
+   },
+   "cat": "dairy",
+   "allergens": [
+    "soy"
+   ],
+   "alias": [
+    "두유",
+    "검은콩두유"
+   ]
+  },
+  {
+   "id": "yogurt",
+   "name": {
+    "ko": "요거트",
+    "en": "Yogurt",
+    "ja": "ヨーグルト"
+   },
+   "cat": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "alias": [
+    "요거트",
+    "요구르트",
+    "그릭요거트",
+    "플레인요거트",
+    "떠먹는요거트"
+   ]
+  },
+  {
+   "id": "parmesan",
+   "name": {
+    "ko": "파르메산 치즈",
+    "en": "Parmesan cheese",
+    "ja": "パルメザンチーズ"
+   },
+   "cat": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "alias": [
+    "파마산",
+    "파마산치즈",
+    "파르메산",
+    "그라나파다노"
+   ]
+  },
+  {
+   "id": "creamcheese",
+   "name": {
+    "ko": "크림치즈",
+    "en": "Cream cheese",
+    "ja": "クリームチーズ"
+   },
+   "cat": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "alias": [
+    "크림치즈"
+   ]
+  },
+  {
+   "id": "cream",
+   "name": {
+    "ko": "생크림",
+    "en": "Heavy cream",
+    "ja": "生クリーム"
+   },
+   "cat": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "alias": [
+    "생크림",
+    "휘핑크림",
+    "동물성생크림"
+   ]
+  },
+  {
+   "id": "condensedmilk",
+   "name": {
+    "ko": "연유",
+    "en": "Condensed milk",
+    "ja": "練乳"
+   },
+   "cat": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "alias": [
+    "연유"
+   ]
+  },
+  {
+   "id": "danmuji",
+   "name": {
+    "ko": "단무지",
+    "en": "Danmuji (pickled radish)",
+    "ja": "タンムジ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "단무지",
+    "김밥단무지",
+    "치킨무"
+   ]
+  },
+  {
+   "id": "dumpling",
+   "name": {
+    "ko": "만두",
+    "en": "Mandu (dumplings)",
+    "ja": "マンドゥ"
+   },
+   "cat": "grain",
+   "allergens": [
+    "wheat",
+    "pork",
+    "soy"
+   ],
+   "alias": [
+    "만두",
+    "냉동만두",
+    "물만두",
+    "군만두",
+    "왕만두",
+    "교자",
+    "김치만두",
+    "고기만두",
+    "비비고만두"
+   ]
+  },
+  {
+   "id": "tonkatsu",
+   "name": {
+    "ko": "돈가스",
+    "en": "Breaded pork cutlet",
+    "ja": "とんかつ"
+   },
+   "cat": "meat",
+   "allergens": [
+    "pork",
+    "wheat",
+    "egg"
+   ],
+   "alias": [
+    "돈가스",
+    "돈까스",
+    "치즈돈가스",
+    "돈카츠",
+    "냉동돈가스"
+   ]
+  },
+  {
+   "id": "nugget",
+   "name": {
+    "ko": "치킨너겟",
+    "en": "Chicken nuggets",
+    "ja": "チキンナゲット"
+   },
+   "cat": "meat",
+   "allergens": [
+    "chicken",
+    "wheat"
+   ],
+   "alias": [
+    "치킨너겟",
+    "너겟",
+    "치킨텐더",
+    "가라아게"
+   ]
+  },
+  {
+   "id": "donggeurang",
+   "name": {
+    "ko": "동그랑땡",
+    "en": "Donggeurangttaeng (meat patties)",
+    "ja": "トングランテン"
+   },
+   "cat": "meat",
+   "allergens": [
+    "pork",
+    "wheat"
+   ],
+   "alias": [
+    "동그랑땡",
+    "완자",
+    "고기완자"
+   ]
+  },
+  {
+   "id": "tteokgalbi",
+   "name": {
+    "ko": "떡갈비",
+    "en": "Tteokgalbi (beef patties)",
+    "ja": "トッカルビ"
+   },
+   "cat": "meat",
+   "allergens": [
+    "pork",
+    "beef",
+    "soy",
+    "wheat"
+   ],
+   "alias": [
+    "떡갈비"
+   ]
+  },
+  {
+   "id": "hamburg",
+   "name": {
+    "ko": "함박스테이크",
+    "en": "Hamburger steak",
+    "ja": "ハンバーグ"
+   },
+   "cat": "meat",
+   "allergens": [
+    "beef",
+    "pork",
+    "wheat"
+   ],
+   "alias": [
+    "함박스테이크",
+    "함바그",
+    "햄버그스테이크",
+    "함박"
+   ]
+  },
+  {
+   "id": "friedrice",
+   "name": {
+    "ko": "냉동볶음밥",
+    "en": "Frozen fried rice",
+    "ja": "冷凍チャーハン"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "냉동볶음밥",
+    "볶음밥"
+   ]
+  },
+  {
+   "id": "hotdog",
+   "name": {
+    "ko": "핫도그",
+    "en": "Corn dogs",
+    "ja": "アメリカンドッグ"
+   },
+   "cat": "grain",
+   "allergens": [
+    "wheat",
+    "pork"
+   ],
+   "alias": [
+    "핫도그",
+    "콘도그"
+   ]
+  },
+  {
+   "id": "shrimptempura",
+   "name": {
+    "ko": "새우튀김",
+    "en": "Shrimp tempura",
+    "ja": "えび天ぷら"
+   },
+   "cat": "seafood",
+   "allergens": [
+    "shrimp",
+    "wheat"
+   ],
+   "alias": [
+    "새우튀김",
+    "냉동새우튀김"
+   ]
+  },
+  {
+   "id": "fries",
+   "name": {
+    "ko": "감자튀김",
+    "en": "French fries",
+    "ja": "フライドポテト"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "감자튀김",
+    "냉동감자튀김",
+    "해시브라운",
+    "웨지감자"
+   ]
+  },
+  {
+   "id": "cupbap",
+   "name": {
+    "ko": "컵밥",
+    "en": "Cupbap (rice cup)",
+    "ja": "カップパプ"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "컵밥"
+   ]
+  },
+  {
+   "id": "retortcurry",
+   "name": {
+    "ko": "즉석 카레",
+    "en": "Instant curry",
+    "ja": "レトルトカレー"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "wheat",
+    "milk"
+   ],
+   "alias": [
+    "3분카레",
+    "즉석카레",
+    "레토르트카레"
+   ]
+  },
+  {
+   "id": "jjajang",
+   "name": {
+    "ko": "짜장",
+    "en": "Jjajang (black bean sauce)",
+    "ja": "チャジャン"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "wheat",
+    "soy"
+   ],
+   "alias": [
+    "짜장",
+    "3분짜장",
+    "짜장소스",
+    "춘장"
+   ]
+  },
+  {
+   "id": "instantsoup",
+   "name": {
+    "ko": "즉석국",
+    "en": "Instant soup",
+    "ja": "インスタントスープ"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "즉석국",
+    "미역국블럭",
+    "된장국블럭",
+    "동결건조국"
+   ]
+  },
+  {
+   "id": "ramen",
+   "name": {
+    "ko": "라면",
+    "en": "Instant noodles",
+    "ja": "インスタントラーメン"
+   },
+   "cat": "grain",
+   "allergens": [
+    "wheat"
+   ],
+   "alias": [
+    "라면",
+    "라면사리",
+    "컵라면",
+    "짜파게티",
+    "신라면",
+    "진라면",
+    "너구리"
+   ]
+  },
+  {
+   "id": "kalguksu",
+   "name": {
+    "ko": "칼국수면",
+    "en": "Kalguksu (knife-cut noodles)",
+    "ja": "カルグクス"
+   },
+   "cat": "grain",
+   "allergens": [
+    "wheat"
+   ],
+   "alias": [
+    "칼국수",
+    "칼국수면",
+    "생칼국수"
+   ]
+  },
+  {
+   "id": "naengmyeon",
+   "name": {
+    "ko": "냉면",
+    "en": "Naengmyeon (cold noodles)",
+    "ja": "ネンミョン"
+   },
+   "cat": "grain",
+   "allergens": [
+    "wheat",
+    "buckwheat"
+   ],
+   "alias": [
+    "냉면",
+    "냉면사리",
+    "물냉면",
+    "비빔냉면"
+   ]
+  },
+  {
+   "id": "jjolmyeon",
+   "name": {
+    "ko": "쫄면",
+    "en": "Jjolmyeon (chewy noodles)",
+    "ja": "チョルミョン"
+   },
+   "cat": "grain",
+   "allergens": [
+    "wheat"
+   ],
+   "alias": [
+    "쫄면"
+   ]
+  },
+  {
+   "id": "soba",
+   "name": {
+    "ko": "메밀면",
+    "en": "Buckwheat noodles",
+    "ja": "そば"
+   },
+   "cat": "grain",
+   "allergens": [
+    "buckwheat",
+    "wheat"
+   ],
+   "alias": [
+    "메밀면",
+    "메밀소바",
+    "소바"
+   ]
+  },
+  {
+   "id": "ricenoodle",
+   "name": {
+    "ko": "쌀국수면",
+    "en": "Rice noodles",
+    "ja": "ライスヌードル"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "쌀국수",
+    "쌀국수면",
+    "버미셀리"
+   ]
+  },
+  {
+   "id": "breadcrumbs",
+   "name": {
+    "ko": "빵가루",
+    "en": "Breadcrumbs",
+    "ja": "パン粉"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "wheat"
+   ],
+   "alias": [
+    "빵가루"
+   ]
+  },
+  {
+   "id": "flour",
+   "name": {
+    "ko": "밀가루",
+    "en": "Wheat flour",
+    "ja": "小麦粉"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "wheat"
+   ],
+   "alias": [
+    "밀가루",
+    "중력분",
+    "박력분",
+    "강력분",
+    "통밀가루"
+   ]
+  },
+  {
+   "id": "fryingmix",
+   "name": {
+    "ko": "부침·튀김가루",
+    "en": "Pancake and frying mix",
+    "ja": "チヂミ粉・天ぷら粉"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "wheat"
+   ],
+   "alias": [
+    "부침가루",
+    "튀김가루",
+    "튀김옷",
+    "핫케이크가루",
+    "팬케이크가루"
+   ]
+  },
+  {
+   "id": "starch",
+   "name": {
+    "ko": "전분",
+    "en": "Starch",
+    "ja": "でんぷん"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "전분",
+    "감자전분",
+    "옥수수전분",
+    "녹말",
+    "녹말가루"
+   ]
+  },
+  {
+   "id": "cannedpeach",
+   "name": {
+    "ko": "복숭아 통조림",
+    "en": "Canned peaches",
+    "ja": "桃缶"
+   },
+   "cat": "fruit",
+   "allergens": [
+    "peach"
+   ],
+   "alias": [
+    "복숭아통조림",
+    "황도캔",
+    "백도캔",
+    "후르츠칵테일",
+    "과일통조림"
+   ]
+  },
+  {
+   "id": "cannedtomato",
+   "name": {
+    "ko": "토마토 통조림",
+    "en": "Canned tomatoes",
+    "ja": "トマト缶"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "tomato"
+   ],
+   "alias": [
+    "토마토홀",
+    "홀토마토",
+    "토마토캔",
+    "토마토통조림",
+    "다진토마토",
+    "토마토페이스트",
+    "토마토퓨레"
+   ]
+  },
+  {
+   "id": "tomatosauce",
+   "name": {
+    "ko": "파스타 소스",
+    "en": "Pasta sauce",
+    "ja": "パスタソース"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "tomato"
+   ],
+   "alias": [
+    "토마토소스",
+    "파스타소스",
+    "스파게티소스",
+    "로제소스",
+    "크림소스",
+    "바질페스토",
+    "페스토"
+   ]
+  },
+  {
+   "id": "jangjorim",
+   "name": {
+    "ko": "장조림",
+    "en": "Jangjorim (soy-braised meat)",
+    "ja": "チャンジョリム"
+   },
+   "cat": "meat",
+   "allergens": [
+    "beef",
+    "soy",
+    "wheat"
+   ],
+   "alias": [
+    "장조림",
+    "장조림통조림",
+    "메추리알장조림"
+   ]
+  },
+  {
+   "id": "ssamjang",
+   "name": {
+    "ko": "쌈장",
+    "en": "Ssamjang (dipping paste)",
+    "ja": "サムジャン"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "soy",
+    "wheat"
+   ],
+   "alias": [
+    "쌈장"
+   ]
+  },
+  {
+   "id": "cheonggukjang",
+   "name": {
+    "ko": "청국장",
+    "en": "Cheonggukjang (fermented soybean paste)",
+    "ja": "チョングッチャン"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "soy"
+   ],
+   "alias": [
+    "청국장"
+   ]
+  },
+  {
+   "id": "syrup",
+   "name": {
+    "ko": "물엿·올리고당",
+    "en": "Cooking syrup",
+    "ja": "水あめ・オリゴ糖"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "물엿",
+    "올리고당",
+    "조청",
+    "요리당",
+    "쌀엿"
+   ]
+  },
+  {
+   "id": "honey",
+   "name": {
+    "ko": "꿀",
+    "en": "Honey",
+    "ja": "はちみつ"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "꿀",
+    "벌꿀",
+    "아카시아꿀"
+   ]
+  },
+  {
+   "id": "maesil",
+   "name": {
+    "ko": "매실청",
+    "en": "Maesil (plum syrup)",
+    "ja": "メシルチョン"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "매실청",
+    "매실액",
+    "매실원액",
+    "유자청",
+    "레몬청",
+    "과일청"
+   ]
+  },
+  {
+   "id": "mirin",
+   "name": {
+    "ko": "맛술",
+    "en": "Cooking wine",
+    "ja": "料理酒"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "맛술",
+    "미림",
+    "청주",
+    "요리술"
+   ]
+  },
+  {
+   "id": "perillaoil",
+   "name": {
+    "ko": "들기름",
+    "en": "Perilla oil",
+    "ja": "えごま油"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "들기름"
+   ]
+  },
+  {
+   "id": "perillapowder",
+   "name": {
+    "ko": "들깨가루",
+    "en": "Ground perilla seeds",
+    "ja": "えごまパウダー"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "들깨가루",
+    "들깨"
+   ]
+  },
+  {
+   "id": "mustard",
+   "name": {
+    "ko": "머스터드·겨자",
+    "en": "Mustard",
+    "ja": "マスタード・からし"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "머스타드",
+    "머스터드",
+    "허니머스타드",
+    "겨자",
+    "연겨자",
+    "와사비",
+    "고추냉이"
+   ]
+  },
+  {
+   "id": "bbqsauce",
+   "name": {
+    "ko": "돈가스·스테이크 소스",
+    "en": "Cutlet and steak sauce",
+    "ja": "とんかつ・ステーキソース"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "wheat",
+    "soy"
+   ],
+   "alias": [
+    "돈가스소스",
+    "돈까스소스",
+    "스테이크소스",
+    "바베큐소스",
+    "데리야끼소스",
+    "데리야키소스",
+    "불고기소스",
+    "갈비양념"
+   ]
+  },
+  {
+   "id": "hotsauce",
+   "name": {
+    "ko": "매운 소스",
+    "en": "Hot sauce",
+    "ja": "ホットソース"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "스리라차",
+    "칠리소스",
+    "스위트칠리소스",
+    "핫소스",
+    "타바스코",
+    "불닭소스",
+    "마라소스",
+    "고추기름",
+    "라유"
+   ]
+  },
+  {
+   "id": "balsamic",
+   "name": {
+    "ko": "발사믹 식초",
+    "en": "Balsamic vinegar",
+    "ja": "バルサミコ酢"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "sulfite"
+   ],
+   "alias": [
+    "발사믹",
+    "발사믹식초"
+   ]
+  },
+  {
+   "id": "stock",
+   "name": {
+    "ko": "조미료·육수",
+    "en": "Seasonings and stock",
+    "ja": "調味料・だし"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "beef"
+   ],
+   "alias": [
+    "다시다",
+    "소고기다시다",
+    "치킨스톡",
+    "미원",
+    "조미료",
+    "멸치육수",
+    "코인육수",
+    "치킨파우더"
+   ]
+  },
+  {
+   "id": "dressing",
+   "name": {
+    "ko": "드레싱",
+    "en": "Salad dressing",
+    "ja": "ドレッシング"
+   },
+   "cat": "sauce",
+   "allergens": [
+    "egg",
+    "soy"
+   ],
+   "alias": [
+    "드레싱",
+    "오리엔탈드레싱",
+    "참깨드레싱",
+    "랜치드레싱"
+   ]
+  },
+  {
+   "id": "kkakdugi",
+   "name": {
+    "ko": "깍두기",
+    "en": "Kkakdugi (radish kimchi)",
+    "ja": "カクテキ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "깍두기",
+    "총각김치",
+    "섞박지",
+    "알타리김치"
+   ]
+  },
+  {
+   "id": "otherkimchi",
+   "name": {
+    "ko": "다른 김치",
+    "en": "Assorted kimchi",
+    "ja": "キムチ各種"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "열무김치",
+    "파김치",
+    "갓김치",
+    "오이소박이",
+    "백김치",
+    "동치미",
+    "나박김치",
+    "물김치"
+   ]
+  },
+  {
+   "id": "pickles",
+   "name": {
+    "ko": "장아찌·피클",
+    "en": "Pickled vegetables",
+    "ja": "野菜の漬物・ピクルス"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "장아찌",
+    "깻잎장아찌",
+    "양파장아찌",
+    "마늘장아찌",
+    "오이피클",
+    "피클",
+    "할라피뇨",
+    "쌈무",
+    "무쌈",
+    "케이퍼",
+    "아티초크",
+    "올리브",
+    "블랙올리브",
+    "그린올리브"
+   ]
+  },
+  {
+   "id": "banchan",
+   "name": {
+    "ko": "밑반찬",
+    "en": "Banchan (side dishes)",
+    "ja": "パンチャン"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "멸치볶음",
+    "콩자반",
+    "무말랭이",
+    "우엉조림",
+    "연근조림",
+    "진미채볶음",
+    "어묵볶음",
+    "메추리알조림",
+    "무생채",
+    "시금치나물",
+    "콩나물무침"
+   ]
+  },
+  {
+   "id": "mungbean",
+   "name": {
+    "ko": "녹두",
+    "en": "Mung beans",
+    "ja": "緑豆"
+   },
+   "cat": "eggtofu",
+   "allergens": [],
+   "alias": [
+    "녹두",
+    "깐녹두"
+   ]
+  },
+  {
+   "id": "greenpea",
+   "name": {
+    "ko": "완두콩",
+    "en": "Green peas",
+    "ja": "グリーンピース"
+   },
+   "cat": "eggtofu",
+   "allergens": [],
+   "alias": [
+    "완두콩",
+    "완두",
+    "그린빈스",
+    "껍질콩",
+    "에다마메",
+    "풋콩"
+   ]
+  },
+  {
+   "id": "driedtofu",
+   "name": {
+    "ko": "건두부",
+    "en": "Dried tofu skin",
+    "ja": "干し豆腐"
+   },
+   "cat": "eggtofu",
+   "allergens": [
+    "soy"
+   ],
+   "alias": [
+    "건두부",
+    "푸주",
+    "두부피",
+    "포두부"
+   ]
+  },
+  {
+   "id": "kohlrabi",
+   "name": {
+    "ko": "콜라비",
+    "en": "Kohlrabi",
+    "ja": "コールラビ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "콜라비"
+   ]
+  },
+  {
+   "id": "leafygreens",
+   "name": {
+    "ko": "잎채소·나물",
+    "en": "Leafy greens",
+    "ja": "葉物野菜"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "근대",
+    "아욱",
+    "돌나물",
+    "참나물",
+    "비름",
+    "시래기",
+    "우거지",
+    "취",
+    "머위",
+    "방풍나물",
+    "세발나물"
+   ]
+  },
+  {
+   "id": "bambooshoot",
+   "name": {
+    "ko": "죽순",
+    "en": "Bamboo shoots",
+    "ja": "たけのこ"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "죽순",
+    "죽순통조림"
+   ]
+  },
+  {
+   "id": "monkfish",
+   "name": {
+    "ko": "아귀",
+    "en": "Monkfish",
+    "ja": "あんこう"
+   },
+   "cat": "seafood",
+   "allergens": [],
+   "alias": [
+    "아귀",
+    "아구"
+   ]
+  },
+  {
+   "id": "delimeat",
+   "name": {
+    "ko": "살라미·델리 햄",
+    "en": "Deli meats",
+    "ja": "サラミ・デリハム"
+   },
+   "cat": "meat",
+   "allergens": [
+    "pork"
+   ],
+   "alias": [
+    "살라미",
+    "페퍼로니",
+    "하몽",
+    "프로슈토",
+    "초리조",
+    "볼로냐"
+   ]
+  },
+  {
+   "id": "driedchili",
+   "name": {
+    "ko": "건고추",
+    "en": "Dried chili",
+    "ja": "乾燥唐辛子"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "건고추",
+    "페페론치노",
+    "베트남고추",
+    "크러쉬드레드페퍼",
+    "태양초"
+   ]
+  },
+  {
+   "id": "coconutmilk",
+   "name": {
+    "ko": "코코넛밀크",
+    "en": "Coconut milk",
+    "ja": "ココナッツミルク"
+   },
+   "cat": "sauce",
+   "allergens": [],
+   "alias": [
+    "코코넛밀크",
+    "코코넛크림"
+   ]
+  },
+  {
+   "id": "ricepaper",
+   "name": {
+    "ko": "라이스페이퍼",
+    "en": "Rice paper",
+    "ja": "ライスペーパー"
+   },
+   "cat": "grain",
+   "allergens": [],
+   "alias": [
+    "라이스페이퍼",
+    "월남쌈피"
+   ]
+  },
+  {
+   "id": "konjac",
+   "name": {
+    "ko": "곤약",
+    "en": "Konjac",
+    "ja": "こんにゃく"
+   },
+   "cat": "veg",
+   "allergens": [],
+   "alias": [
+    "곤약",
+    "실곤약",
+    "곤약면",
+    "곤약밥"
+   ]
+  }
+ ]
+}

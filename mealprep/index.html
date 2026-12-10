@@ -5,106 +5,132 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>밀프렙 플래너</title>
 <meta name="description" content="예산에 맞춰 일주일 도시락 메뉴와 장보기 목록을 짜 드려요">
-<meta name="theme-color" content="#1f7a52">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <span class="brand" data-t="title">밀프렙 플래너</span>
-  <select id="lang" aria-label="Language">
-    <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
-  </select>
-</header>
-
+<!-- 12/10 구조: 앱을 열면 이번 주가 바로(설명 첫 화면 없앰). 탭 3개(이번 주 · 장보기 · 만들기) + 조건 바꾸기. 기준: ux/contest-2026-12-09/ia/01-화면설계.md -->
 <main>
-  <div id="planBar" class="card planbar" hidden>
-    <span id="planSum"></span>
-    <button type="button" id="edit" data-t="edit"></button>
-  </div>
-
-  <section class="hero" id="hero">
-    <h1 id="hook">한 끼 4,000원으로 일주일 도시락, 될까?</h1>
-    <p data-t="hookSub"></p>
-  </section>
-
-  <form id="form" class="card">
-    <fieldset>
-      <legend><span data-t="goal"></span> <span class="hint" data-t="goalHint"></span></legend>
-      <div class="chips" id="goals"></div>
-    </fieldset>
-    <label class="budget"><span class="label"><span data-t="budget"></span> <b id="budgetOut"></b></span>
-      <input name="budget" type="range" min="2000" max="10000" step="500" value="4000">
-    </label>
-    <div class="ingr">
-      <span class="label" id="haveLabel"><span data-t="haveLabel"></span> <span class="hint" data-t="haveHint"></span></span>
+  <form id="form" class="view" hidden>
+    <header class="hd"><button type="button" class="ic" id="stepPrev"></button><b class="t" data-t="edit"></b></header>
+    <p id="stepNum" class="note"></p>
+    <h2 class="q" id="stepQ"></h2>
+    <div class="step" data-step="1">
+      <fieldset>
+        <legend><span data-t="goal"></span> · <span class="hint" data-t="goalHint"></span></legend>
+        <div class="chips" id="goals"></div>
+      </fieldset>
+      <label class="budget" for="budget"><span class="label" data-t="budget"></span></label>
+      <b class="big" id="budgetOut" aria-live="polite"></b>
+      <div class="budget">
+        <input id="budget" name="budget" type="range" min="2000" max="10000" step="500" value="6000">
+        <span class="ends note"><span id="budgetMin"></span><span id="budgetMax"></span></span>
+      </div>
+    </div>
+    <div class="step" data-step="2" hidden>
+      <span class="label" id="haveLabel"><span data-t="haveLabel"></span> · <span class="hint" data-t="haveHint"></span></span>
       <div class="addrow">
         <input id="haveInput" type="text" list="ingList" enterkeyhint="done" autocomplete="off" data-ph="inputPh" aria-labelledby="haveLabel">
         <button type="button" id="haveAdd" data-t="add"></button>
       </div>
       <p id="haveMiss" class="note" hidden></p>
-      <div class="chips" id="haveChips"></div>
+      <div class="plist" id="haveChips"></div>
     </div>
-    <details id="more">
-      <summary id="moreSum"></summary>
-      <div class="row">
-        <label><span class="label" data-t="people"></span><select name="people"></select></label>
-        <label><span class="label" data-t="days"></span><select name="days"></select></label>
-        <label><span class="label" data-t="perDay"></span><select name="perDay"></select></label>
-      </div>
+    <div class="step" data-step="3" hidden>
+      <!-- 줄 전체가 선택 상자(GPT 시안 2026-11-10: −/+ 대신 '인원 … 1명 ▾', 누르면 휴대폰 기본 선택 창) -->
+      <ul class="picks">
+        <li><label class="pick"><span class="label" data-t="people"></span><output></output><select name="people" data-n="peopleN" data-min="1" data-max="6"></select></label></li>
+        <li><label class="pick"><span class="label" data-t="days"></span><output></output><select name="days" data-n="daysN" data-min="1" data-max="7"></select></label></li>
+        <li><label class="pick"><span class="label" data-t="perDay"></span><output></output><select name="perDay" data-n="perDayN" data-min="1" data-max="3"></select></label></li>
+      </ul>
+      <p class="note" id="mealsNote"></p>
+    </div>
+    <div class="step" data-step="4" hidden>
       <span class="label" id="banLabel" data-t="banLabel"></span>
       <div class="addrow">
         <input id="banInput" type="text" list="ingList" enterkeyhint="done" autocomplete="off" data-ph="inputPh" aria-labelledby="banLabel">
         <button type="button" id="banAdd" data-t="add"></button>
       </div>
       <p id="banMiss" class="note" hidden></p>
-      <div class="chips" id="banChips"></div>
-      <span class="label" data-t="exclude"></span>
-      <div class="chips small" id="exclude"></div>
-    </details>
+      <div class="plist" id="banChips"></div>
+      <!-- 알레르기는 접힌 줄 하나(GPT 점검 2026-11-11: 칩 14개가 한 화면에 두 가지 일). 펼치면 체크 줄 -->
+      <details id="allergy">
+        <summary><span class="label" data-t="exclude"></span><span class="note" id="allergySub"></span></summary>
+        <div class="plist" id="exclude"></div>
+      </details>
+    </div>
     <datalist id="ingList"></datalist>
-    <button type="submit" class="primary" data-t="make"></button>
+    <div class="cta">
+      <button type="button" class="primary" id="stepNext" data-t="next"></button>
+      <button type="submit" class="primary" id="make" data-t="make"></button>
+      <p id="adNote" class="note" role="status" hidden data-t="adNote"></p>
+    </div>
   </form>
 
   <div id="result" hidden>
-    <section class="card summary" id="summary"></section>
-
-    <div class="tabs" role="tablist">
-      <button type="button" role="tab" data-tab="menu" id="tab-menu"></button>
-      <button type="button" role="tab" data-tab="shop" id="tab-shop"></button>
-      <button type="button" role="tab" data-tab="steps" id="tab-steps"></button>
-    </div>
-
-    <section class="card panel" id="panel-menu" role="tabpanel">
-      <ul id="menu" class="menu"></ul>
-      <button type="button" id="again" data-t="again"></button>
-    </section>
-
-    <section class="card panel" id="panel-shop" role="tabpanel">
-      <!-- 쿠팡 가이드: 대가 문구는 "제목 또는 첫 부분"에 → 장보기 탭 맨 위 -->
-      <p id="affiliate" class="note" data-t="affiliate" hidden></p>
-      <div class="progress"><span id="progressText"></span><span class="bar"><i id="progressBar"></i></span></div>
-      <p id="allDone" class="verdict" hidden data-t="allDone"></p>
-      <label class="check"><input type="checkbox" id="skipPantry" checked> <span data-t="skipPantry"></span></label>
-      <ul id="shop" class="shop"></ul>
-      <!-- 쿠팡 링크(money.js BUY_LINKS)가 하나라도 있을 때만 보인다 -->
-      <div id="gearCard" hidden>
-        <h2 data-t="gear"></h2>
-        <ul id="gear" class="shop"></ul>
+    <section class="view" id="v-menu">
+      <header class="hd"><b class="t" data-t="menu"></b><button type="button" class="link" id="edit" data-t="editShort"></button></header>
+      <section class="summary" id="summary"></section>
+      <div id="menuBody">
+        <!-- 요일마다 한 줄(A안, 12/10 주열 님 고름): 요일·날짜 | 메뉴 | › -->
+        <ul id="menu" class="list week"></ul>
+        <button type="button" class="link" id="again" data-t="again"></button>
+        <aside id="ad" class="ad" hidden data-t="ad"></aside>
+        <div class="cta"><p class="sumline" id="sumLine"></p><button type="button" class="primary" data-go="shop" data-t="toShop"></button></div>
       </div>
-      <div class="acts"><button type="button" id="copy" data-t="copy"></button><button type="button" id="share" data-t="share"></button></div>
     </section>
 
-    <section class="card panel" id="panel-steps" role="tabpanel">
-      <p class="note" data-t="stepsHint"></p>
+    <section class="view" id="v-shop" hidden>
+      <header class="hd"><b class="t" data-t="shop"></b><button type="button" class="link" id="share" data-t="share"></button></header>
+      <p class="shophead" id="progressText" aria-live="polite"></p>
+      <p id="allDone" class="verdict" hidden data-t="allDone"></p>
+      <ul id="shop" class="list shop"></ul>
+      <!-- 줄마다 '있어요'를 늘어놓지 않고(한 줄 = 체크 하나), 이 버튼으로 편집할 때만 보인다 -->
+      <button type="button" class="link" id="haveEdit" data-t="haveEdit"></button>
+      <!-- 산 재료 보관 기간(냉장·냉동·개봉 후). 빨리 상하는 것부터 -->
+      <details id="storeFold" hidden><summary id="storeSum"></summary><ul id="storeList" class="list store"></ul></details>
+      <!-- 돈 계산 풀이: 이번 주에 쓰는 몫 + 남는 재료 = 장보기(한 기준). 돈을 바꾸는 '양념·쌀 빼고 계산'도 여기 -->
+      <details id="calcFold"><summary id="calcSum"></summary><div id="calcBody"></div>
+        <label class="check switch"><span data-t="skipPantry"></span><input type="checkbox" role="switch" id="skipPantry" checked></label></details>
+      <!-- 쿠팡 링크(money.js BUY_LINKS)가 하나라도 있을 때만 보인다. 목록 맨 아래 한 줄, 링크·대가 문구는 시트 안 한 곳에 -->
+      <button type="button" class="foldrow" id="buyOpen" hidden><span><span data-t="buyRow"></span> <span class="tag" data-t="adTag"></span><span class="note" id="buySub"></span></span><span aria-hidden="true">›</span></button>
+      <p class="note" id="affShop" data-t="affiliate" hidden></p>
+      <!-- 편집 중에는 아래 채운 버튼이 '다 됐어요'(GPT 재점검: 편집 중 주 버튼이 '만드는 순서 보기'면 할 일이 둘) -->
+      <div class="cta"><button type="button" class="primary" data-go="steps" data-t="toSteps"></button><button type="button" class="primary" id="haveDone" data-t="haveEditDone" hidden></button></div>
+      <dialog id="buySheet" class="sheet" aria-labelledby="buyTitle">
+        <header class="hd"><b class="t" id="buyTitle"><span data-t="buyRow"></span> <span class="tag" data-t="adTag"></span></b><button type="button" class="ic close" data-close data-al="close">✕</button></header>
+        <!-- 쿠팡 가이드: 대가 문구는 "제목 또는 첫 부분"에 → 링크가 있는 시트 맨 위 -->
+        <p id="affiliate" class="note box" data-t="affiliate"></p>
+        <ul id="buyList" class="list shop"></ul>
+        <details id="gearCard" hidden>
+          <summary data-t="gear"></summary>
+          <ul id="gear" class="list shop"></ul>
+        </details>
+      </dialog>
+    </section>
+
+    <section class="view" id="v-steps" hidden>
+      <header class="hd"><b class="t" data-t="tabSteps"></b></header>
+      <section class="summary" id="stepsHead"></section>
       <ol id="steps" class="steps"></ol>
+      <p id="cookAll" class="verdict" hidden data-t="cookAll"></p>
+      <div class="cta"><button type="button" class="primary" id="cookNext"></button></div>
     </section>
 
-    <aside id="ad" class="ad" hidden data-t="ad"></aside>
+    <dialog id="menuSheet" class="sheet" aria-labelledby="sheetName"></dialog>
+    <dialog id="recipePage" class="page" aria-labelledby="recipeName"></dialog>
+    <nav class="tabs" id="tabs" aria-label="tabs">
+      <button type="button" data-tab="menu" data-t="tabWeek"></button><button type="button" data-tab="shop" data-t="tabBuy"></button><button type="button" data-tab="steps" data-t="tabMake"></button>
+    </nav>
   </div>
 
   <footer>
+    <!-- 언어는 첫 화면 머리글에서 여기(안내 맨 아래)로 옮김(12/10 첫 화면 없앰) -->
+    <select id="lang" aria-label="Language">
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+    </select>
     <details>
       <summary class="note" id="notesShort"></summary>
       <p class="note" id="priceNote"></p>
@@ -114,6 +140,7 @@
     </details>
   </footer>
 </main>
+<div id="toast" class="toast" role="status" hidden><span></span><button type="button"></button></div>
 <script src="money.js"></script>
 <script src="logic.js"></script>
 <script src="app.js"></script>

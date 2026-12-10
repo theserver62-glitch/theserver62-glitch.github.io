@@ -3,8 +3,8 @@
   "short_name": "밀프렙",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f4f7f5",
-  "theme_color": "#2f9e6e",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
