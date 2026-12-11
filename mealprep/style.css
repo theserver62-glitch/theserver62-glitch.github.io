@@ -442,3 +442,10 @@ button.read[aria-pressed="true"] { border-color: var(--text); background: var(--
 .card.hero .dc { color: var(--bg); opacity: .85; }
 .cards .off { justify-content: flex-start; align-items: center; }
 .cards .off.draft { flex-direction: row; align-items: center; gap: 12px; }
+/* 12/11 23:33 주열 님 "내용이 위에 몰려 여백이 많아": 식단 줄은 두 줄(메뉴 이름 + 조리 시간, 1끼 재료비)로 높게, 장보기 카드는 번호(1 조건 → 2 구매)와 두 줄 */
+.cards .card.day { min-height: 80px; padding: 16px 4px; }
+.cards .card.day.hero { padding: 16px 20px; }
+.card .no { flex: 0 0 auto; display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); font-size: var(--fs-body); font-weight: var(--fw-bold); }
+.card.hero .no { border-color: var(--bg); color: var(--bg); }
+#v-shop .cards .card { min-height: 96px; }
+#v-shop .cards .card:not(.hero) { padding: 16px 4px; margin-bottom: 16px; }

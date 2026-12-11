@@ -294,7 +294,7 @@
  "noLunchToday": "No lunch box today",
  "upcoming": "Coming up",
  "planDraft": "Suggested",
- "condSub": "{budget} a meal, {people} people, {days}",
+ "condSub": "{budget} a meal, {people} people",
  "buyList": "Shopping list",
  "listSub": "{n} items ({total})",
  "batchTitle": "Cook it all on Sunday",
@@ -309,5 +309,6 @@
  "lunchN": "{n} meals",
  "lunchMenu": "Lunch menu",
  "recipeTitle": "Recipes",
- "kindsMin": "{n} dishes ({min} min)"
+ "kindsMin": "{n} dishes ({min} min)",
+ "condSub2": "{days} lunches, {n} a day"
 }

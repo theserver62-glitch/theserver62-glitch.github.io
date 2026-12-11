@@ -294,7 +294,7 @@
  "noLunchToday": "오늘은 도시락 없는 날",
  "upcoming": "다가오는 일정",
  "planDraft": "추천안",
- "condSub": "한 끼 {budget}, {people}명, {days}",
+ "condSub": "한 끼 {budget}, {people}명",
  "buyList": "구매 목록",
  "listSub": "재료 {n}가지({total})",
  "batchTitle": "일요일 한 번에 만들기",
@@ -309,5 +309,6 @@
  "lunchN": "{n}끼",
  "lunchMenu": "도시락 메뉴",
  "recipeTitle": "조리법",
- "kindsMin": "{n}종류({min}분 소요)"
+ "kindsMin": "{n}종류({min}분 소요)",
+ "condSub2": "{days} 도시락, 하루 {n}개"
 }

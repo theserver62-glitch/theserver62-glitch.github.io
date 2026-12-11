@@ -228,7 +228,8 @@ function updateProgress() {
   // 양념·쌀 안내는 목록 바로 아래 접힌 줄 제목 한 곳에만(머리에 같은 말을 또 쓰지 않음, 기준서 R7)
   $("#progressText").textContent = tr("boughtOf", { done, total: rows.length });
   $("#allDone").hidden = !rows.length || done < rows.length;
-  $("#listSub").textContent = tr("listSub", { n: rows.length, total: $("#shopTotal").textContent }) + (done ? ", " + tr("boughtOf", { done, total: rows.length }) : "");
+  $("#listSub").textContent = tr("listSub", { n: rows.length, total: $("#shopTotal").textContent });
+  $("#listSub2").textContent = tr("boughtOf", { done, total: rows.length }) + ", " + tr("shopBy", { day: new Intl.DateTimeFormat(lang, { weekday: "long" }).format(addDays(weekStart(), -2)) });
 }
 
 // 메뉴 한 장(시트) 안의 재료·만드는 법: 펼친 채로(이 시트가 레시피 화면, 접지 않음). frozen = 얼려 둘 요일
@@ -307,7 +308,8 @@ function render() {
   $("#summary").innerHTML = (p.overBudget ? `<button type="button" class="overline" id="overEdit"><span>${tr("overShort", { limit: won(t.limit), won: won(p.overBy) })}</span> ${tr("settings")} ›</button>` : "")
     + (p.goalMixed ? `<p class="k">${tr("goalMixed", { goal: opt.goals.map(g => tr("goals." + g)).join(", ") })}</p>` : "");
   if (p.overBudget) $("#overEdit").onclick = () => go("cond");
-  $("#condSub").textContent = tr("condSub", { budget: won(opt.budget), people: opt.people, days: daysLabel(opt.days) });
+  $("#condSub").textContent = tr("condSub", { budget: won(opt.budget), people: opt.people });
+  $("#condSub2").textContent = tr("condSub2", { days: daysLabel(opt.days), n: opt.perDay });
   $("#shopTotal").textContent = won(t.buy);
   $("#calcSum").textContent = tr("calcSum", { total: won(t.buy) });
   $("#calcBody").innerHTML = `<p>${tr("calcLine", { used: won(t.buy - leftover), left: won(leftover), total: won(t.buy) })}</p>
@@ -327,7 +329,7 @@ const go_ = `<span class="go" aria-hidden="true">›</span>`;
 function lunchRows(p, w, date, hero) {
   const sd = (adj.sides?.[w.day] || []).filter(id => Mealprep.SIDES[id]);
   return w.meals.map((x, k) => `<li><button type="button" class="card day${hero && !k ? " hero" : date < today0() ? " past" : ""}" data-d="${w.day}" data-k="${k}">
-    ${dateCol(date)}<span class="m"><b class="mname">${esc(L(p.menu[x.m].r.name))}</b>${w.meals.length > 1 ? `<span class="d">${tr("mealK", { k: k + 1 })}</span>` : ""}${sd.length ? `<span class="d">+ ${sd.map(id => esc(tr("sides." + id))).join(", ")}</span>` : ""}</span>
+    ${dateCol(date)}<span class="m"><b class="mname">${esc(L(p.menu[x.m].r.name))}</b><span class="d">${tr("minutes", { n: p.menu[x.m].r.minutes })}, ${tr("perMealOf", { won: won(Mealprep.recipeCost(p.menu[x.m].r, pmap)) })}</span>${w.meals.length > 1 ? `<span class="d">${tr("mealK", { k: k + 1 })}</span>` : ""}${sd.length ? `<span class="d">+ ${sd.map(id => esc(tr("sides." + id))).join(", ")}</span>` : ""}</span>
     ${hero && !k ? `<span class="tag now">${tr(+date === +today0() ? "today" : "next")}</span>` : ""}${go_}</button></li>`).join("");
 }
 function renderMenu(p) {
