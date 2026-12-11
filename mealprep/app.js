@@ -228,7 +228,8 @@ function updateProgress() {
   // 양념·쌀 안내는 목록 바로 아래 접힌 줄 제목 한 곳에만(머리에 같은 말을 또 쓰지 않음, 기준서 R7)
   $("#progressText").textContent = tr("boughtOf", { done, total: rows.length });
   $("#allDone").hidden = !rows.length || done < rows.length;
-  $("#listSub").textContent = tr("listSub", { n: rows.length, total: $("#shopTotal").textContent }) + (done ? ", " + tr("boughtOf", { done, total: rows.length }) : "");
+  $("#listTotal").textContent = $("#shopTotal").textContent;
+  $("#listSub").textContent = tr("listSub", { n: rows.length }) + (done ? ", " + tr("boughtOf", { done, total: rows.length }) : "");
 }
 
 // 메뉴 한 장(시트) 안의 재료·만드는 법: 펼친 채로(이 시트가 레시피 화면, 접지 않음). frozen = 얼려 둘 요일
@@ -323,21 +324,24 @@ function render() {
 
 // 식단: 날짜를 풀어 쓴 카드. 이번 주 = 일요일(조리하는 날) → 월~토, 오늘 = 오늘 도시락(없으면 다가오는 일정), 이번 달 = 이번 주 + 다음 주들 추천안
 const fmtDay = d => new Intl.DateTimeFormat(lang, { month: "long", day: "numeric", weekday: "long" }).format(d);
+let focusAt = 0; // 이 화면에서 '지금 할 일'로 크게 보일 날(오늘이거나 그 뒤 첫 일정)
+const cls = date => (+date === focusAt ? " hero" : date < today0() ? " past" : "");
+const flag = date => (+date === focusAt ? `<span class="tag now">${tr(+date === +today0() ? "today" : "next")}</span>` : "");
 function lunchCards(p, w, date) {
-  const sd = (adj.sides?.[w.day] || []).filter(id => Mealprep.SIDES[id]), now = +date === +today0();
-  return w.meals.map((x, k) => `<li><button type="button" class="card day${now ? " now" : ""}" data-d="${w.day}" data-k="${k}">
+  const sd = (adj.sides?.[w.day] || []).filter(id => Mealprep.SIDES[id]);
+  return w.meals.map((x, k) => `<li><button type="button" class="card day${k ? "" : cls(date)}" data-d="${w.day}" data-k="${k}">
     <span class="m"><span class="k">${fmtDay(date)}${w.meals.length > 1 ? " " + tr("mealK", { k: k + 1 }) : ""}</span><b class="mname">${esc(L(p.menu[x.m].r.name))}</b>${sd.length ? `<span class="d">+ ${sd.map(id => esc(tr("sides." + id))).join(", ")}</span>` : ""}</span>
-    ${now ? `<span class="tag now">${tr("today")}</span>` : ""}<span class="go" aria-hidden="true">›</span></button></li>`).join("");
+    ${k ? "" : flag(date)}<span class="go" aria-hidden="true">›</span></button></li>`).join("");
 }
 function cookCard(p, date) {
-  const now = +date === +today0();
-  return `<li><button type="button" class="card cookday${now ? " now" : ""}" data-cook="1"><span class="m"><span class="k">${fmtDay(date)}</span><b>${tr("cookDay")}</b>
-    <span class="d">${tr("cookDaySub", { n: p.menu.length, min: Mealprep.cookMinutes(p.menu) })}</span></span>${now ? `<span class="tag now">${tr("today")}</span>` : ""}<span class="go" aria-hidden="true">›</span></button></li>`;
+  return `<li><button type="button" class="card cookday${cls(date)}" data-cook="1"><span class="m"><span class="k">${fmtDay(date)}</span><b>${tr("cookDay")}</b>
+    <span class="d">${tr("cookDaySub", { n: p.menu.length, min: Mealprep.cookMinutes(p.menu) })}</span></span>${flag(date)}<span class="go" aria-hidden="true">›</span></button></li>`;
 }
 function renderMenu(p) {
   const d0 = weekStart(), t = today0(), range = $("#range").value || "week";
   const byDay = new Map(p.week.map(w => [w.day, w]));
   const lastDay = Math.max(5, ...p.week.map(w => w.day));
+  focusAt = +[addDays(d0, -1), ...p.week.map(w => addDays(d0, w.day))].find(d => d >= t) || 0;
   let html = "";
   if (range === "today") {
     const w = p.week.find(o => +addDays(d0, o.day) === +t);
@@ -377,7 +381,7 @@ function renderMenu(p) {
 let clips = new Set(), player = null, audio = null, reading = false;
 function renderCookList() {
   const p = last;
-  $("#cookList").innerHTML = `<li><button type="button" class="card" data-play="batch"><span class="m"><b>${tr("batchTitle")}</b>
+  $("#cookList").innerHTML = `<li><button type="button" class="card hero" data-play="batch"><span class="m"><b>${tr("batchTitle")}</b>
       <span class="d">${tr("cookDaySub", { n: p.menu.length, min: Mealprep.cookMinutes(p.menu) })}</span></span><span class="go" aria-hidden="true">›</span></button></li>
     <li class="secl"><span>${tr("byMenu")}</span></li>`
     + p.menu.map(m => `<li><button type="button" class="card" data-play="${m.r.id}"><span class="m"><b>${esc(L(m.r.name))}</b>

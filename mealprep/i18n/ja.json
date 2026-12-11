@@ -94,7 +94,7 @@
  "hookSub": "下の条件でメニュー・買い物・費用をまとめて作ります。",
  "adNote": "保存後に広告1件",
  "prev": "前へ",
- "next": "次へ",
+ "next": "次",
  "stepNum": "{n}/{total}",
  "stepNames": {
   "1": "目標・予算",
@@ -296,7 +296,7 @@
  "planDraft": "おすすめ案",
  "condSub": "1食{budget}、{people}人、{days}",
  "buyList": "購入リスト",
- "listSub": "{n}品、合計{total}",
+ "listSub": "買う材料{n}品",
  "batchTitle": "日曜にまとめて作る",
  "byMenu": "メニュー別",
  "nextStep": "次へ",

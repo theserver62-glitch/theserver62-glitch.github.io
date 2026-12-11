@@ -296,7 +296,7 @@
  "planDraft": "추천안",
  "condSub": "한 끼 {budget}, {people}명, {days}",
  "buyList": "구매 목록",
- "listSub": "{n}가지, 합계 {total}",
+ "listSub": "살 재료 {n}가지",
  "batchTitle": "일요일 한 번에 만들기",
  "byMenu": "메뉴별 조리",
  "nextStep": "다음",

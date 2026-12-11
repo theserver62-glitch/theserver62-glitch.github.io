@@ -296,7 +296,7 @@
  "planDraft": "Suggested",
  "condSub": "{budget} a meal, {people} people, {days}",
  "buyList": "Shopping list",
- "listSub": "{n} items, {total} total",
+ "listSub": "{n} items to buy",
  "batchTitle": "Cook it all on Sunday",
  "byMenu": "By dish",
  "nextStep": "Next",
