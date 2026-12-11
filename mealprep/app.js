@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s);
 const KEY = "mealprep-v1";
 // pick: 고른 재료(가진 재료·뺄 재료), adj: 메뉴 바꾸기·빼기 상태
 // tab: 마지막으로 본 결과 화면(menu·shop·steps), cook: 만드는 순서 진행(at=지금 단계, done=체크한 할 일)
-let T, prices, recipes, foods, match, lang, seed = 0, checks = {}, last = null, tab = "menu", history = [], cook = { at: 0, done: {} };
+let T, prices, recipes, foods, match, lang, seed = 0, checks = {}, last = null, tab = "menu", history = [], cook = { pos: {} };
 let pick = { have: [], ban: [] }, adj = { pin: [], skip: [], count: 0 }, more = { have: false, ban: false }, pmap = {};
 // condSnap: 식단 설정을 열 때의 값(저장 없이 ‹ 로 나가면 되돌림), dayAlt: 열린 요일 화면 상태
 let condSnap = null, dayAlt = null;
@@ -16,7 +16,7 @@ const SUGGEST = {
 };
 
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ lang, seed, checks, cook, tab, pick, adj, history, opt: readForm(), shown: !!last })); } catch {} };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ lang, seed, checks, cook, tab, pick, adj, history, start: planStart, opt: readForm(), shown: !!last })); } catch {} };
 const getJSON = p => window.INLINE?.[p] ? Promise.resolve(window.INLINE[p]) : fetch(p).then(r => { if (!r.ok) throw new Error(p); return r.json(); });
 const tr = (key, vars = {}) => key.split(".").reduce((o, k) => o?.[k], T)?.replace(/\{(\w+)\}/g, (_, v) => vars[v]) ?? key;
 const L = o => o?.[lang] || o?.ko || "";
@@ -31,9 +31,19 @@ function won(n) {
 // 오늘에서 n일 뒤 요일 이름('월요일에 만들면 목요일까지')
 const dayName = n => tr("days7").split(",")[(new Date().getDay() + n) % 7];
 // 먹는 주: 다음 월요일부터 days일(일요일에 한 번 만들어 월요일부터 먹는다). 오늘이 월요일이면 다음 주 월요일
-function weekStart() { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + ((8 - d.getDay()) % 7 || 7)); return d; }
-function weekRange(days) {
-  const a = weekStart(), b = new Date(a); b.setDate(a.getDate() + days - 1);
+// 식단의 월요일: 처음 짤 때 다음 월요일로 정하고 그 주 토요일까지 그대로(12/11 밤: 오늘 식단을 보려면 날짜가 밀리면 안 됨). 일요일이 되면 다음 주로
+let planStart = null;
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(d.getDate() + n); return x; };
+function weekStart() {
+  if (planStart) { const s = new Date(planStart + "T00:00:00"); if (addDays(s, 5) >= today0()) return s; }
+  const t = today0(), d = addDays(t, (8 - t.getDay()) % 7 || 7);
+  planStart = ymd(d);
+  return d;
+}
+function weekRange(days, from) {
+  const a = from || weekStart(), b = new Date(a); b.setDate(a.getDate() + days - 1);
   const f = new Intl.DateTimeFormat(lang, { month: "long", day: "numeric" });
   return f.formatRange ? f.formatRange(a, b) : f.format(a) + " – " + f.format(b);
 }
@@ -218,6 +228,7 @@ function updateProgress() {
   // 양념·쌀 안내는 목록 바로 아래 접힌 줄 제목 한 곳에만(머리에 같은 말을 또 쓰지 않음, 기준서 R7)
   $("#progressText").textContent = tr("boughtOf", { done, total: rows.length });
   $("#allDone").hidden = !rows.length || done < rows.length;
+  $("#listSub").textContent = tr("listSub", { n: rows.length, total: $("#shopTotal").textContent }) + (done ? ", " + tr("boughtOf", { done, total: rows.length }) : "");
 }
 
 // 메뉴 한 장(시트) 안의 재료·만드는 법: 펼친 채로(이 시트가 레시피 화면, 접지 않음). frozen = 얼려 둘 요일
@@ -251,19 +262,7 @@ function render() {
     return;
   }
 
-  // 이번 주: 요일마다 한 줄(요일·날짜 한 줄 | 메뉴 이름 | ›). 줄을 누르면 그 요일 화면에서 메인 메뉴·곁들임을 직접 고른다(12/11 "선택지를 좁혀서 강요")
-  const dn = tr("days7").split(","), d0 = weekStart();
-  $("#menu").innerHTML = p.week.map(w => {
-    const date = new Date(d0); date.setDate(d0.getDate() + w.day);
-    const sd = (adj.sides?.[w.day] || []).filter(id => Mealprep.SIDES[id]);
-    return w.meals.map((x, k) => {
-      const m = p.menu[x.m];
-      return `<li data-id="${m.r.id}"><button type="button" class="row day" data-d="${w.day}" data-k="${k}">
-        <span class="dd">${k ? "" : `<b>${dn[date.getDay()]}</b><i>${date.getDate()}</i>`}</span>
-        <span class="m"><b class="mname">${esc(L(m.r.name))}</b>${sd.length ? `<span class="d">+ ${sd.map(id => esc(tr("sides." + id))).join(", ")}</span>` : ""}</span>
-        <span class="go" aria-hidden="true">›</span></button></li>`;
-    }).join("");
-  }).join("");
+  renderMenu(p);
 
   // 장보기: 줄은 체크 하나만. 쿠팡 링크는 '쿠팡에서 찾기' 시트 한 곳에
   const buy = (key, name) => {
@@ -310,7 +309,7 @@ function render() {
   $("#summary").innerHTML = (p.overBudget ? `<button type="button" class="overline" id="overEdit"><span>${tr("overShort", { limit: won(t.limit), won: won(p.overBy) })}</span> ${tr("settings")} ›</button>` : "")
     + (p.goalMixed ? `<p class="k">${tr("goalMixed", { goal: opt.goals.map(g => tr("goals." + g)).join(", ") })}</p>` : "");
   if (p.overBudget) $("#overEdit").onclick = () => go("cond");
-  $("#sumLine").innerHTML = `<span>${tr("sumBuy")}</span><b>${won(t.buy)}</b>`;
+  $("#condSub").textContent = tr("condSub", { budget: won(opt.budget), people: opt.people, days: daysLabel(opt.days) });
   $("#shopTotal").textContent = won(t.buy);
   $("#calcSum").textContent = tr("calcSum", { total: won(t.buy) });
   $("#calcBody").innerHTML = `<p>${tr("calcLine", { used: won(t.buy - leftover), left: won(leftover), total: won(t.buy) })}</p>
@@ -318,32 +317,119 @@ function render() {
     ${p.haveUsed ? `<p class="note">${tr("haveSummary", { n: p.haveUsed })}</p>` : ""}
     ${opt.skipPantry ? `<p class="note">${tr("pantryOut")}</p>` : ""}`;
   updateProgress();
-  renderSteps();
+  renderCookList();
   save();
 }
 
-// 만드는 순서: 지금 단계만 펼치고, 할 일마다 체크. 아래 버튼으로 다음 단계
-// 조리 순서: 지금 단계 할 일만, 설명은 펼친 채(겹쳐 접기 없앰, 12/11). 위 막대로 몇 단계 중 어디인지, 막대를 누르면 그 단계로
-function renderSteps() {
-  const s = last.steps;
-  cook.at = Math.min(cook.at, s.length);
-  const end = cook.at >= s.length;
-  $("#stepsHead").innerHTML = `<p class="k">${tr("cookWhen")}</p><b class="big">${tr("cookMin", { min: Mealprep.cookMinutes(last.menu) })}</b>
-    <div class="bar">${s.map((st, i) => `<button type="button" class="seg${i < cook.at ? " past" : ""}${i === cook.at ? " on" : ""}" data-at="${i}" aria-label="${esc(tr("stageN", { n: i + 1 }) + " " + tr("stages." + st.stage))}"></button>`).join("")}</div>`;
-  const sv = new Map(last.menu.map(m => [m.r.id, m.servings]));
-  $("#steps").innerHTML = end ? "" : `<li class="stage"><b>${tr("stageN", { n: cook.at + 1 })} ${tr("stages." + s[cook.at].stage)}</b><span id="cookSub">${cookSub(cook.at)}</span></li>`
-    + s[cook.at].items.map((it, j) => {
-      const who = esc(L(it.r.name)) + ((sv.get(it.r.id) || 1) > 1 ? ` (${tr("mealsN", { n: sv.get(it.r.id) })})` : "");
-      return `<li><label class="task hit"><input type="checkbox" data-k="${cook.at}-${j}" ${cook.done[cook.at + "-" + j] ? "checked" : ""}>
-        <span class="m"><span class="who">${who}</span><span class="how">${esc(L(it.text))}</span></span></label></li>`;
-    }).join("");
-  $("#cookAll").hidden = !end;
-  $("#cookNext").textContent = end ? tr("cookAgain") : cook.at === s.length - 1 ? tr("cookFinish") : tr("cookNext");
+// 식단: 날짜를 풀어 쓴 카드. 이번 주 = 일요일(조리하는 날) → 월~토, 오늘 = 오늘 도시락(없으면 다가오는 일정), 이번 달 = 이번 주 + 다음 주들 추천안
+const fmtDay = d => new Intl.DateTimeFormat(lang, { month: "long", day: "numeric", weekday: "long" }).format(d);
+function lunchCards(p, w, date) {
+  const sd = (adj.sides?.[w.day] || []).filter(id => Mealprep.SIDES[id]), now = +date === +today0();
+  return w.meals.map((x, k) => `<li><button type="button" class="card day${now ? " now" : ""}" data-d="${w.day}" data-k="${k}">
+    <span class="m"><span class="k">${fmtDay(date)}${w.meals.length > 1 ? " " + tr("mealK", { k: k + 1 }) : ""}</span><b class="mname">${esc(L(p.menu[x.m].r.name))}</b>${sd.length ? `<span class="d">+ ${sd.map(id => esc(tr("sides." + id))).join(", ")}</span>` : ""}</span>
+    ${now ? `<span class="tag now">${tr("today")}</span>` : ""}<span class="go" aria-hidden="true">›</span></button></li>`).join("");
 }
-function cookSub(i) {
-  const items = last.steps[i].items;
-  return tr("doneOf", { done: items.filter((_, j) => cook.done[i + "-" + j]).length, total: items.length });
+function cookCard(p, date) {
+  const now = +date === +today0();
+  return `<li><button type="button" class="card cookday${now ? " now" : ""}" data-cook="1"><span class="m"><span class="k">${fmtDay(date)}</span><b>${tr("cookDay")}</b>
+    <span class="d">${tr("cookDaySub", { n: p.menu.length, min: Mealprep.cookMinutes(p.menu) })}</span></span>${now ? `<span class="tag now">${tr("today")}</span>` : ""}<span class="go" aria-hidden="true">›</span></button></li>`;
 }
+function renderMenu(p) {
+  const d0 = weekStart(), t = today0(), range = $("#range").value || "week";
+  const byDay = new Map(p.week.map(w => [w.day, w]));
+  const lastDay = Math.max(5, ...p.week.map(w => w.day));
+  let html = "";
+  if (range === "today") {
+    const w = p.week.find(o => +addDays(d0, o.day) === +t);
+    if (w) html = lunchCards(p, w, t);
+    else if (+addDays(d0, -1) === +t) html = cookCard(p, t);
+    else {
+      html = `<li class="off lead"><span>${tr("noLunchToday")}</span></li><li class="secl"><span>${tr("upcoming")}</span></li>`
+        + (addDays(d0, -1) > t ? cookCard(p, addDays(d0, -1)) : "");
+      const nx = p.week.find(o => addDays(d0, o.day) > t);
+      if (nx) html += lunchCards(p, nx, addDays(d0, nx.day));
+    }
+  } else {
+    html = cookCard(p, addDays(d0, -1));
+    for (let i = 0; i <= lastDay; i++) {
+      const date = addDays(d0, i), w = byDay.get(i);
+      html += w ? lunchCards(p, w, date) : `<li class="off"><span class="k">${fmtDay(date)}</span><span>${tr("noLunch")}</span></li>`;
+    }
+    if (range === "month") {
+      // 같은 달 안의 다음 주들: 지금 조건으로 미리 짠 추천안(누를 수 없음, 그 주가 되면 새로 짬)
+      const opt = readForm();
+      let recent = [...history.flat(), ...p.menu.map(m => m.r.id)];
+      for (let n = 1; n <= 4; n++) {
+        const s = addDays(d0, 7 * n);
+        if (s.getMonth() !== t.getMonth() && s.getMonth() !== d0.getMonth()) break;
+        const q = Mealprep.plan({ ...opt, pin: [], skip: [], count: 0, recent }, recipes, prices, seed + n);
+        if (q.empty) break;
+        recent = [...recent, ...q.menu.map(m => m.r.id)];
+        html += `<li class="secl"><span>${weekRange(opt.days, s)}</span><span class="tag draft">${tr("planDraft")}</span></li>`
+          + q.week.map(w => `<li class="off draft"><span class="k">${fmtDay(addDays(s, w.day))}</span><b>${w.meals.map(x => esc(L(q.menu[x.m].r.name))).join(", ")}</b></li>`).join("");
+      }
+    }
+  }
+  $("#menu").innerHTML = html;
+}
+
+// 조리: 카드(일요일 한 번에 만들기 + 메뉴별) → 한 화면에 한 단계(이전·다음), 체크 없음. 읽어 주기는 일레븐랩스 녹음이 있는 단계만
+let clips = new Set(), player = null, audio = null, reading = false;
+function renderCookList() {
+  const p = last;
+  $("#cookList").innerHTML = `<li><button type="button" class="card" data-play="batch"><span class="m"><b>${tr("batchTitle")}</b>
+      <span class="d">${tr("cookDaySub", { n: p.menu.length, min: Mealprep.cookMinutes(p.menu) })}</span></span><span class="go" aria-hidden="true">›</span></button></li>
+    <li class="secl"><span>${tr("byMenu")}</span></li>`
+    + p.menu.map(m => `<li><button type="button" class="card" data-play="${m.r.id}"><span class="m"><b>${esc(L(m.r.name))}</b>
+      <span class="d">${tr("minutes", { n: m.r.minutes })}, ${tr("mealsN", { n: m.servings })}</span></span><span class="go" aria-hidden="true">›</span></button></li>`).join("");
+}
+function cookSeq(id) {
+  const ok = r => lang === "ko" && clips.has(r.id);
+  if (id !== "batch") {
+    const r = last.menu.find(m => m.r.id === id).r;
+    return { title: L(r.name), seq: r.steps.map((st, i) => ({ label: tr("stages." + st.stage), text: L(st.text), clips: ok(r) ? [`${r.id}-${i}`] : [] })) };
+  }
+  const seq = [];
+  last.steps.forEach((st, si) => st.items.forEach(it => {
+    const is = it.r.steps ? it.r.steps.map((x, i) => (x.stage === st.stage && it.text.ko.includes(x.text.ko) ? i : -1)).filter(i => i >= 0) : [];
+    seq.push({ label: tr("stageN", { n: si + 1 }) + " " + tr("stages." + st.stage), who: L(it.r.name), text: L(it.text), clips: it.r.steps && ok(it.r) ? is.map(i => `${it.r.id}-${i}`) : [] });
+  }));
+  return { title: tr("batchTitle"), seq };
+}
+function stopAudio() { if (audio) { audio.onended = null; audio.pause(); audio = null; } }
+function playClips(list) {
+  stopAudio();
+  if (!list.length) return;
+  audio = new Audio(`audio/${list[0]}.mp3`);
+  audio.onended = () => { list.length > 1 ? playClips(list.slice(1)) : (audio = null, renderCook()); };
+  audio.play().catch(() => { audio = null; reading = false; renderCook(); });
+}
+function openCook(id) {
+  const { title, seq } = cookSeq(id);
+  player = { id, title, seq, at: Math.min(cook.pos?.[id] || 0, seq.length - 1) };
+  renderCook();
+  openSheet($("#cookPage"));
+  if (reading) playClips(seq[player.at].clips);
+}
+function renderCook() {
+  if (!player) return;
+  const { seq, at } = player, st = seq[at], end = at === seq.length - 1;
+  $("#cookPage").innerHTML = `<header class="hd"><button type="button" class="ic back" data-close aria-label="${esc(tr("back"))}">‹</button><b class="t" id="cookT">${esc(player.title)}</b></header>
+    <div class="pbar" role="progressbar" aria-valuemin="1" aria-valuemax="${seq.length}" aria-valuenow="${at + 1}"><span style="width:${((at + 1) / seq.length) * 100}%"></span></div>
+    <div class="say" id="say"><p class="secl"><span>${esc(st.label)}</span><span>${tr("ofN", { done: at + 1, total: seq.length })}</span></p>
+      ${st.who ? `<b class="who">${esc(st.who)}</b>` : ""}<p class="big-text">${esc(st.text)}</p></div>
+    ${st.clips.length ? `<button type="button" class="read" id="readBtn" aria-pressed="${reading}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg><span>${tr(reading ? "readStop" : "readAloud")}</span></button>` : ""}
+    <div class="cta two"><button type="button" class="ghost" id="cookPrev" ${at ? "" : "disabled"}>${tr("prev")}</button><button type="button" class="primary" id="cookGo">${tr(end ? "cookFinish" : "nextStep")}</button></div>`;
+}
+function moveCook(n) {
+  player.at += n;
+  cook.pos = { ...(cook.pos || {}), [player.id]: player.at };
+  save();
+  renderCook();
+  $("#cookPage").scrollTop = 0;
+  reading ? playClips(player.seq[player.at].clips) : stopAudio();
+}
+
 // 메뉴 시트: 이름·분량·알레르기 → 레시피(접힘) → 바꾸기·빼기
 // 요일 화면: 메인 메뉴(지금 메뉴 + 후보 3개, 하나 고르기) → 레시피 줄 → 곁들임(여러 개) → 저장. 후보가 마음에 안 들면 '다른 후보'
 function openDay(d, k, fresh = true) {
@@ -381,7 +467,7 @@ function saveDay() {
   if (!changed && sides.join() === (adj.sides?.[dayAlt.d] || []).join()) return closeSheet();
   const undo = { adj, cook };
   adj = dayAdj(sel, sides);
-  if (changed) cook = { at: 0, done: {} };
+  if (changed) cook = { pos: {} };
   closeSheet();
   render();
   toast(tr("saved"), tr("undo"), () => { ({ adj, cook } = undo); render(); });
@@ -446,12 +532,15 @@ async function start() {
   lang = st.lang || (["en", "ja"].includes(navigator.language.slice(0, 2)) ? navigator.language.slice(0, 2) : "ko");
   seed = st.seed || 0;
   checks = st.checks || {};
-  cook = { at: st.cook?.at || 0, done: st.cook?.done || {} };
+  cook = { pos: st.cook?.pos || {} };
+  planStart = st.start || null;
+  const stale = st.shown && planStart && addDays(new Date(planStart + "T00:00:00"), 5) < today0();
   tab = ["menu", "shop", "steps"].includes(st.tab) ? st.tab : "menu";
   history = Array.isArray(st.history) ? st.history.slice(-3) : [];
   pick = { have: st.pick?.have || [], ban: st.pick?.ban || [] };
   adj = { pin: [], skip: [], count: 0, ...st.adj };
   [prices, recipes, foods, T] = await Promise.all([getJSON("data/prices.json"), getJSON("data/recipes.json"), getJSON("data/foods.json"), getJSON(`i18n/${lang}.json`)]);
+  clips = new Set(await getJSON("audio/index.json").catch(() => []));
   match = Mealprep.matcher(prices, foods);
   pmap = Mealprep.byId(prices);
   const known = new Set([...prices.items, ...foods.foods].map(p => p.id));
@@ -463,6 +552,11 @@ async function start() {
   // 처음 열면 설명·조건 화면 없이 기본 조건으로 짠 이번 주가 바로(12/9 설계: 계획까지 6번 누름 → 0번)
   if (!st.shown) adj = { pin: FIRST_WEEK, skip: [], count: FIRST_WEEK.length };
   render();
+  if (stale) { // 지난 주 식단(토요일이 지남): 그 메뉴는 기억해 두고 새 주는 다른 메뉴로(곁들임은 요일마다 그대로, 체크·고른 메뉴는 지난 주 것이라 지움)
+    if (!last.empty) history = [...history, last.menu.map(m => m.r.id)].slice(-3);
+    planStart = null; seed++; checks = {}; cook = { pos: {} }; adj = { pin: [], skip: [], count: 0, sides: adj.sides || {} };
+    render();
+  }
   go(st.shown ? tab : "menu", true);
 
   window.addEventListener("popstate", e => {
@@ -491,7 +585,7 @@ async function start() {
     condSnap = null;
     // 요일 화면에서 직접 고른 메뉴는 그 요일에 남기고(새 조건에 안 맞으면 그 자리만 새로), 나머지 자리만 새 조건으로 다시 고른다(12/11 공모전 방: 인원만 바꿔도 고른 메뉴가 사라짐)
     const keep = last && !last.empty ? last.menu.map(m => ((adj.mine || []).includes(m.r.id) ? m.r.id : null)) : [];
-    checks = {}; cook = { at: 0, done: {} }; tab = "menu";
+    checks = {}; cook = { pos: {} }; tab = "menu";
     adj = keep.some(Boolean) ? { pin: keep, skip: [], count: 0, keepOrder: true, mine: adj.mine, sides: adj.sides || {} } : { pin: [], skip: [], count: 0, sides: adj.sides || {} };
     if (last && !last.empty) history = [...history, last.menu.map(m => m.r.id)].slice(-3); // 지난 계획 3번까지 기억해서 다음엔 다른 메뉴
     // 토스판만: 조건을 다 정하고 '짜기'를 누른 뒤 결과 직전에 전면 광고(하루 1번). 버튼 아래 #adNote로 미리 알림. 실패해도 결과로
@@ -523,20 +617,25 @@ async function start() {
     $(`#${kind}Add`).addEventListener("click", () => addTyped(kind));
     $(`#${kind}Input`).addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); addTyped(kind); } });
   }
-  $("#edit").addEventListener("click", () => go("cond"));
+  $("#openCond").addEventListener("click", () => go("cond"));
+  $("#openList").addEventListener("click", () => openSheet($("#listPage")));
+  $("#range").addEventListener("change", () => last && !last.empty && renderMenu(last));
   // 탭은 기록에 쌓지 않고 바꾼다(탭을 오간 만큼 '뒤로'를 누르지 않게)
   for (const b of document.querySelectorAll("[data-tab]")) b.addEventListener("click", () => b.dataset.tab !== view && go(b.dataset.tab, true));
   for (const b of document.querySelectorAll("[data-go]")) b.addEventListener("click", e => e.detail < 2 && go(b.dataset.go)); // 앞 화면 버튼을 두 번 연달아 누른 두 번째 누름은 같은 자리 다음 버튼으로 새지 않게
   // 전체 메뉴 다시 추천(설정 화면 맨 아래 조용한 줄): 지금 설정으로, 본 메뉴는 뒤로(쌓아서 두 묶음이 번갈아 나오지 않게). 곁들임은 요일마다 그대로
   $("#again").addEventListener("click", () => {
-    seed++; checks = {}; cook = { at: 0, done: {} };
+    seed++; checks = {}; cook = { pos: {} };
     adj = { pin: [], skip: [], count: 0, sides: adj.sides || {}, avoid: [...new Set([...(adj.avoid || []), ...last.menu.map(m => m.r.id)])].slice(-16) };
     condSnap = null;
     render();
     pendingToast = tr("againDone");
-    back(window.history.state?.prev || "menu");
+    if (window.history.state?.prev === "menu") window.history.back(); else go("menu", true); // 새 메뉴를 보여 줌(장보기에서 왔어도)
   });
-  $("#menu").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) openDay(Number(b.dataset.d), Number(b.dataset.k)); });
+  $("#menu").addEventListener("click", e => {
+    if (e.target.closest("[data-cook]")) return go("steps", true);
+    const b = e.target.closest("[data-d]"); if (b) openDay(Number(b.dataset.d), Number(b.dataset.k));
+  });
   $("#dayPage").addEventListener("change", e => {
     if (e.target.name === "main") { dayAlt.sel = e.target.value; $("#dayRecipeName").textContent = tr("recipeOf", { name: L(recipes.recipes.find(r => r.id === dayAlt.sel).name) }); }
     if (e.target.name === "side") dayAlt.sides = [...$("#dayPage").querySelectorAll("[name=side]:checked")].map(c => c.value);
@@ -578,31 +677,17 @@ async function start() {
     updateProgress();
     save();
   });
-  $("#steps").addEventListener("change", e => {
-    const k = e.target.dataset.k;
-    if (!k) return;
-    cook.done[k] = e.target.checked;
-    $("#cookSub").textContent = cookSub(Number(k.split("-")[0]));
-    save();
-  });
-  // 다음 단계. 다 끝났으면 '다음 주 식단 추천': 이번 주 메뉴는 기억해 두고 새로 추천(곁들임은 요일마다 그대로)
-  $("#cookNext").addEventListener("click", () => {
-    if (cook.at >= last.steps.length) {
-      history = [...history, last.menu.map(m => m.r.id)].slice(-3);
-      checks = {}; cook = { at: 0, done: {} }; adj = { pin: [], skip: [], count: 0, sides: adj.sides || {} };
-      render();
-      go("menu", true);
-      return toast(tr("againDone"));
+  $("#cookList").addEventListener("click", e => { const b = e.target.closest("[data-play]"); if (b) openCook(b.dataset.play); });
+  $("#cookPage").addEventListener("click", e => {
+    if (e.target.closest("#readBtn")) { reading = !reading; reading ? playClips(player.seq[player.at].clips) : stopAudio(); return renderCook(); }
+    if (e.target.closest("#cookPrev") && player.at > 0) return moveCook(-1);
+    if (e.target.closest("#cookGo")) {
+      if (player.at < player.seq.length - 1) return moveCook(1);
+      cook.pos = { ...(cook.pos || {}), [player.id]: 0 }; save();
+      reading = false; stopAudio(); closeSheet(); toast(tr("cookFinish"));
     }
-    cook.at++;
-    renderSteps();
-    window.scrollTo(0, 0);
-    save();
   });
-  $("#stepsHead").addEventListener("click", e => {
-    const b = e.target.closest("[data-at]");
-    if (b) { cook.at = Number(b.dataset.at); renderSteps(); save(); }
-  });
+  $("#cookPage").addEventListener("close", () => { reading = false; stopAudio(); });
   $("#lang").addEventListener("change", async e => {
     const opt = readForm();
     lang = e.target.value;

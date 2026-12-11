@@ -61,18 +61,25 @@
 
   <div id="result" hidden>
     <section class="view" id="v-menu">
-      <header class="hd"><b class="t" data-t="menu"></b><button type="button" class="ic svg" id="edit" data-al="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></button></header>
+      <!-- 12/11 밤 주열 님: '이번 주' 고정 말고 오늘·이번 주·이번 달을 드롭다운으로. 설정은 장보기 > 조건 설정 한 곳 -->
+      <header class="hd"><label class="tsel"><select id="range" data-al="rangeLabel"><option value="today" data-t="rangeToday"></option><option value="week" data-t="rangeWeek" selected></option><option value="month" data-t="rangeMonth"></option></select></label></header>
       <section class="summary" id="summary"></section>
       <div id="menuBody">
-        <!-- 요일마다 한 줄: 요일·날짜 한 줄 | 메뉴 이름 | ›. 누르면 그 요일 화면(메인 메뉴 고르기 + 곁들임) -->
-        <ul id="menu" class="list week"></ul>
+        <!-- 날짜를 풀어 쓴 카드(일요일 조리하는 날 → 월~금 도시락 → 토). 도시락 카드를 누르면 그 요일 화면 -->
+        <ul id="menu" class="cards week"></ul>
         <aside id="ad" class="ad" hidden data-t="ad"></aside>
-        <div class="cta"><p class="sumline" id="sumLine"></p><button type="button" class="primary" data-go="shop" data-t="toShop"></button></div>
       </div>
     </section>
 
     <section class="view" id="v-shop" hidden>
-      <header class="hd"><b class="t" data-t="shop"></b><button type="button" class="ic svg" id="share" data-al="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></button></header>
+      <header class="hd"><b class="t" data-t="tabBuy"></b></header>
+      <!-- 12/11 밤 주열 님: 장보기를 누르면 목록이 바로 펼쳐지지 말고 카드 2개 → 타고 들어가기 -->
+      <ul class="cards">
+        <li><button type="button" class="card" id="openCond"><span class="m"><b data-t="settings"></b><span class="d" id="condSub"></span></span><span class="go" aria-hidden="true">›</span></button></li>
+        <li><button type="button" class="card" id="openList"><span class="m"><b data-t="buyList"></b><span class="d" id="listSub"></span></span><span class="go" aria-hidden="true">›</span></button></li>
+      </ul>
+      <dialog id="listPage" class="page" aria-labelledby="listT">
+      <header class="hd"><button type="button" class="ic back" data-close data-al="back">‹</button><b class="t" id="listT" data-t="buyList"></b><button type="button" class="ic svg" id="share" data-al="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg></button></header>
       <div class="top"><div><p class="k" data-t="total"></p><b class="big" id="shopTotal"></b></div><span class="prog" id="progressText" aria-live="polite"></span></div>
       <p id="allDone" class="verdict" hidden data-t="allDone"></p>
       <ul id="shop" class="list shop"></ul>
@@ -89,6 +96,7 @@
       <!-- 편집 중에는 아래 채운 버튼이 '다 됐어요'(GPT 재점검: 편집 중 주 버튼이 '만드는 순서 보기'면 할 일이 둘) -->
       <!-- 아래 버튼은 '보유 재료 제외' 편집 중에만('조리' 탭과 같은 곳으로 가는 버튼은 없앰, 12/11 겹친 길) -->
       <div class="cta" id="shopCta" hidden><button type="button" class="primary" id="haveDone" data-t="haveEditDone"></button></div>
+      </dialog>
       <dialog id="buySheet" class="sheet" aria-labelledby="buyTitle">
         <header class="hd"><b class="t" id="buyTitle"><span data-t="buyRow"></span> <span class="tag" data-t="adTag"></span></b><button type="button" class="ic close" data-close data-al="close">✕</button></header>
         <!-- 쿠팡 가이드: 대가 문구는 "제목 또는 첫 부분"에 → 링크가 있는 시트 맨 위 -->
@@ -103,10 +111,9 @@
 
     <section class="view" id="v-steps" hidden>
       <header class="hd"><b class="t" data-t="tabSteps"></b></header>
-      <section id="stepsHead"></section>
-      <ul id="steps" class="steps"></ul>
-      <p id="cookAll" class="verdict" hidden data-t="cookAll"></p>
-      <div class="cta"><button type="button" class="primary" id="cookNext"></button></div>
+      <!-- 12/11 밤 주열 님: 들어가면 무엇을 요리하는지부터(요리 카드), 체크칸 없이 한 화면에 한 단계 + 읽어 주기 -->
+      <ul id="cookList" class="cards"></ul>
+      <dialog id="cookPage" class="page" aria-labelledby="cookT"></dialog>
     </section>
 
     <!-- 요일 화면: 오른쪽에서 밀려 들어오는 한 화면(이즈 아웃 0.25초). 메인 메뉴(라디오) → 레시피 줄 → 곁들임(체크) → 저장 -->
