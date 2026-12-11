@@ -296,10 +296,18 @@
  "planDraft": "추천안",
  "condSub": "한 끼 {budget}, {people}명, {days}",
  "buyList": "구매 목록",
- "listSub": "살 재료 {n}가지",
+ "listSub": "재료 {n}가지({total})",
  "batchTitle": "일요일 한 번에 만들기",
  "byMenu": "메뉴별 조리",
  "nextStep": "다음",
  "readAloud": "읽어 주기",
- "readStop": "읽기 멈춤"
+ "readStop": "읽기 멈춤",
+ "shopBy": "{day}까지",
+ "shopDone": "구매 완료",
+ "cookMake": "{n}가지 만들기, 약 {min}분",
+ "lunchStep": "도시락",
+ "lunchN": "{n}끼",
+ "lunchMenu": "도시락 메뉴",
+ "recipeTitle": "조리법",
+ "kindsMin": "{n}종류({min}분 소요)"
 }

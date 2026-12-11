@@ -296,10 +296,18 @@
  "planDraft": "Suggested",
  "condSub": "{budget} a meal, {people} people, {days}",
  "buyList": "Shopping list",
- "listSub": "{n} items to buy",
+ "listSub": "{n} items ({total})",
  "batchTitle": "Cook it all on Sunday",
  "byMenu": "By dish",
  "nextStep": "Next",
  "readAloud": "Read aloud",
- "readStop": "Stop reading"
+ "readStop": "Stop reading",
+ "shopBy": "by {day}",
+ "shopDone": "All bought",
+ "cookMake": "Make {n} dishes, about {min} min",
+ "lunchStep": "Lunch boxes",
+ "lunchN": "{n} meals",
+ "lunchMenu": "Lunch menu",
+ "recipeTitle": "Recipes",
+ "kindsMin": "{n} dishes ({min} min)"
 }

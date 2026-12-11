@@ -398,7 +398,7 @@ button.link.quiet { text-align: left; }
 .tag.now { background: var(--text); color: var(--bg); }
 .cards .off { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; color: var(--muted); }
 .cards .off.lead { padding: 16px; background: var(--band); border-radius: var(--r); color: var(--text); }
-.cards .off.draft { flex-direction: column; gap: 2px; padding: 8px 16px; border-bottom: 1px solid var(--line); }
+.cards .off.draft { padding: 8px 4px; border-bottom: 1px solid var(--line); }
 .cards .off.draft b { color: var(--text); font-weight: var(--fw-bold, 700); }
 .cards .secl .tag { margin-left: 8px; }
 /* 제목 자리 드롭다운: 글자는 제목 크기, 오른쪽 ⌄ */
@@ -428,7 +428,6 @@ button.read[aria-pressed="true"] { border-color: var(--text); background: var(--
 .cards .card:active { background: var(--band); }
 .cards .card.hero { margin: 0 0 16px; padding: 20px; border-radius: var(--r); background: var(--text); color: var(--bg); }
 .cards .card.hero:active { background: var(--text); opacity: .9; }
-.cards li + li .card.hero { margin-top: 16px; }
 .cards .card.hero .k, .cards .card.hero .d, .cards .card.hero .go { color: var(--bg); opacity: .85; }
 .cards .card.hero .m b { font-size: var(--fs-h2); }
 .cards .card.hero .m b.big { font-size: var(--fs-h1); line-height: 1.2; }
@@ -437,3 +436,9 @@ button.read[aria-pressed="true"] { border-color: var(--text); background: var(--
 .cards .off { padding: 12px 4px; }
 .cards .off.lead { margin-bottom: 8px; }
 @media (prefers-color-scheme: dark) { .tsel select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2f2f2' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); } }
+.cards .card.hero { margin: 0; }
+/* 도시락 줄: 날짜는 앞 칸에 작게 두 줄, 메뉴 이름이 주인공 */
+.dc { flex: 0 0 32px; color: var(--muted); font-size: var(--fs-body); white-space: nowrap; }
+.card.hero .dc { color: var(--bg); opacity: .85; }
+.cards .off { justify-content: flex-start; align-items: center; }
+.cards .off.draft { flex-direction: row; align-items: center; gap: 12px; }

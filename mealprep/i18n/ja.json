@@ -296,10 +296,18 @@
  "planDraft": "おすすめ案",
  "condSub": "1食{budget}、{people}人、{days}",
  "buyList": "購入リスト",
- "listSub": "買う材料{n}品",
+ "listSub": "材料{n}品({total})",
  "batchTitle": "日曜にまとめて作る",
  "byMenu": "メニュー別",
  "nextStep": "次へ",
  "readAloud": "読み上げ",
- "readStop": "読み上げ停止"
+ "readStop": "読み上げ停止",
+ "shopBy": "{day}まで",
+ "shopDone": "購入済み",
+ "cookMake": "{n}品を作る、約{min}分",
+ "lunchStep": "弁当",
+ "lunchN": "{n}食",
+ "lunchMenu": "弁当メニュー",
+ "recipeTitle": "レシピ",
+ "kindsMin": "{n}種類({min}分)"
 }
